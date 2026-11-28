@@ -210,3 +210,103 @@ main>section:not(.drive-section):not(.principle):not(.boundary){background-color
 
 .drive-steps article:nth-child(3) b{color:#162536}
 .storefront-node:not(.configure) b{color:#00101e}
+
+/* Shared reading, navigation and product-page patterns. See DESIGN.md. */
+:root{--content-width:78rem;--reading-width:68ch;--focus:#0b719b}
+html{scroll-padding-top:6rem}
+body{overflow-x:clip}
+:where(a,button,summary,input,select,textarea):focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:4px;
+  box-shadow:0 0 0 6px #fff
+}
+.skip-link{
+  position:fixed;top:.75rem;left:1rem;z-index:100;
+  transform:translateY(-200%);padding:.75rem 1rem;
+  background:#fff;color:var(--text);border:2px solid var(--focus);
+  border-radius:.5rem;font-weight:700
+}
+.skip-link:focus{transform:none}
+header{gap:clamp(.75rem,2vw,1.5rem)}
+header .brand{white-space:normal;line-height:1.25;overflow-wrap:normal}
+.nav-menu{
+  max-height:min(34rem,calc(100vh - 7rem));
+  max-height:min(34rem,calc(100svh - 7rem));
+  overflow-y:auto;overscroll-behavior:contain
+}
+.nav-menu a{min-height:2.75rem}
+.mobile-nav{flex-shrink:0}
+body .page-nav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;
+  margin:2rem 0 0;padding:.75rem 0;border-block:1px solid var(--line);
+  color:var(--text);font-size:.875rem
+}
+.page-nav a{
+  display:flex;align-items:center;min-height:2.75rem;
+  padding:.5rem .75rem;border-radius:.5rem;font-weight:650
+}
+.page-nav a:hover{background:var(--panel2);color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.section-intro{max-width:var(--reading-width);margin-bottom:2rem}
+.product-overview{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;
+  max-width:var(--reading-width);margin:2rem 0;padding:1.5rem;
+  background:var(--panel2);border-radius:1rem
+}
+.product-overview dt{font-size:.875rem;font-weight:750;color:var(--text)}
+.product-overview dd{margin:.5rem 0 0;color:var(--muted);font-size:1rem;line-height:1.6}
+.product-page .hero{min-height:auto;padding-top:4rem;padding-bottom:3rem}
+.product-page .hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.06;letter-spacing:-.035em;max-width:22ch}
+.product-page .hero .lede{font-size:1.25rem;line-height:1.65;max-width:var(--reading-width)}
+.product-page .demo-status{max-width:100%;font-size:.875rem;letter-spacing:0;line-height:1.5;border-radius:.5rem}
+.product-page .page-nav{width:calc(100% - 2rem);max-width:1180px;margin:0 auto}
+.product-page .section-intro h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.15;letter-spacing:-.03em}
+.cards>a:hover h3{text-decoration:underline;text-underline-offset:.2em}
+
+/* The portfolio promise leads; Northstar remains the featured product. */
+body .ipw-home-intro{
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(16rem,.8fr);
+  align-items:center;gap:clamp(2rem,5vw,4rem);
+  max-width:var(--content-width);padding:4.5rem 2rem;margin:auto
+}
+body .ipw-home-intro h1{font-size:clamp(2.75rem,4.8vw,4.5rem);line-height:1.06;letter-spacing:-.035em}
+body .ipw-home-intro .thesis-line{font-size:1.375rem;line-height:1.45;margin-bottom:1rem}
+body .ipw-home-intro .lede{font-size:1.0625rem;line-height:1.7;max-width:var(--reading-width)}
+.ipw-start-here{padding:1.75rem;background:var(--panel2);border-radius:1rem}
+.ipw-start-here h2{margin:0;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
+.ipw-start-here>p{color:var(--muted);font-size:1rem;line-height:1.6}
+.ipw-start-here ul{list-style:none;padding:0;margin:1.5rem 0 0}
+.ipw-start-here li+li{border-top:1px solid var(--line)}
+.ipw-start-here a{display:block;padding:1rem 0}
+.ipw-start-here strong{display:block;color:var(--blue);font-size:1rem}
+.ipw-start-here a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.ipw-start-here span{display:block;margin-top:.375rem;color:var(--muted);font-size:.9375rem;line-height:1.5}
+
+@media(min-width:1051px) and (max-width:1180px){
+  header>nav{display:none}
+  header>.mobile-nav{display:block;position:relative}
+  .mobile-nav summary{list-style:none;cursor:pointer;padding:.5625rem .75rem;border:1px solid #cbd8e3;border-radius:.5625rem;background:#fff;color:#24364a;font-weight:700}
+  .mobile-nav summary::-webkit-details-marker{display:none}
+  .mobile-nav .nav-menu{display:none;left:auto;right:0;top:2.875rem;width:min(20.625rem,86vw)}
+  .mobile-nav[open] .nav-menu{display:grid}
+}
+@media(max-width:900px){
+  body .ipw-home-intro{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem}
+  .ipw-start-here ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:1rem}
+  .ipw-start-here li+li{border-top:0}
+}
+@media(max-width:600px){
+  header{padding-inline:1rem;gap:.75rem}
+  header .brand{font-size:.9375rem}
+  .product-page .hero{padding-top:2.5rem;padding-bottom:2rem}
+  .product-overview{grid-template-columns:1fr;padding:1.25rem}
+  body .ipw-home-intro{padding:2.5rem 1.125rem}
+  body .ipw-home-intro h1{font-size:clamp(2.5rem,9.5vw,3.5rem)}
+  .ipw-start-here{padding:1.25rem}
+  .ipw-start-here ul{display:block}
+  .ipw-start-here li+li{border-top:1px solid var(--line)}
+  .page-nav a{padding-inline:.625rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

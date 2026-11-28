@@ -421,3 +421,20 @@
 .demo-validation{margin-top:16px}.demo-validation .validation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-validation .validation-boundary a{color:#174d73;text-decoration:underline}@media(max-width:720px){.demo-validation .validation-grid{grid-template-columns:1fr}}
 
 .stage-current strong{color:#237645}
+/* Keep the visitor's status questions ahead of the explanatory roadmap. */
+.portfolio-main .portfolio-hero{padding-top:4rem;padding-bottom:1.5rem}
+.portfolio-main .portfolio-hero h1{font-size:clamp(2.5rem,4.8vw,4rem);line-height:1.08;letter-spacing:-.035em}
+.portfolio-main .portfolio-hero .lede{font-size:1.125rem;line-height:1.65;max-width:72ch}
+.portfolio-main .portfolio-nav{max-width:1240px;margin:0 auto 1.5rem;padding-inline:1.25rem}
+.portfolio-main .live-strip{margin-top:0}
+.portfolio-main .posture-pill,.portfolio-main .data-pill,.portfolio-main .status-pill{font-size:.8125rem;line-height:1.4;letter-spacing:.02em;white-space:normal}
+.portfolio-main .live-meta{font-size:.875rem}
+.portfolio-main .metric-card small,.portfolio-main .metric-card p{font-size:.875rem;line-height:1.5}
+.portfolio-main .metric-value{flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.portfolio-main .metric-value span{font-size:.875rem}
+.portfolio-main .focus-state strong,.portfolio-main .focus-state span{font-size:.875rem;line-height:1.5}
+.portfolio-main .delivery-outlook-meta small,.portfolio-main .delivery-outlook-meta strong{font-size:.875rem;line-height:1.5;letter-spacing:0}
+@media(max-width:600px){
+  .portfolio-main .portfolio-hero{padding-top:2.5rem}
+  .portfolio-main .portfolio-nav{margin-inline:1rem;padding-inline:0}
+}

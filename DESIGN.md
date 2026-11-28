@@ -1,0 +1,185 @@
+---
+version: alpha
+name: Infrastructure Product Works
+description: Public website design guidance for a clear, consistent infrastructure product portfolio.
+colors:
+  background: "#ffffff"
+  panel: "#ffffff"
+  panel-muted: "#f5f8fb"
+  border: "#d7e1ea"
+  text: "#14243a"
+  text-muted: "#5d6d80"
+  blue: "#0f6fae"
+  cyan: "#0b719b"
+  focus: "#0b719b"
+  green: "#15803d"
+  purple: "#7c3aed"
+  amber: "#b45309"
+  pink: "#be185d"
+  action-start: "#16a34a"
+  action-end: "#22c55e"
+  action-ink: "#082b19"
+  inverse-text: "#f8fafc"
+  inverse-muted: "#d8e2ec"
+typography:
+  body:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: 16px
+    lineHeight: 1.6
+    fontWeight: 400
+  action:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: 14px
+    fontWeight: 800
+  card-title:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: 20px
+    fontWeight: 700
+  product-title-max:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: 4.5rem
+    lineHeight: 1.06
+    letterSpacing: -0.035em
+rounded:
+  action: 10px
+  card: 18px
+  visual-frame: 22px
+  overview: 1rem
+spacing:
+  action-gap: 14px
+  card-gap: 15px
+  card-padding: 22px
+  section-desktop: 96px
+  section-mobile: 64px
+  overview-padding: 1.5rem
+omitted:
+  - section: motion
+    reason: Motion is constrained in prose; no shared animation token system is required.
+components:
+  content-card:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-padding}"
+  primary-action:
+    textColor: "{colors.action-ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.action}"
+  product-overview:
+    backgroundColor: "{colors.panel-muted}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.overview}"
+    padding: "{spacing.overview-padding}"
+---
+
+# IPW Website Design
+
+## Overview
+
+IPW helps teams understand and deliver cloud infrastructure as governed products. The public website should make that proposition understandable, show the role of each product, and lead visitors to the relevant product information, guide, demo, or verified portfolio status.
+
+The main audiences are platform and technology leaders evaluating the operating model, engineers evaluating the workflow, and governance stakeholders looking for traceable decisions and evidence. Lead with the customer problem and useful outcome; introduce technical detail when it helps the visitor assess the product.
+
+Preserve the established IPW identity: light reading surfaces, dark blue text, green brand emphasis, blue navigation accents, and dark product illustrations where they already explain a workflow. This document guides refinement of the existing static HTML/CSS site. It does not introduce a new frontend framework or require a third-party runtime.
+
+The tokens above capture the shared foundation in `@assets/site.css`, including its later light-theme overrides. The early dark `:root` block is not the current reading theme. Page-specific and later CSS rules can refine these values; check the computed result before editing. Update this document when the shared foundation changes.
+
+## Colors
+
+Map the documented palette to existing variables: `background` → `--bg`, `panel` → `--panel`, `panel-muted` → `--panel2`, `border` → `--line`, `text` → `--text`, `text-muted` → `--muted`, and `focus` → `--focus`. The named accent colors map to their matching CSS variables.
+
+Use green to emphasize IPW's brand and a primary action. Use blue/cyan for navigation and short section labels. Purple, amber, and pink support existing product diagrams and callouts; avoid assigning new status meanings to decorative colors. A state must have a readable text label.
+
+The existing primary button uses the `action-start`/`action-end` gradient with dark `action-ink`. Do not replace that ink with white without checking contrast across the entire gradient. Dark illustrations keep their own light text, including `inverse-text` and `inverse-muted`; light-theme muted text is not suitable for every dark surface.
+
+Check actual foreground/background combinations, including hover and focus states. Normal text needs at least 4.5:1 contrast and large text at least 3:1. A palette alone does not establish accessibility compliance.
+
+## Typography
+
+Use the existing Inter/system font stack. Preserve readable fallback fonts and avoid adding a font download for a cosmetic variation.
+
+Keep a clear hierarchy between the page title, section heading, product name, description, and action. The refined homepage introduction and `.product-page` titles use a responsive maximum of 4.5rem, line height 1.06, and letter spacing -0.035em. The product-title token records that maximum, not a fixed size for all viewports. Legacy hero styles retain a 96px maximum outside these scoped patterns. Product section introductions use a 2–3rem heading scale; other existing section headings retain their responsive 32–54px scale. Prefer short headings and natural wrapping over forced line breaks that fail on smaller screens.
+
+Keep body copy at 16px or larger. Keep long explanatory passages near 65–75 characters per line when the layout allows. Do not use small uppercase metadata styles for explanations, availability conditions, or action labels. Retain the underlying heading order when refining appearance; do not use CSS to conceal semantic problems.
+
+## Layout
+
+Organize customer journeys in this order of need:
+
+1. Understand what IPW helps the organization achieve.
+2. Find the product that addresses the visitor's problem.
+3. Read its purpose, workflow, and current availability.
+4. Open the existing guide or correctly labeled demo.
+5. Inspect verified portfolio status and supporting public evidence.
+
+Use one dominant introduction and give each following section a distinct job. Avoid repeating the same proposition through several equally prominent hero sections. Product navigation should remain easier to find than supporting architecture detail.
+
+The refined homepage uses `--content-width:78rem`; new reading blocks use `--reading-width:68ch`. Other established wide layouts retain widths around 1180–1320px. Shared sections use 96px vertical space on desktop and 64px on mobile. Scoped product introductions use 4rem/3rem top/bottom padding, reduced to 2.5rem/2rem on narrow screens. Keep descriptions, cards, and action groups aligned with their section heading.
+
+The header switches to its mobile disclosure at 1180px. Existing card groups use 1050px, 700px, and 420px breakpoints; the homepage introduction stacks at 900px, with compact product layouts at 600px. Card groups move from three columns to two and then one. Retain readable DOM order when a visual layout changes. At narrow widths, stack actions and allow product names to wrap without clipping, sideways scrolling, or reduced text sizes. The shared 6rem scroll padding keeps section targets clear of the sticky header; verify focused controls remain visible too.
+
+## Elevation & Depth
+
+Use subtle borders and existing soft shadows to separate reading surfaces. The shared card shadow is `0 12px 30px #0f172a0b`; the visual-frame shadow is `0 18px 42px #0f172a12`. A dark product illustration can provide contrast without putting every adjacent paragraph into another box.
+
+Use elevation to explain grouping or an open menu. Avoid nested cards, strong glows, and shadows that compete with product content.
+
+## Shapes
+
+Reuse the existing 10px action radius, 18px shared card radius, and 22px visual-frame radius. Product overviews and the homepage's starting-point panel use a 1rem radius. Product-page availability notices use a compact 0.5rem radius so longer explanations wrap naturally. Small status labels may retain the existing pill treatment. Do not turn descriptive text into pill-shaped controls or style a noninteractive label as a working button.
+
+## Motion & Micro-interaction
+
+Motion should help a visitor recognize an interaction. Prefer brief CSS color, border, or opacity feedback. No motion library is needed for the current refinement.
+
+Content and actions must be usable before an animation runs. Avoid scroll takeover, continuous decorative motion, and movement that shifts a target while the visitor tries to select it. Honor `prefers-reduced-motion`, including the existing smooth-scrolling behavior; preserve visible state changes without movement. Keyboard focus must be visible and must not depend on hover.
+
+## Voice & Content Strategy
+
+Use plain benefit-focused language. Keep product names consistent: Northstar Signal, Forge, Storefront, IaaP Guard, Assurance, and Console. Explain their responsibilities before introducing acronyms. Keep the public relationship labels **End-to-End Traceability** for Northstar and **Connected Assurance** for Assurance, as required by `@README.md`.
+
+Make product information answer: who it helps, what they can do, what is available, and where to go next. Keep the operating model's intended lifecycle separate from what has been implemented. Preserve the distinction between product definitions/versions and customer instances.
+
+Present demos, documented workflows, availability, and verified delivery status accurately. Do not turn a visual refresh into new capability claims, fabricated customer results, implied compliance certification, or increased roadmap percentages. A stale, unavailable, blocked, or incomplete state remains visible with its explanation. Keep source and update information with status data.
+
+Action labels must describe the real destination. Use an existing guide link for reading and a clearly labeled demo link for exploration. Do not imply that a contact, purchase, deployment, or production workflow exists because a button can be drawn.
+
+## Components
+
+### Navigation
+
+Keep product and guide navigation consistent across public pages. Preserve native link and disclosure semantics. Menus must work by keyboard and touch, show a clear focus indicator, and fit the viewport. The shared focus treatment uses a 3px cyan outline, 4px offset, and white separation ring. Dropdown menus have a bounded height and vertical scrolling. The `.page-nav` pattern provides wrapping section links, and `.skip-link` exposes a main-content shortcut on keyboard focus. Menu and page-navigation links use a 2.75rem minimum height. Aim for at least 44px controls on frequently used mobile actions; this is an IPW usability target, not a claim that every existing control already meets it.
+
+### Product overview
+
+Use `.product-overview` for a short definition list of the audience, useful outcome, and relevant workflow information. It stays within the reading width, uses two columns where space allows, and stacks below 600px. Keep these factual summaries distinct from availability notices and next-step actions.
+
+### Product cards
+
+Use a consistent order: product name, short customer outcome, concise description, truthful availability when provided, and a descriptive link. Keep whole-card links unambiguous and avoid nesting interactive controls. Align repeated action positions without fixing card heights that clip longer copy.
+
+### Actions
+
+Use one clearly emphasized next step per action group and a quieter supporting link when needed. Keep `.button` and `.button.ghost` recognizable. Hover, focus, active, and disabled/unavailable states must remain distinguishable. Do not use color alone to indicate availability.
+
+### Portfolio status
+
+Preserve the current data source, calculation, status wording, and public evidence links. Layout changes may improve scanning and explanation; they must not alter progress or imply an operational capability. Keep loading, unavailable-data, and stale-data states understandable. Do not hide warnings or source details to make a card look cleaner.
+
+### Images and diagrams
+
+Use existing product imagery when it explains the workflow. Provide useful alternative text for meaningful images, and keep important labels available as text. Preserve image proportions and reserve their layout space. Avoid decorative assets that add loading cost without helping the customer understand IPW.
+
+## Do's and Don'ts
+
+- Refine shared styles at the narrowest appropriate scope, then inspect representative pages using them. Preserve working links, native behavior, existing availability labels, and intentional dark diagrams.
+- Follow `@README.md` for public wording, repository visibility, guide generation, search metadata, and protected public contracts. Design guidance does not waive those rules or authorize re-pinning protected content.
+- Inspect changed pages at 320px, 390px, 768px, and 1440px widths, plus keyboard navigation, zoomed text, and reduced-motion preferences. Check actual wrapping, contrast, target sizes, focus, image loading, and section navigation.
+- Run the repository's applicable validators. Record unresolved findings honestly; a passed linter is not evidence of good design or a complete accessibility assessment.
+- Do not introduce a dependency, animation system, font service, or analytics behavior merely to achieve a visual effect already possible with the site's HTML/CSS.
+
+### Reference approach
+
+This is an original IPW design document grounded in the existing site. Its structure uses the [Google Labs DESIGN.md specification](https://stitch.withgoogle.com/docs/design-md/specification), which is currently alpha. The refinement process draws on [Impeccable](https://impeccable.style/) guidance for documenting the existing system, refining its presentation, and auditing accessibility and responsive behavior. These references add no installed skill or production dependency.
+
+For measurable accessibility requirements, consult W3C's [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [target-size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) explanations. The review checks above are scoped engineering checks, not a certification statement.
