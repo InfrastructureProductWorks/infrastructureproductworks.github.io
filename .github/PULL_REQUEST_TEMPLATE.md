@@ -7,3 +7,9 @@ Publication disposition (complete when changing demo engines, algorithms, diagra
 - Explain any necessary disclosure and the bounded claim it supports.
 
 The sole owner may complete this review. Keep demos, accessibility, public guidance and evidence boundaries intact.
+
+## Production code documentation
+
+- [ ] Link the Markdown notes for each changed production component. Update them for behavior changes or explain why the existing notes still apply. Mark this item N/A for changes outside production code.
+
+See the [IPW contribution standard](https://github.com/InfrastructureProductWorks/.github/blob/main/CONTRIBUTING.md).
