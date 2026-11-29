@@ -351,7 +351,7 @@ function harness({realRendering=false}={}) {
   const assertCopilotPlacement=()=>{
     const [note,...duplicates]=copilotNotes();
     assert.ok(note&&duplicates.length===0,'Exactly one Copilot milestone belongs in the roadmap tree');
-    assert.equal(note.textContent,'Planned milestone: IPW agent in Microsoft 365 Copilot.');
+    assert.equal(note.textContent,'In progress: IPW agent integration with Microsoft 365 Copilot.');
     assert.equal(note.closest('.roadmap-epic-card').querySelector('.roadmap-epic-id').textContent,'EP-16');
     assert.equal(note.closest('[data-roadmap-key]').dataset.roadmapKey,'O6-HKR1');
   };

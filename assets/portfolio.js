@@ -302,7 +302,7 @@ function renderRoadmapRelationships(data){
         const contribution=node('div','roadmap-epic-contribution');contribution.append(node('small','','CONTRIBUTION TO THIS KR'),node('p','',contributionByEpic.get(epicId)));
         // This editorial milestone describes planned scope, separate from the evidence feed.
         if(o.id==='O6'&&h.id==='O6-HKR1'&&epicId==='EP-16'){
-          contribution.append(node('p','','Planned milestone: IPW agent in Microsoft 365 Copilot.'));
+          contribution.append(node('p','','In progress: IPW agent integration with Microsoft 365 Copilot.'));
         }
         top.append(title,badges);card.append(top,contribution,progressBar(ep.completionPercent,'Epic completion'),node('p','roadmap-epic-progress',ep.progress),node('p','roadmap-progress-basis',ep.progressBasis));
         // Planning-only cross-product visibility. These labels do not alter source evidence or progress.
