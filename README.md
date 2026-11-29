@@ -16,6 +16,16 @@ The canonical documentation-first model is the public thesis [Infrastructure Pro
 
 Lifecycle requirements are a design reference, separate from the live portfolio telemetry bundle. Do not mark lifecycle stages operational, invent delivery progress, or substitute design acceptance for implementation evidence. Preserve the distinction between product definitions/versions and customer instances, with separate investment, publication, execution, destructive-action, and retention authorities.
 
+## Automatic portfolio updates
+
+The portfolio page reads the atomic public bundle from this repository's `telemetry/portfolio-live` branch. Its publisher is scheduled every 15 minutes. While the page is visible, the browser checks for a new bundle every minute; returning to the tab or reconnecting also triggers a check. A failed check retries automatically and shows the dated fallback until current, valid data is available again.
+
+**Feed updated** is the bundle's publication time; **Checked** is the browser's most recent completed check. **Last score assessment** is the date of the accepted roadmap assessment. Publishing a new bundle does not raise accepted completion percentages. Scores and forecast inputs change through the canonical evidence assessment process.
+
+The browser rejects publication timestamps more than 60 minutes old or more than five minutes ahead of its clock. That freshness check is separate from structural publication validation, so archived evidence can still be validated without being presented as live. Roadmap filters and expanded sections survive a valid refresh, and unchanged content is not rebuilt solely because the publication timestamp advances.
+
+Run `node scripts/test_portfolio_bundle.cjs` for refresh, recovery, freshness and rendering regressions, and `node scripts/test_portfolio_publication.cjs` for the public bundle contract. After editing `assets/portfolio.js`, update its content-addressed script reference in `portfolio/index.html`. Verify both the website deployment and a subsequent scheduled publication when closing out changes to this path.
+
 ## Search discoverability
 
 Search discovery is intentionally limited to the public marketing, architecture, and insights pages enumerated in `sitemap.xml` and `scripts/validate_seo.py`. Run `python3 scripts/validate_seo.py` before proposing website changes. Keep canonical URLs, descriptions, and truthful structured metadata aligned on editable public pages. Homepage and Forge are included in the sitemap but are byte-pinned public contracts: their markup must not be rewritten or re-pinned solely for SEO without a complete independent security-contract review. Do not publish private implementation information, customer records, fictitious customer outcomes, or unsupported compliance claims in order to rank. Demo, legal, redirect, and support utility routes are intentionally excluded from the sitemap; this does not remove or disallow them.
