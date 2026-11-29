@@ -1,4 +1,10 @@
 const PORTFOLIO_BUNDLE_URL='https://raw.githubusercontent.com/InfrastructureProductWorks/infrastructureproductworks.github.io/telemetry/portfolio-live/data/portfolio-bundle.json';
+const PORTFOLIO_REFRESH_MS=60_000;
+// The publisher runs every 15 minutes; allow delayed runs without presenting a stopped feed as live.
+const PORTFOLIO_MAX_AGE_MS=60*60_000;
+const PORTFOLIO_FUTURE_SKEW_MS=5*60_000;
+let portfolioLoadPromise=null,portfolioRefreshTimer=null,portfolioRefreshStarted=false;
+let renderedPortfolioFingerprint=null,renderedProductFingerprint=null,retainedRoadmapView=null;
 let dashboardState=null;
 const STAGE_NAMES=['Define','Build','Validate','Integrate','Operationalize'];
 const PRODUCT_CONTRACT=[
@@ -223,7 +229,7 @@ function renderRoadmapFallback(data){
   text('roadmap-time-note',`Committed roadmap snapshot dated ${FALLBACK_SNAPSHOT.date}. Live relationship details are unavailable; no current relationship is inferred.`);
   text('metric-headline-krs',FALLBACK_SNAPSHOT.headlineKeyResultCount);
   (data.objectives||[]).forEach(o=>{
-    const details=node('details','roadmap-objective fallback-objective');
+    const details=node('details','roadmap-objective fallback-objective');details.dataset.roadmapKey=o.id;
     const summary=node('summary','roadmap-objective-summary');
     const copy=node('div','roadmap-objective-copy');copy.append(node('span','roadmap-id',o.id),node('strong','',o.definition));
     const meta=node('div','roadmap-objective-meta');meta.append(node('span','roadmap-meta-pill','Relationship data unavailable'),node('span','roadmap-meta-pill',`${o.keyResultCount} KRs`));
@@ -273,7 +279,7 @@ function renderRoadmapRelationships(data){
     const strategic=o.headlineKeyResults.map(id=>headlineById.get(id)).filter(Boolean);
     const objectiveEpicIds=[...new Set(strategic.flatMap(h=>strategicEpicIds(h,measureById)))];
     const objectivePct=pctMean(objectiveEpicIds.map(id=>epicById[id].completionPercent));
-    const details=node('details','roadmap-objective');details.dataset.group=o.group;
+    const details=node('details','roadmap-objective');details.dataset.group=o.group;details.dataset.roadmapKey=o.id;
     const summary=node('summary','roadmap-objective-summary');
     const left=node('div','roadmap-objective-copy');left.append(node('span','roadmap-id',o.id),node('strong','',o.definition),progressBar(objectivePct,`${objectiveEpicIds.length} unique contributing Epics`));
     const meta=node('div','roadmap-objective-meta');meta.append(metaPill(o.status,o.group),node('span','roadmap-time-pill',o.time),node('span','roadmap-count-pill',`${strategic.length} strategic KRs`));
@@ -282,7 +288,7 @@ function renderRoadmapRelationships(data){
     const headlineList=node('div','roadmap-headline-list');
     strategic.forEach(h=>{
       const measures=h.measures.map(id=>measureById.get(id)).filter(Boolean),group=headlineGroup(measures),epicIds=strategicEpicIds(h,measureById),contributionByEpic=strategicContributionMap(h),pct=pctMean(epicIds.map(id=>epicById[id].completionPercent));
-      const hDetails=node('details','roadmap-headline-kr');hDetails.dataset.group=group;
+      const hDetails=node('details','roadmap-headline-kr');hDetails.dataset.group=group;hDetails.dataset.roadmapKey=h.id;
       const hSummary=node('summary','roadmap-headline-summary');
       const hCopy=node('div','roadmap-headline-copy');hCopy.append(node('span','roadmap-headline-id',h.id.replace(/^O\d+-/,'').replace('HKR','KR ')),node('strong','',h.title),progressBar(pct,`${epicIds.length} contributing Epic${epicIds.length===1?'':'s'}`));
       const hMeta=node('div','roadmap-headline-meta');hMeta.append(metaPill(headlineStatus(group),group),node('span','roadmap-time-pill',headlineTime(measures)));
@@ -509,7 +515,13 @@ function roadmapMatchesDashboard(data,dashboard){
   });
 }
 function renderProductCard(host,p){const link=node('a','product-card');link.href=safePath(p.href);const top=node('div','product-top');const titleWrap=node('div');titleWrap.append(node('div','product-role',String(p.role||'').toUpperCase()),node('h3','',p.name));const status=String(p.status||'');top.append(titleWrap,node('span',`status-pill ${status.toLowerCase()}`,status));link.append(top,node('div','product-state',p.state),node('p','product-evidence',p.evidence));const proof=node('div','proof-pattern');[['BUILD',p.state],['VALIDATE',p.status],['EVIDENCE',p.evidence]].forEach(([label,value])=>{const step=node('div','proof-step');step.append(node('small','',label),node('strong','',value));proof.append(step);});link.append(proof);const labels=node('div','stage-labels');STAGE_NAMES.forEach(s=>labels.append(node('span','',s)));link.append(labels);const track=node('div','stage-track');const stageIndex=Number.isInteger(p.stageIndex)?Math.max(0,Math.min(STAGE_NAMES.length,p.stageIndex)):0;STAGE_NAMES.forEach((_,i)=>track.append(node('span',`stage-segment${i<stageIndex?' done':''}`)));link.append(track);const current=node('div','stage-current');current.append(node('span','','Current engineering maturity'),node('strong','',STAGE_NAMES[Math.max(0,stageIndex-1)]||'Define'));link.append(current);const source=p.source||{};const sourceLine=node('div','product-source');if(source.mode==='website-owned-main'){sourceLine.append(node('span','','website-owned main'),node('span','','current site'));}else{const mode=source.mode==='bounded-snapshot'?'bounded snapshot':'product-owned main';sourceLine.append(node('span','',mode),node('span','',shortSha(source.commitment)));}link.append(sourceLine);const next=node('div','next-block');next.append(node('small','','NEXT MILESTONE'),node('p','',p.nextMilestone));link.append(next,node('span','product-link','Open product →'));host.append(link);}
-function renderProducts(data){const host=document.getElementById('product-grid');if(!host)return;host.replaceChildren();renderProductCard(host,NORTHSTAR_PRODUCT);(data.products||[]).forEach(p=>renderProductCard(host,p));}
+function renderProducts(data){
+  const host=document.getElementById('product-grid');if(!host)return;
+  const focused=document.activeElement?.closest?.('.product-card');
+  const focusedHref=focused&&host.contains(focused)?focused.href:null;
+  host.replaceChildren();renderProductCard(host,NORTHSTAR_PRODUCT);(data.products||[]).forEach(p=>renderProductCard(host,p));
+  if(focusedHref)[...host.querySelectorAll('.product-card')].find(item=>item.href===focusedHref)?.focus({preventScroll:true});
+}
 function renderNext(data){const host=document.getElementById('next-list');if(!host)return;host.replaceChildren();(data.portfolioFocus.next||[]).forEach((item,i)=>{if(i)host.append(node('i','','→'));host.append(node('span','',item));});}
 async function fetchJson(url,{timeoutMs=0}={}){
   const controller=new AbortController();
@@ -517,7 +529,7 @@ async function fetchJson(url,{timeoutMs=0}={}){
   try{
     const res=await fetch(`${url}?v=${Date.now()}`,{cache:'no-store',signal:controller.signal});
     if(!res.ok)throw new Error(`HTTP ${res.status}`);
-    return res.json();
+    return await res.json();
   }finally{
     if(timer!==null)clearTimeout(timer);
   }
@@ -653,34 +665,122 @@ function validPortfolioBundle(bundle){
     &&roadmap.generatedAt<=dashboard.generatedAt.slice(0,10)
     &&roadmapMatchesDashboard(roadmap,dashboard)&&validPresentation(presentation,roadmap);
 }
-async function loadPortfolio(){
-  try{
-    const bundle=await fetchJson(PORTFOLIO_BUNDLE_URL,{timeoutMs:5000});
-    if(!validPortfolioBundle(bundle))throw new Error('inconsistent portfolio bundle');
-    dashboardState=bundle.dashboard;
-    document.getElementById('sync-error')?.classList.remove('show');
-    document.getElementById('roadmap-map-error')?.classList.remove('show');
-    DELIVERY_FOCUS=bundle.presentation.deliveryFocus;
-    DELIVERY_OUTLOOK_MILESTONES=bundle.presentation.milestones;
-    renderBaseline(dashboardState);renderProducts(dashboardState);renderNext(dashboardState);
-    renderRoadmapRelationships(bundle.roadmap);
-  }catch(err){
-    // Never mix an older committed roadmap with a newer live product feed.
-    dashboardState=FALLBACK;
-    DELIVERY_FOCUS={...OFFLINE_DELIVERY_FOCUS};
-    document.getElementById('sync-error')?.classList.add('show');
-    document.getElementById('roadmap-map-error')?.classList.add('show');
-    renderBaseline(FALLBACK);renderProducts(FALLBACK);renderNext(FALLBACK);
-    text('live-posture','SNAPSHOT · LIVE TELEMETRY UNAVAILABLE');
-    text('focus-state','UNAVAILABLE');
-    text('focus-state-detail','Valid live bundle required');
-    text('focus-caption-text','Current delivery focus and portability status require a valid live bundle.');
-    text('portability-state','UNAVAILABLE');
-    text('portability-accepted','Acceptance status unavailable');
-    text('portability-copy','Current portability status requires a valid live bundle.');
-    text('portability-note','No current acceptance claim is inferred.');
-    renderRoadmapFallback(FALLBACK);renderDeliveryOutlook(null);
-    console.warn('Portfolio bundle unavailable, invalid, or timed out; using bounded fallback.',err);
+function portfolioFeedIsFresh(dashboard,now=Date.now()){
+  if(!validTimestamp(dashboard?.generatedAt))return false;
+  const age=now-Date.parse(dashboard.generatedAt);
+  return Number.isFinite(age)&&age>=-PORTFOLIO_FUTURE_SKEW_MS&&age<=PORTFOLIO_MAX_AGE_MS;
+}
+function captureRoadmapView(){
+  const host=document.getElementById('roadmap-relationship-list');
+  const details=[...(host?.querySelectorAll('[data-roadmap-key]')||[])];
+  const focused=document.activeElement?.closest?.('[data-roadmap-key]');
+  return {
+    expanded:new Map(details.map(item=>[item.dataset.roadmapKey,item.open])),
+    filter:[...document.querySelectorAll('[data-roadmap-filter]')].find(item=>item.getAttribute('aria-pressed')==='true')?.dataset.roadmapFilter,
+    focusKey:focused&&host?.contains(focused)?focused.dataset.roadmapKey:null
+  };
+}
+function restoreRoadmapView(view,{restoreFilter=true}={}){
+  if(!view)return;
+  const host=document.getElementById('roadmap-relationship-list');
+  const details=[...(host?.querySelectorAll('[data-roadmap-key]')||[])];
+  details.forEach(item=>{if(view.expanded.has(item.dataset.roadmapKey))item.open=view.expanded.get(item.dataset.roadmapKey);});
+  if(restoreFilter){
+    const filter=[...document.querySelectorAll('[data-roadmap-filter]')].find(item=>item.dataset.roadmapFilter===view.filter&&!item.disabled);
+    filter?.onclick?.();
+  }
+  const focused=details.find(item=>item.dataset.roadmapKey===view.focusKey);
+  if(focused&&!focused.closest('[hidden]'))focused.querySelector('summary')?.focus({preventScroll:true});
+}
+function schedulePortfolioRefresh(){
+  clearTimeout(portfolioRefreshTimer);portfolioRefreshTimer=null;
+  if(portfolioRefreshStarted&&document.visibilityState!=='hidden'){
+    portfolioRefreshTimer=setTimeout(loadPortfolio,PORTFOLIO_REFRESH_MS);
   }
 }
-document.addEventListener('DOMContentLoaded',loadPortfolio);
+function loadPortfolio(){
+  if(portfolioLoadPromise)return portfolioLoadPromise;
+  clearTimeout(portfolioRefreshTimer);portfolioRefreshTimer=null;
+  portfolioLoadPromise=(async()=>{
+    try{
+      const bundle=await fetchJson(PORTFOLIO_BUNDLE_URL,{timeoutMs:5000});
+      if(!validPortfolioBundle(bundle))throw new Error('inconsistent portfolio bundle');
+      if(!portfolioFeedIsFresh(bundle.dashboard))throw new Error('portfolio publication timestamp is stale or in the future');
+      // A new publication time alone must not collapse details or replace focused controls.
+      const fingerprint=JSON.stringify({...bundle,dashboard:{...bundle.dashboard,generatedAt:null}});
+      const changed=fingerprint!==renderedPortfolioFingerprint;
+      if(changed){
+        const currentView=captureRoadmapView();
+        if(dashboardState!==FALLBACK||!retainedRoadmapView)retainedRoadmapView=currentView;
+        else retainedRoadmapView={
+          ...currentView,
+          // Fallback exposes objectives only. Keep nested live detail state and
+          // the last usable filter, while honoring current objective choices.
+          expanded:new Map([...retainedRoadmapView.expanded,...currentView.expanded]),
+          filter:retainedRoadmapView.filter
+        };
+      }
+      dashboardState=bundle.dashboard;
+      document.getElementById('sync-error')?.classList.remove('show');
+      document.getElementById('roadmap-map-error')?.classList.remove('show');
+      DELIVERY_FOCUS=bundle.presentation.deliveryFocus;
+      DELIVERY_OUTLOOK_MILESTONES=bundle.presentation.milestones;
+      if(changed){
+        renderBaseline(dashboardState);renderNext(dashboardState);
+        const productsFingerprint=JSON.stringify(dashboardState.products);
+        if(productsFingerprint!==renderedProductFingerprint){
+          renderProducts(dashboardState);
+          renderedProductFingerprint=productsFingerprint;
+        }
+        renderRoadmapRelationships(bundle.roadmap);
+        restoreRoadmapView(retainedRoadmapView);
+        renderedPortfolioFingerprint=fingerprint;
+      }
+      text('live-updated',fmtDate(dashboardState.generatedAt));
+      text('live-refresh-status','Checks every minute while visible');
+    }catch(err){
+      // Never mix an older committed roadmap with a newer live product feed.
+      if(dashboardState!==FALLBACK){
+        if(dashboardState)retainedRoadmapView=captureRoadmapView();
+        dashboardState=FALLBACK;
+        DELIVERY_FOCUS={...OFFLINE_DELIVERY_FOCUS};
+        renderedPortfolioFingerprint=null;renderedProductFingerprint=null;
+        document.getElementById('sync-error')?.classList.add('show');
+        document.getElementById('roadmap-map-error')?.classList.add('show');
+        renderBaseline(FALLBACK);renderProducts(FALLBACK);renderNext(FALLBACK);
+        text('live-posture','SNAPSHOT · LIVE TELEMETRY UNAVAILABLE');
+        text('focus-state','UNAVAILABLE');
+        text('focus-state-detail','Valid live bundle required');
+        text('focus-caption-text','Current delivery focus and portability status require a valid live bundle.');
+        text('portability-state','UNAVAILABLE');
+        text('portability-accepted','Acceptance status unavailable');
+        text('portability-copy','Current portability status requires a valid live bundle.');
+        text('portability-note','No current acceptance claim is inferred.');
+        renderRoadmapFallback(FALLBACK);renderDeliveryOutlook(null);
+        restoreRoadmapView(retainedRoadmapView,{restoreFilter:false});
+      }
+      text('live-updated','Unavailable');
+      text('live-refresh-status','Unavailable · retrying every minute while visible');
+      console.warn('Portfolio bundle unavailable, invalid, stale, or timed out; using bounded fallback.',err);
+    }finally{
+      text('live-checked',fmtDate(new Date().toISOString()));
+    }
+  })().finally(()=>{
+    portfolioLoadPromise=null;
+    schedulePortfolioRefresh();
+  });
+  return portfolioLoadPromise;
+}
+function startPortfolioRefresh(){
+  if(portfolioRefreshStarted)return;
+  portfolioRefreshStarted=true;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden')schedulePortfolioRefresh();
+    else loadPortfolio();
+  });
+  if(typeof window!=='undefined')window.addEventListener('online',()=>{
+    if(document.visibilityState!=='hidden')loadPortfolio();
+  });
+  if(document.visibilityState!=='hidden')return loadPortfolio();
+}
+document.addEventListener('DOMContentLoaded',startPortfolioRefresh);
