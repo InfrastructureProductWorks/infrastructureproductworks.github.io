@@ -711,8 +711,14 @@ function loadPortfolio(){
       const changed=fingerprint!==renderedPortfolioFingerprint;
       if(changed){
         const currentView=captureRoadmapView();
-        if(dashboardState!==FALLBACK)retainedRoadmapView=currentView;
-        else if(retainedRoadmapView)retainedRoadmapView={...retainedRoadmapView,focusKey:currentView.focusKey};
+        if(dashboardState!==FALLBACK||!retainedRoadmapView)retainedRoadmapView=currentView;
+        else retainedRoadmapView={
+          ...currentView,
+          // Fallback exposes objectives only. Keep nested live detail state and
+          // the last usable filter, while honoring current objective choices.
+          expanded:new Map([...retainedRoadmapView.expanded,...currentView.expanded]),
+          filter:retainedRoadmapView.filter
+        };
       }
       dashboardState=bundle.dashboard;
       document.getElementById('sync-error')?.classList.remove('show');

@@ -317,6 +317,30 @@ function harness({realRendering=false}={}) {
     assert.equal(h.run('dashboardState===FALLBACK'),false);
   }
 
+  // Initial unavailable/stale loads have no preceding live view to retain. User
+  // interaction with the fallback still belongs to the current view on recovery.
+  for(const failure of ['offline','stale']){
+    const h=harness({realRendering:true}),workingFetch=h.context.fetch;
+    if(failure==='offline')h.context.fetch=async()=>{throw new Error('offline startup');};
+    else h.context.bundle.dashboard.generatedAt=new Date(h.now()-3_601_000).toISOString().replace('.000Z','Z');
+    await h.emit('DOMContentLoaded');
+    assert.equal(h.run('dashboardState===FALLBACK'),true);
+    const list=h.elements.get('roadmap-relationship-list');
+    const objective=()=>list.querySelectorAll('[data-roadmap-key]').find(item=>item.dataset.roadmapKey==='O6');
+    const fallbackObjective=objective();fallbackObjective.open=true;
+    fallbackObjective.querySelector('summary').focus();
+    await h.advance(60_000);
+    assert.equal(objective(),fallbackObjective,'Another unavailable check retains fallback interaction');
+    assert.equal(h.context.document.activeElement,fallbackObjective.querySelector('summary'));
+    h.context.fetch=workingFetch;
+    h.context.bundle.dashboard.generatedAt=new Date(h.now()).toISOString().replace('.000Z','Z');
+    await h.advance(60_000);
+    assert.equal(h.run('dashboardState===FALLBACK'),false);
+    assert.equal(objective().open,true,`${failure} startup recovery preserves fallback expansion`);
+    assert.equal(h.context.document.activeElement,objective().querySelector('summary'),`${failure} startup recovery preserves current summary focus`);
+    assert.equal(h.context.document.activeElement.focusOptions.preventScroll,true);
+  }
+
   // Use the real renderer to verify stable controls, expansion, active filtering
   // and keyboard focus across an automatic content update and outage recovery.
   const view=harness({realRendering:true});await view.emit('DOMContentLoaded');
@@ -352,9 +376,16 @@ function harness({realRendering=false}={}) {
   detail('O6-HKR1').querySelector('summary').focus();
   const viewFetch=view.context.fetch;view.context.fetch=async()=>{throw new Error('offline');};
   await view.advance(60_000);
+  detail('O6').open=false;
+  detail('O3').open=true;
   const outsideFocus=view.makeElement('a');outsideFocus.focus();
+  await view.advance(60_000);
+  assert.equal(detail('O6').open,false,'Unavailable polling preserves a user-collapsed fallback objective');
+  assert.equal(detail('O3').open,true,'Unavailable polling preserves a user-expanded fallback objective');
   view.context.fetch=viewFetch;await view.advance(60_000);
-  assert.equal(detail('O6').open,true);assert.equal(detail('O6-HKR1').open,true);
+  assert.equal(detail('O6').open,false,'Recovery honors objective collapse during the outage');
+  assert.equal(detail('O3').open,true,'Recovery honors objective expansion during the outage');
+  assert.equal(detail('O6-HKR1').open,true,'Recovery retains nested live detail state absent from fallback');
   assert.equal(view.context.document.activeElement,outsideFocus,'Recovery must not steal focus from outside the roadmap');
   assert.equal(view.filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.roadmapFilter,'active');
   console.log('Portfolio bundle: atomic validation, freshness boundaries, automatic refresh, hidden/online recovery, timed retries, single-flight and view preservation PASS');
