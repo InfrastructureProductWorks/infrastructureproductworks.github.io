@@ -347,6 +347,15 @@ function harness({realRendering=false}={}) {
   const host=view.elements.get('roadmap-relationship-list');
   const detail=key=>host.querySelectorAll('[data-roadmap-key]').find(item=>item.dataset.roadmapKey===key);
   const firstObjective=detail('O6'),firstHeadline=detail('O6-HKR1');
+  const copilotNotes=()=>host.querySelectorAll('p').filter(p=>p.textContent?.includes('Microsoft 365 Copilot'));
+  const assertCopilotPlacement=()=>{
+    const [note,...duplicates]=copilotNotes();
+    assert.ok(note&&duplicates.length===0,'Exactly one Copilot milestone belongs in the roadmap tree');
+    assert.equal(note.textContent,'Planned milestone: IPW agent in Microsoft 365 Copilot.');
+    assert.equal(note.closest('.roadmap-epic-card').querySelector('.roadmap-epic-id').textContent,'EP-16');
+    assert.equal(note.closest('[data-roadmap-key]').dataset.roadmapKey,'O6-HKR1');
+  };
+  assertCopilotPlacement();
   firstObjective.open=true;firstHeadline.open=true;
   view.filters.find(button=>button.dataset.roadmapFilter==='active').onclick();
   firstHeadline.querySelector('summary').focus();
@@ -355,6 +364,7 @@ function harness({realRendering=false}={}) {
   view.context.bundle.roadmap.epics['EP-16'].progressBasis+=' Updated bounded evidence.';
   await view.advance(60_000);
   assert.notEqual(detail('O6'),firstObjective,'Changed accepted evidence is rendered');
+  assertCopilotPlacement();
   assert.equal(detail('O6').open,true);assert.equal(detail('O6-HKR1').open,true);
   assert.equal(view.filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.roadmapFilter,'active');
   assert.equal(view.context.document.activeElement,detail('O6-HKR1').querySelector('summary'));
