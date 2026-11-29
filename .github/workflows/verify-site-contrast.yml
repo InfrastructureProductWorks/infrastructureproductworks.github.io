@@ -1,7 +1,7 @@
 name: Verify site text contrast
 on:
+  # Both contrast jobs are required for every PR, including documentation changes.
   pull_request:
-    paths: ['**/*.html', '**/*.css', '**/*.js', '**/*.cjs', '**/*.json', '.github/workflows/verify-site-contrast.yml']
   push:
     branches: [main]
     paths: ['**/*.html', '**/*.css', '**/*.js', '**/*.cjs', '**/*.json', '.github/workflows/verify-site-contrast.yml']
