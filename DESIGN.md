@@ -202,6 +202,29 @@ For measurable accessibility requirements, consult W3C's [contrast](https://www.
 
 ## Product-specific visual language
 
+### User-controlled depth and lifecycle exploration
+
+The homepage adds two progressive enhancements to the existing illustrations:
+a six-stop Drive-Thru tour and a six-stage illustrative environment lifecycle.
+Use the original artwork at its existing full width. Product selections expose
+authored descriptions and honest status labels; they do not connect the public
+demos or grant approval, provisioning or operational authority. The lifecycle
+scope note stays visible above every selected stage.
+
+Depth is optional and off initially. It requires explicit activation, a fine
+hover pointer and no reduced-motion preference. Keep rotation bounded to two
+degrees, stop work when the pointer leaves or the page loses focus, and revoke
+activation when motion preferences change. Lifecycle transitions occur only
+after a visitor selects a stage; there is no autoplay. Phone visitors use the
+same native buttons and range control, with no pointer-dependent requirement.
+
+All descriptions are readable in the initial HTML. Hide alternate panels only
+after the component validates its controls and its stylesheet readiness. A
+missing script or stylesheet must leave the static content intact. Keep the
+enhancement scoped to the homepage, preserve the existing navigation and
+debugger, and publish its CSS/JavaScript under verified content-hashed names.
+See [the interaction contract](docs/homepage-interactive-experience.md).
+
 The current illustration system is documented in [website visual system](docs/website-visual-system.md). The owner-selected Drive-Thru illustration is the homepage's primary visual, shown in full with a visible conceptual-scope caption. It communicates the customer request, product responsibilities and customer execution layer. Exact technical workflows remain editable SVG diagrams, including the former homepage workflow retained in the architecture section.
 
 Use editable SVG for exact labels and connections, with separately composed phone layouts for dense information. Keep white reading surfaces and forest-green actions. Prominent cards use landscape concept scenes from the Drive-Thru visual world: daylight, navy architecture, glass, restrained cyan detail and natural warmth. The hierarchy uses three image-and-text panels with readable example labels. Small utility and status roles use simple 24-unit line glyphs with explicit dimensions and visible HTML labels; do not restore glass app-icon tiles. Keep the original hero complete and nearly edge-to-edge up to 1672px, independent of reading-column widths. Conceptual screens and illustrations must say they are concepts or synthetic examples; they must never suggest accepted operational execution. See [the scene system](docs/product-scene-system.md) for image provenance, cache-safe delivery and sizing regression checks.

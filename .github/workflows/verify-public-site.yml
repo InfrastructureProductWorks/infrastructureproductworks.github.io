@@ -29,6 +29,13 @@ jobs:
           python3 scripts/build_visual_styles.py --check
           python3 scripts/test_visual_asset_contract.py
 
+      - name: Verify homepage experience packaging and behavior
+        run: |
+          python3 scripts/build_homepage_experience.py --check
+          python3 scripts/test_homepage_experience_assets.py
+          node --check assets/ipw-experience.js
+          node scripts/test_ipw_experience.cjs
+
   validate-ethics-boundary:
     name: validate-ethics-boundary
     runs-on: ubuntu-latest

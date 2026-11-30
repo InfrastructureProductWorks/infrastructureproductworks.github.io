@@ -1,5 +1,18 @@
 # Website owner tasks
 
+## Interactive experience disposition — November 30, 2026
+
+The owner authorized trying dimensional interaction on the approved artwork.
+The homepage now provides an optional pointer-depth effect, a product tour and
+a user-controlled illustrative lifecycle. All images, original content and
+capability boundaries remain. The walkthrough uses synthetic/target descriptions;
+it does not connect demos, run infrastructure, approve requests or publish new
+maturity claims. No new external asset, destination, credential, dependency,
+tracking provider or owner decision is needed for this change. Existing tasks
+WEB-001 through WEB-010 retain their individual dispositions and evidence needs;
+this interaction work does not close the ordinary-visitor acceptance follow-up
+in WEB-005 or establish operational readiness.
+
 Prepared and approved November 30, 2026. The owner accepted recommendations WEB-001 through WEB-007 and authorized closure of PR #192 through the repository's required checks, review and protected merge process. The publication decisions are resolved. Installation, timing, control coverage, visitor access and operational readiness still require evidence where identified below; approval does not establish those results.
 
 ## WEB-001: Confirm the capability availability matrix
