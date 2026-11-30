@@ -140,3 +140,35 @@ approved. A fresh route audit resolves all 2,072 local reference occurrences,
 including both PNG downloads, with no blocking findings. Exact-head CI and a
 fresh Codex review remain required before the normal protected merge; exact-main
 checks and deployment verification follow the merge.
+
+## Addendum: Crossplane Product API, Landing Zones & Reconciliation Debugger refinement — November 30, 2026
+
+Stacked cleanly on PR #192 (`cf309bcb695006d4101539d8bda3577340176821`).
+
+Four reviewed complete-source SHA-256 pins in `scripts/audit_private_references.py`
+were refreshed solely to match updated public marketing/architecture copy; all
+recognized public preview occurrences remain the exact unchanged public preview
+destination:
+
+| Source | Approved SHA-256 | Preview URL occurrences |
+| --- | --- | ---: |
+| `index.html` | `6c65f5072bede6e62e3e54030e6e2e50e0a5b663465fd39af4d2609ff9243d21` | 1 |
+| `forge/index.html` | `3de2e81728943eaa9f44f67e4db4347f8f450f8dcba76ea4039ab31ab191f5bb` | 2 |
+| `guides/content/forge.md` | `8f165ef3c36017034f86442385ea5d2b66e7afb576baf6cb45b96e0dc7165214` | 2 |
+| `guides/forge/index.html` | `d426845cb77c23dbbbd558430eac8c7764a6a12f29ecbbcf13f58b4e2311632a` | 3 |
+
+Both presentation PNG exports were re-rendered directly from the updated authored
+SVGs (`assets/ipw-unified-flow.svg` and `assets/iaap-hero.svg`) with full
+capability boundaries preserved:
+
+| Export | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/ipw-unified-flow.png` | 1280 × 3360 | 458,029 | `c05f0c76e24ec3c5f7dfac2ddba6e4bc279f19460b6b446c0e5e06737412d94b` |
+| `assets/ipw-platform-architecture.png` | 3200 × 2200 | 520,967 | `3a7cd85fef26532c7001757b90af1209886c9721702dc7e48f29cb792ec3b317` |
+
+Scanner logic, repository allowlists, exception patterns, security regression
+tests, preservation thresholds, publication manifests and CI workflows remain
+unchanged. Owner tasks `WEB-008` through `WEB-010` are appended to
+`WEBSITE_OWNER_TASKS.md` while preserving approved `WEB-001` through `WEB-007`
+dispositions verbatim.
+

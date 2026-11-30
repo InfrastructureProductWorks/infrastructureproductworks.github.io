@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1084" viewBox="0 0 1600 1084" role="img" aria-labelledby="title desc">
-  <title id="title">IPW target architecture: one product boundary with customer-controlled execution options</title>
-  <desc id="desc">The target architecture takes a Storefront, Backstage or Terraform/OpenTofu pull-request intake through a product contract and Guard checks with planned cost and risk classification. Approved standard or development envelopes can use a target fast lane; production, over-budget and custom requests require scoped review. Terraform/OpenTofu, HCP/TFE and Crossplane plus Kubernetes are peer target execution options. Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals, live costs and operational Day-2 remain unverified.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">IPW target architecture: Productized Cloud Services and Landing Zones via Crossplane APIs with a Terraform/OpenTofu bridge</title>
+  <desc id="desc">The target architecture lets developers request Productized Cloud Services and Productized Cloud Landing Zones through Storefront, Backstage or GitHub pull requests using Crossplane Claims or bridged Terraform/OpenTofu modules. Guard runs deterministic architecture checks and offline crossplane render validation alongside planned cost and risk tiering. Baked-in security minimums allow approved standard and dev requests to use a target fast lane while production, over-budget and custom exceptions route to scoped human review. Crossplane continuously reconciles desired state with a first-class Terraform/OpenTofu coexistence bridge, while the plain-English Reconciliation Debugger translates failures into actionable GitOps fixes and Assurance retains compliance evidence. Available today: Guard PR checks and synthetic demos. Live reconciliation, bridge parity, automatic approvals, live costs and operational Day-2 remain Roadmap.</desc>
   <defs>
     <marker id="arrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M2 2 11 7 2 12" fill="none" stroke="#7dd3fc" stroke-width="3"/>
@@ -8,76 +8,76 @@
     <style>
       text{font-family:Arial,Helvetica,sans-serif}
       .status{font-size:22px;font-weight:700;fill:#a7f3c1}
-      .title{font-size:48px;font-weight:700;fill:#f8fafc}
-      .subtitle{font-size:28px;fill:#d8e2ec}
-      .routing{font-size:24px;fill:#d8e2ec}
-      .heading{font-size:32px;font-weight:700;fill:#f8fafc}
-      .body{font-size:26px;fill:#d8e2ec}
+      .title{font-size:44px;font-weight:700;fill:#f8fafc}
+      .subtitle{font-size:26px;fill:#d8e2ec}
+      .routing{font-size:23px;fill:#d8e2ec}
+      .heading{font-size:31px;font-weight:700;fill:#f8fafc}
+      .body{font-size:25px;fill:#d8e2ec}
       .caption{font-size:22px;font-weight:700;letter-spacing:1px;fill:#a7f3c1}
-      .option{font-size:32px;font-weight:700;fill:#14243a}
-      .option-body{font-size:26px;fill:#344962}
-      .option-note{font-size:22px;fill:#344962}
-      .boundary{font-size:24px;fill:#f8fafc}
+      .option{font-size:30px;font-weight:700;fill:#14243a}
+      .option-body{font-size:24px;fill:#344962}
+      .option-note{font-size:21px;fill:#344962}
+      .boundary{font-size:23px;fill:#f8fafc}
       .connector{stroke:#7dd3fc;stroke-width:3;fill:none;marker-end:url(#arrow)}
     </style>
   </defs>
-  <rect width="1600" height="1084" rx="32" fill="#07172b"/>
-  <rect x="56" y="40" width="882" height="48" rx="12" fill="#103d2d"/>
+  <rect width="1600" height="1100" rx="32" fill="#07172b"/>
+  <rect x="56" y="40" width="940" height="48" rx="12" fill="#103d2d"/>
   <text x="76" y="72" class="status">TARGET ARCHITECTURE — capability status varies</text>
-  <text x="56" y="152" class="title">One product boundary. Three execution options.</text>
-  <text x="56" y="198" class="subtitle">The customer owns the environment, credentials and execution authority.</text>
-  <text x="56" y="232" class="routing">Target routing: approved standard/dev envelope → fast lane; prod, over budget or custom → scoped review.</text>
+  <text x="56" y="150" class="title">Productized Cloud Services &amp; Landing Zones via APIs.</text>
+  <text x="56" y="196" class="subtitle">Versioned Crossplane APIs with minimum security baked in—plus a Terraform/OpenTofu bridge.</text>
+  <text x="56" y="232" class="routing">Target routing: baked-in baseline enables Tier-1/dev fast lane; prod, over budget or custom → scoped review.</text>
   <g>
-    <rect x="56" y="250" width="440" height="206" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
-    <text x="84" y="302" class="heading">Request</text>
-    <text x="84" y="347" class="body">Storefront / Backstage</text>
-    <text x="84" y="383" class="body">or Terraform/OpenTofu PR</text>
-    <text x="84" y="419" class="body">Bounded product intent</text>
+    <rect x="56" y="254" width="440" height="208" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+    <text x="84" y="306" class="heading">1 · Request (Zero-kubectl)</text>
+    <text x="84" y="350" class="body">Storefront / Backstage or PR</text>
+    <text x="84" y="386" class="body">Services &amp; Landing Zones</text>
+    <text x="84" y="422" class="body">Claim or bridged Terraform</text>
   </g>
-  <path d="M508 353H564" class="connector"/>
+  <path d="M508 358H564" class="connector"/>
   <g>
-    <rect x="580" y="250" width="440" height="206" rx="22" fill="#103d2d" stroke="#4ac67a" stroke-width="2"/>
-    <text x="608" y="302" class="heading">Product contract</text>
-    <text x="608" y="347" class="body">Identity, version + inputs</text>
-    <text x="608" y="383" class="body">Policy + planned cost / risk</text>
-    <text x="608" y="419" class="body">Evidence + explicit authority</text>
+    <rect x="580" y="254" width="440" height="208" rx="22" fill="#103d2d" stroke="#4ac67a" stroke-width="2"/>
+    <text x="608" y="306" class="heading">2 · Guard &amp; Risk-Tier</text>
+    <text x="608" y="350" class="body">Guard + crossplane render</text>
+    <text x="608" y="386" class="body">Minimum baseline verified</text>
+    <text x="608" y="422" class="body">Planned: cost delta + tier</text>
   </g>
-  <path d="M1032 353H1088" class="connector"/>
+  <path d="M1032 358H1088" class="connector"/>
   <g>
-    <rect x="1104" y="250" width="440" height="206" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
-    <text x="1132" y="302" class="heading">Validate &amp; route</text>
-    <text x="1132" y="347" class="body">Guard policy checks</text>
-    <text x="1132" y="383" class="body">Planned cost + risk tier</text>
-    <text x="1132" y="419" class="body">Fast lane or scoped review</text>
+    <rect x="1104" y="254" width="440" height="208" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+    <text x="1132" y="306" class="heading">3 · Authorize</text>
+    <text x="1132" y="350" class="body">Tier-1/dev fast lane (target)</text>
+    <text x="1132" y="386" class="body">Prod / custom scoped review</text>
+    <text x="1132" y="422" class="body">Explicit Assurance authority</text>
   </g>
-  <text x="56" y="512" class="caption">CUSTOMER-CONTROLLED EXECUTION — PEER TARGET OPTIONS</text>
-  <path d="M1324 456V558H276" fill="none" stroke="#7dd3fc" stroke-width="3"/>
-  <path d="M276 558V586" class="connector"/>
-  <path d="M800 558V586" class="connector"/>
-  <path d="M1324 558V586" class="connector"/>
+  <text x="56" y="516" class="caption">4 · CONTINUOUS RECONCILIATION, COEXISTENCE BRIDGE &amp; DIAGNOSTICS</text>
+  <path d="M1324 462V562H276" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M276 562V590" class="connector"/>
+  <path d="M800 562V590" class="connector"/>
+  <path d="M1324 562V590" class="connector"/>
   <g>
-    <rect x="56" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
-    <text x="84" y="651" class="option">Terraform/OpenTofu</text>
-    <text x="84" y="696" class="option-body">Customer-owned plan + apply</text>
-    <text x="84" y="742" class="option-note">TARGET OPTION · parity unverified</text>
-  </g>
-  <g>
-    <rect x="580" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
-    <text x="608" y="651" class="option">HCP/TFE</text>
-    <text x="608" y="696" class="option-body">Workspace policy + run workflow</text>
-    <text x="608" y="742" class="option-note">TARGET OPTION · parity unverified</text>
+    <rect x="56" y="604" width="440" height="184" rx="22" fill="#edf6f1" stroke="#4ac67a" stroke-width="3"/>
+    <text x="84" y="655" class="option">Crossplane Product APIs</text>
+    <text x="84" y="699" class="option-body">Core composable control plane</text>
+    <text x="84" y="745" class="option-note">CORE TARGET · live ops: Roadmap</text>
   </g>
   <g>
-    <rect x="1104" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
-    <text x="1132" y="651" class="option">Crossplane + Kubernetes</text>
-    <text x="1132" y="696" class="option-body">Declarative reconciliation</text>
-    <text x="1132" y="742" class="option-note">TARGET OPTION · parity unverified</text>
+    <rect x="580" y="604" width="440" height="184" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
+    <text x="608" y="655" class="option">Terraform / OpenTofu Bridge</text>
+    <text x="608" y="699" class="option-body">Existing modules &amp; HCP/TFE</text>
+    <text x="608" y="745" class="option-note">DAY-1 COEXISTENCE · Roadmap</text>
   </g>
-  <path d="M276 780V810H1324V780" fill="none" stroke="#7dd3fc" stroke-width="3"/>
-  <path d="M800 780V826" class="connector"/>
-  <rect x="56" y="840" width="1488" height="126" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
-  <text x="84" y="887" class="heading">Target: Day-2 lifecycle + evidence</text>
-  <text x="84" y="931" class="body">Status, governed change, recovery and retirement remain intended capabilities.</text>
-  <text x="56" y="1017" class="boundary">Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals,</text>
-  <text x="56" y="1051" class="boundary">live costs and operational Day-2 remain unverified.</text>
+  <g>
+    <rect x="1104" y="604" width="440" height="184" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
+    <text x="1132" y="655" class="option">Reconciliation Debugger</text>
+    <text x="1132" y="699" class="option-body">Plain-English + GitOps diffs</text>
+    <text x="1132" y="745" class="option-note">READ-ONLY · Skill + bounded AI</text>
+  </g>
+  <path d="M276 788V818H1324V788" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M800 788V834" class="connector"/>
+  <rect x="56" y="848" width="1488" height="126" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+  <text x="84" y="895" class="heading">Target: Day-2 lifecycle + Assurance compliance evidence</text>
+  <text x="84" y="939" class="body">Continuous drift enforcement, resize, TTL teardown and SOC 2 / ISO 27001 / NIST evidence bundles.</text>
+  <text x="56" y="1028" class="boundary">Available today: Guard PR checks and synthetic demos. Live Crossplane reconciliation, Terraform bridge parity,</text>
+  <text x="56" y="1062" class="boundary">automatic approvals, live costs, embedded debugger and operational Day-2 remain Roadmap.</text>
 </svg>
