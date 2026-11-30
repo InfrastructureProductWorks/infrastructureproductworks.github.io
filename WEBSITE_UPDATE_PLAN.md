@@ -1,0 +1,54 @@
+# IPW website repositioning plan
+
+## Baseline and discovery
+
+- Base: `bea5e47be26d5b3741d385c235327113507673ce`, inspected November 30, 2026.
+- Stack: buildless HTML, shared CSS and small browser JavaScript modules; GitHub Pages hosting. No frontend framework, CMS, TypeScript build, or root package manager is present.
+- Content: 37 declared routes, 21 search-indexed routes, six Markdown application guides and seven generated guide pages. Python builds/validates guides; Node and Python exercise publication, portfolio, demo, funding and inquiry contracts.
+- Identity: existing white/light surfaces, deep blue text, green emphasis, blue navigation, Inter/system typography and dark explanatory diagrams. Retain these tokens and the drive-thru/product metaphor.
+- Audit: product names dominate the homepage; some general diagrams make human review and Crossplane mandatory. Specific synthetic demonstrations really do stop at human review and must retain that behavior. Existing-estate adoption is underexplained. Numeric delivery/ROI claims lack a measured customer baseline.
+- Evidence: Guard's hosted GitHub App supports bounded pull-request analysis, including Terraform/OpenTofu files. Public portfolio posture remains `CONTINUE_VALIDATION`. Synthetic lifecycle and cost examples do not establish live executor parity, autonomous approval, live pricing, production recovery or customer acceptance.
+
+## Implementation
+
+1. Lead the homepage with developer self-service and automated governance, one platform, a real Guard quickstart destination, and architecture access.
+2. Add a four-step unified target flow, six capability pillars, a fair comparison, a four-stage adoption path and a visible maturity matrix.
+3. Move detailed product/operating-model material into accessible, useful “Under the hood” disclosures on the existing homepage. Retain existing routes and meaningful media; remove unsupported performance figures.
+4. Update architecture, execution-option and application pages, relevant guides, metadata and diagram labels. Keep actual synthetic demo states, data, authority boundaries, telemetry calculations and controls intact.
+5. Replace the obsolete sequential approval/Crossplane illustration with an authored SVG diagram and its raster derivative. Preserve existing asset references and clearly label intended architecture.
+6. Record unresolved owner decisions in `WEBSITE_OWNER_TASKS.md`, with safe defaults and exact affected files.
+7. Complete source review, unchanged repository gates, guide build, JavaScript syntax checks, internal-link/asset validation and rendered desktop/tablet/phone/keyboard checks.
+
+## Claim rules
+
+- “Available” identifies a documented runnable capability and its bounded scope, including synthetic demonstrations where stated.
+- “Beta / Staging” must specify the actual evaluation environment; it must not imply accepted shared staging when that acceptance is pending.
+- “In Rollout” requires deployment/release evidence. Do not infer it from a planned task or an engineering percentage.
+- “Roadmap” identifies intended capabilities without proven operational acceptance.
+- Terraform/OpenTofu, HCP Terraform/TFE and Crossplane have equal architectural placement; this does not assert equal proven runtime support.
+- Guard analysis and the standalone evaluation experience do not require customer Kubernetes. Crossplane's selected execution path does.
+- Fifteen minutes is an onboarding goal awaiting a clean-adopter timing check. The primary action names the real quickstart, without a completion-time promise.
+- Planned control mappings support evidence preparation, not certification or an audit opinion. Omit unsupported ROI, speed and DIY implementation-duration numbers.
+
+## Preservation and review
+
+The existing per-page content/media controls, exact demo assertions, public repository allowlist and complete-source pins remain in force. Native disclosures provide progressive detail rather than concealing warnings or evidence limitations. Current scope labels remain beside claims and launch actions.
+
+Changed pinned sources receive independent full-source and exact-public-span review before any manual digest update. New diagrams are intentionally public target architecture, authored for this website; no private runtime code, prompts, entitlement logic, fixtures or operational coordinates are copied into them.
+
+## Publication and completion
+
+Implementation proceeds on `website/developer-self-service-positioning-20261130`. The reviewable branch and draft PR contain public-safe material. Production publication remains pending the two explicitly requested P0 owner decisions in `WEBSITE_OWNER_TASKS.md`. Implementation, source review and validation proceed without additional confirmation.
+
+## Implemented and verified
+
+- Rebuilt the homepage around one platform story, a real Guard quickstart, four-step target flow, six capability pillars, fair comparison, progressive adoption and a dated maturity matrix. Moved the detailed six-module model and retained architecture into native disclosures.
+- Added an on-site Guard installation-to-first-check procedure. Updated the execution-options route, operating model, module pages, overview pages and relevant guide source/output pairs. Corrected legacy diagrams and current synthetic handoff descriptions in the same pass.
+- Preserved the existing light visual identity, navigation, demo behavior, telemetry and deployment controls. Added scoped responsive CSS, authored SVG diagrams and a matching raster derivative, without new runtime dependencies.
+- Rebuilt all seven generated guides and verified byte-for-byte source/output consistency. Guide routes and anchors, 36-page navigation, public wording, SEO for 21 sitemap routes, public surface/projection controls and content preservation pass.
+- Independently audited all 37 declared routes: 2,070 local reference occurrences and 330 fragments resolve; 454 HTML IDs have no per-document duplicates. All 36 content pages have one H1 and main; the remaining route is the intentional redirect. Referenced SVG, raster, stylesheet, script, JSON, webmanifest and PDF assets validate or exist as appropriate. All 20 JSON-LD blocks parse.
+- All 14 browser JavaScript assets pass Node syntax checks. Guard, Assurance, portfolio publication/refresh, funding and inquiry tests pass. The publication suite covers 85,752 negative placements; all 32 security regression tests pass. Private-reference and public-exposure gates pass after independent review and manual maintenance of only six approved source digests.
+- Rendered the homepage at 320, 390, 768 and 1440px widths, including expanded disclosures, without document-width overflow. Inspected Guard, execution options and operating-model layouts. Verified keyboard menu/disclosure operation, skip-link focus on main and keyboard scrolling in the comparison region. Normal exact-head CI supplies the broader page/demo contrast and browser matrix.
+- The independent complete-source review is recorded in `docs/website-repositioning-contract-review.md`. Scanner logic, tests, allowlists, preservation thresholds, workflows and runtime data remain unchanged.
+
+This buildless repository has no root framework build, TypeScript typecheck or generic lint command. Its guide generator, syntax checks and repository validators are the applicable build/quality gates. Exact-head PR results and any subsequent review disposition are recorded on GitHub. External installation/booking availability, clean-adopter timing and ordinary-visitor access still require the owner actions listed separately.

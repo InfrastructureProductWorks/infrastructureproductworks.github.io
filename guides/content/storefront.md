@@ -6,6 +6,8 @@ Infrastructure Product Works | Version 1.0 | September 24, 2026
 
 Use this guide to choose a product, submit a synthetic order, understand admission results, and inspect the evidence for that order. The current public application ends at governed review. Completing an order does not create infrastructure.
 
+Storefront is the request experience within the [IPW platform design](/operating-model/#unified-platform). The target operating model distinguishes [standard requests from exceptions](/operating-model/#risk-based-paths): valid existing authority can support routine fulfillment, while a new or exceptional decision follows customer policy. The review stop documented below is the current synthetic preview's exact boundary, not a requirement for a fresh manual approval on every future request. The [existing-estate adoption path](/operating-model/#existing-estate) remains a target; the cost-lab reuse fixture does not discover or adopt live resources.
+
 ## 1 Getting started
 
 Open [Storefront](https://infrastructureproductworks-storefront-44yf.onrender.com/). If a hosting startup screen appears, allow the application to finish loading. No cloud account or cloud credentials are needed for this evaluation.

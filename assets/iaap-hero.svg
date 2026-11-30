@@ -1,1 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">Infrastructure Product Works governed human and agent architecture</title><desc id="desc">Humans use Storefront and enterprise portals while AI agents use an MCP-compatible discovery surface. Both converge on one governed product catalog and stable product contracts before deterministic governance, Forge realization, and replaceable Crossplane Terraform or native API fulfillment across AWS Azure and GCP.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061426"/><stop offset=".55" stop-color="#08213b"/><stop offset="1" stop-color="#071728"/></linearGradient><linearGradient id="catalog" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#079447"/><stop offset="1" stop-color="#16c45d"/></linearGradient><linearGradient id="ai" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="control" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087df1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#7dd3fc"/></marker><style>.k{font:700 17px Arial,sans-serif;letter-spacing:4px;fill:#38bdf8}.title{font:800 54px Arial,sans-serif;fill:#f8fafc}.tag{font:600 22px Arial,sans-serif;fill:#e2e8f0}.pill{font:700 13px Arial,sans-serif;fill:#f8fafc}.ct{font:800 23px Arial,sans-serif;fill:#fff}.cs{font:500 16px Arial,sans-serif;fill:#e5eef8}.tiny{font:600 13px Arial,sans-serif;fill:#cbd5e1}.proof{font:800 25px Arial,sans-serif;fill:#f8fafc}.cloud{font:800 22px Arial,sans-serif;fill:#f8fafc}.foot{font:500 14px Arial,sans-serif;fill:#bae6fd}</style></defs><rect x="25" y="25" width="1550" height="850" rx="46" fill="url(#bg)" stroke="#1e6b94" stroke-width="2"/><text x="90" y="85" class="k">INFRASTRUCTURE-AS-A-PRODUCT</text><text x="90" y="145" class="title">One governed product system. Multiple consumption surfaces.</text><text x="90" y="187" class="tag">Humans and agents discover the same governed products. Authority stays explicit.</text><g transform="translate(90 235)"><rect width="300" height="42" rx="21" fill="#092238" stroke="#0ea5e9" stroke-width="2"/><text x="150" y="27" text-anchor="middle" class="pill">HUMAN CONSUMPTION</text></g><g transform="translate(90 300)"><rect width="300" height="145" rx="24" fill="#08223a" stroke="#22bdf2" stroke-width="2"/><text x="28" y="48" class="ct">Storefront / Backstage</text><text x="28" y="83" class="cs">browse • configure • order</text><text x="28" y="112" class="cs">stable product experience</text></g><g transform="translate(90 485)"><rect width="300" height="42" rx="21" fill="#211333" stroke="#a855f7" stroke-width="2"/><text x="150" y="27" text-anchor="middle" class="pill">AGENT CONSUMPTION</text></g><g transform="translate(90 550)"><rect width="300" height="145" rx="24" fill="url(#ai)" stroke="#c084fc" stroke-width="2"/><text x="28" y="48" class="ct">IPW MCP Surface</text><text x="28" y="83" class="cs">discover governed products</text><text x="28" y="112" class="cs">structured agent interface</text></g><g transform="translate(500 330)"><rect width="355" height="270" rx="30" fill="url(#catalog)" stroke="#34d399" stroke-width="2.5"/><text x="34" y="52" class="ct">Governed Product Catalog</text><text x="34" y="90" class="cs">one product identity + version</text><text x="34" y="120" class="cs">security baseline + evidence</text><text x="34" y="150" class="cs">entitlements + cost boundaries</text><text x="34" y="180" class="cs">lifecycle + bounded inputs</text><rect x="34" y="204" width="286" height="42" rx="13" fill="#052e16" opacity=".48"/><text x="177" y="231" text-anchor="middle" class="tiny">OUTCOMES, NOT IMPLEMENTATION TOPOLOGY</text></g><g transform="translate(930 275)"><rect width="250" height="175" rx="25" fill="#33240d" stroke="#f59e0b" stroke-width="2"/><text x="28" y="48" class="ct">Governance</text><text x="28" y="82" class="cs">Guard + entitlements</text><text x="28" y="111" class="cs">policy + evidence</text><text x="28" y="140" class="cs">human/material review</text></g><g transform="translate(930 495)"><rect width="250" height="175" rx="25" fill="#2b1748" stroke="#a855f7" stroke-width="2"/><text x="28" y="48" class="ct">Forge + Assurance</text><text x="28" y="82" class="cs">realize governed products</text><text x="28" y="111" class="cs">preserve authority</text><text x="28" y="140" class="cs">custody + provenance</text></g><g transform="translate(1270 330)"><rect width="240" height="270" rx="30" fill="url(#control)" stroke="#38bdf8" stroke-width="2.5"/><text x="28" y="52" class="ct">Fulfillment</text><text x="28" y="90" class="cs">Crossplane</text><text x="28" y="120" class="cs">Terraform</text><text x="28" y="150" class="cs">Native APIs</text><text x="28" y="190" class="tiny">replaceable implementation</text><text x="28" y="216" class="tiny">behind the product boundary</text></g><g stroke="#7dd3fc" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M390 372 C438 372 454 400 500 418"/><path d="M390 622 C438 622 454 560 500 538"/><path d="M855 420 C890 408 900 382 930 370"/><path d="M855 515 C890 528 900 560 930 575"/><path d="M1180 370 C1220 390 1230 420 1270 435"/><path d="M1180 575 C1220 552 1230 520 1270 500"/></g><g transform="translate(500 640)"><rect width="680" height="88" rx="22" fill="#092035" stroke="#ec4899" stroke-width="2"/><text x="28" y="38" class="proof">MCP is interoperability, not infrastructure authority.</text><text x="28" y="65" class="cs">MCP → direct apply / privileged cloud / IAM / self-approval = denied by architecture</text></g><g transform="translate(930 760)"><rect width="120" height="58" rx="17" fill="#17202d" stroke="#f59e0b" stroke-width="2"/><text x="60" y="36" text-anchor="middle" class="cloud">AWS</text></g><g transform="translate(1070 760)"><rect width="130" height="58" rx="17" fill="#17202d" stroke="#38bdf8" stroke-width="2"/><text x="65" y="36" text-anchor="middle" class="cloud">Azure</text></g><g transform="translate(1220 760)"><rect width="120" height="58" rx="17" fill="#17202d" stroke="#22c55e" stroke-width="2"/><text x="60" y="36" text-anchor="middle" class="cloud">GCP</text></g><path d="M1390 600 C1390 700 1150 700 1150 755" fill="none" stroke="#7dd3fc" stroke-width="2.5" marker-end="url(#arrow)"/><g transform="translate(90 760)"><rect width="720" height="58" rx="18" fill="#0b1f2d" stroke="#22c55e" stroke-width="1.7"/><text x="28" y="25" class="tiny">Productize first: raw cloud service → governed service product → composite product → discovery.</text><text x="28" y="45" class="tiny">Security, architecture, FinOps, entitlements, lifecycle and evidence remain part of the product definition.</text></g><text x="1510" y="845" text-anchor="end" class="foot">Infrastructure Product Works™ • governed agentic interoperability reference architecture</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1084" viewBox="0 0 1600 1084" role="img" aria-labelledby="title desc">
+  <title id="title">IPW target architecture: one product boundary with customer-controlled execution options</title>
+  <desc id="desc">The target architecture takes a Storefront, Backstage or Terraform/OpenTofu pull-request intake through a product contract and Guard checks with planned cost and risk classification. Approved standard or development envelopes can use a target fast lane; production, over-budget and custom requests require scoped review. Terraform/OpenTofu, HCP/TFE and Crossplane plus Kubernetes are peer target execution options. Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals, live costs and operational Day-2 remain unverified.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 11 7 2 12" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .status{font-size:22px;font-weight:700;fill:#a7f3c1}
+      .title{font-size:48px;font-weight:700;fill:#f8fafc}
+      .subtitle{font-size:28px;fill:#d8e2ec}
+      .routing{font-size:24px;fill:#d8e2ec}
+      .heading{font-size:32px;font-weight:700;fill:#f8fafc}
+      .body{font-size:26px;fill:#d8e2ec}
+      .caption{font-size:22px;font-weight:700;letter-spacing:1px;fill:#a7f3c1}
+      .option{font-size:32px;font-weight:700;fill:#14243a}
+      .option-body{font-size:26px;fill:#344962}
+      .option-note{font-size:22px;fill:#344962}
+      .boundary{font-size:24px;fill:#f8fafc}
+      .connector{stroke:#7dd3fc;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="1084" rx="32" fill="#07172b"/>
+  <rect x="56" y="40" width="882" height="48" rx="12" fill="#103d2d"/>
+  <text x="76" y="72" class="status">TARGET ARCHITECTURE — capability status varies</text>
+  <text x="56" y="152" class="title">One product boundary. Three execution options.</text>
+  <text x="56" y="198" class="subtitle">The customer owns the environment, credentials and execution authority.</text>
+  <text x="56" y="232" class="routing">Target routing: approved standard/dev envelope → fast lane; prod, over budget or custom → scoped review.</text>
+  <g>
+    <rect x="56" y="250" width="440" height="206" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+    <text x="84" y="302" class="heading">Request</text>
+    <text x="84" y="347" class="body">Storefront / Backstage</text>
+    <text x="84" y="383" class="body">or Terraform/OpenTofu PR</text>
+    <text x="84" y="419" class="body">Bounded product intent</text>
+  </g>
+  <path d="M508 353H564" class="connector"/>
+  <g>
+    <rect x="580" y="250" width="440" height="206" rx="22" fill="#103d2d" stroke="#4ac67a" stroke-width="2"/>
+    <text x="608" y="302" class="heading">Product contract</text>
+    <text x="608" y="347" class="body">Identity, version + inputs</text>
+    <text x="608" y="383" class="body">Policy + planned cost / risk</text>
+    <text x="608" y="419" class="body">Evidence + explicit authority</text>
+  </g>
+  <path d="M1032 353H1088" class="connector"/>
+  <g>
+    <rect x="1104" y="250" width="440" height="206" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+    <text x="1132" y="302" class="heading">Validate &amp; route</text>
+    <text x="1132" y="347" class="body">Guard policy checks</text>
+    <text x="1132" y="383" class="body">Planned cost + risk tier</text>
+    <text x="1132" y="419" class="body">Fast lane or scoped review</text>
+  </g>
+  <text x="56" y="512" class="caption">CUSTOMER-CONTROLLED EXECUTION — PEER TARGET OPTIONS</text>
+  <path d="M1324 456V558H276" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M276 558V586" class="connector"/>
+  <path d="M800 558V586" class="connector"/>
+  <path d="M1324 558V586" class="connector"/>
+  <g>
+    <rect x="56" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
+    <text x="84" y="651" class="option">Terraform/OpenTofu</text>
+    <text x="84" y="696" class="option-body">Customer-owned plan + apply</text>
+    <text x="84" y="742" class="option-note">TARGET OPTION · parity unverified</text>
+  </g>
+  <g>
+    <rect x="580" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
+    <text x="608" y="651" class="option">HCP/TFE</text>
+    <text x="608" y="696" class="option-body">Workspace policy + run workflow</text>
+    <text x="608" y="742" class="option-note">TARGET OPTION · parity unverified</text>
+  </g>
+  <g>
+    <rect x="1104" y="600" width="440" height="180" rx="22" fill="#edf6f1" stroke="#a6d5b7" stroke-width="2"/>
+    <text x="1132" y="651" class="option">Crossplane + Kubernetes</text>
+    <text x="1132" y="696" class="option-body">Declarative reconciliation</text>
+    <text x="1132" y="742" class="option-note">TARGET OPTION · parity unverified</text>
+  </g>
+  <path d="M276 780V810H1324V780" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M800 780V826" class="connector"/>
+  <rect x="56" y="840" width="1488" height="126" rx="22" fill="#0d2944" stroke="#3996c8" stroke-width="2"/>
+  <text x="84" y="887" class="heading">Target: Day-2 lifecycle + evidence</text>
+  <text x="84" y="931" class="body">Status, governed change, recovery and retirement remain intended capabilities.</text>
+  <text x="56" y="1017" class="boundary">Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals,</text>
+  <text x="56" y="1051" class="boundary">live costs and operational Day-2 remain unverified.</text>
+</svg>

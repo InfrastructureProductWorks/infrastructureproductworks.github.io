@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1608" viewBox="0 0 640 1608" role="img" aria-labelledby="title desc">
+  <title id="title">IPW target operating model: from a product request to evidence</title>
+  <desc id="desc">Four target steps: order or open a pull request; Guard checks with planned cost and risk classification; an approved standard or development envelope or scoped review; and customer-controlled execution with lifecycle evidence. Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals, live costs and operational Day-2 remain unverified.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#0f6fae" stroke-width="2"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .status{font-size:20px;font-weight:700;fill:#135b35}
+      .status-detail{font-size:19px;fill:#135b35}
+      .title{font-size:44px;font-weight:700;fill:#14243a}
+      .subtitle{font-size:28px;fill:#344962}
+      .intro{font-size:22px;fill:#4b6076}
+      .step-title{font-size:30px;font-weight:700;fill:#14243a}
+      .number{font-size:24px;font-weight:700;fill:#ffffff;text-anchor:middle}
+      .body{font-size:26px;fill:#344962}
+      .body-compact{font-size:24px;fill:#344962}
+      .note{font-size:22px;fill:#4b6076}
+      .boundary-title{font-size:19px;font-weight:700;letter-spacing:1px;fill:#a7f3c1}
+      .boundary{font-size:24px;fill:#f8fafc}
+      .card{fill:#ffffff;stroke:#d7e1ea;stroke-width:2}
+      .connector{stroke:#0f6fae;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="640" height="1608" rx="24" fill="#f5f8fb"/>
+  <rect x="32" y="24" width="576" height="60" rx="12" fill="#e8f4ee" stroke="#b7dcc6"/>
+  <text x="52" y="49" class="status">TARGET OPERATING MODEL —</text>
+  <text x="52" y="73" class="status-detail">capability status varies</text>
+  <text x="32" y="139" class="title">Order the outcome.</text>
+  <text x="32" y="180" class="subtitle">A governed product drive-thru.</text>
+  <text x="32" y="216" class="intro">One contract. Explicit authority. Evidence.</text>
+  <g>
+    <rect x="32" y="246" width="576" height="201" rx="18" class="card"/>
+    <circle cx="68" cy="283" r="22" fill="#15803d"/>
+    <text x="68" y="292" class="number">1</text>
+    <text x="104" y="294" class="step-title">Order or open a PR</text>
+    <text x="56" y="344" class="body">Storefront / Backstage</text>
+    <text x="56" y="380" class="body">or a Terraform/OpenTofu PR</text>
+    <text x="56" y="420" class="note">A bounded request, not permission to act.</text>
+  </g>
+  <path d="M320 455V478" class="connector"/>
+  <g>
+    <rect x="32" y="490" width="576" height="201" rx="18" class="card"/>
+    <circle cx="68" cy="527" r="22" fill="#15803d"/>
+    <text x="68" y="536" class="number">2</text>
+    <text x="104" y="538" class="step-title">Guard, price &amp; risk-tier</text>
+    <text x="56" y="588" class="body">Policy checks</text>
+    <text x="56" y="624" class="body-compact">Planned: cost delta + risk classification</text>
+    <text x="56" y="664" class="note">A finding supports a decision.</text>
+  </g>
+  <path d="M320 699V723" class="connector"/>
+  <g>
+    <rect x="32" y="735" width="576" height="253" rx="18" class="card"/>
+    <circle cx="68" cy="772" r="22" fill="#15803d"/>
+    <text x="68" y="781" class="number">3</text>
+    <text x="104" y="783" class="step-title">Fast lane or scoped review</text>
+    <rect x="56" y="809" width="528" height="73" rx="10" fill="#e8f4ee"/>
+    <text x="72" y="837" class="body-compact">Target fast lane: approved</text>
+    <text x="72" y="868" class="body-compact">standard / development envelope.</text>
+    <rect x="56" y="896" width="528" height="73" rx="10" fill="#fff5e4"/>
+    <text x="72" y="924" class="body-compact">Prod, over budget or custom:</text>
+    <text x="72" y="955" class="body-compact">scoped review + explicit authority.</text>
+  </g>
+  <path d="M320 996V1020" class="connector"/>
+  <g>
+    <rect x="32" y="1032" width="576" height="278" rx="18" class="card"/>
+    <circle cx="68" cy="1069" r="22" fill="#15803d"/>
+    <text x="68" y="1078" class="number">4</text>
+    <text x="104" y="1080" class="step-title">Execute &amp; prove</text>
+    <text x="56" y="1130" class="body">Customer-controlled execution:</text>
+    <text x="56" y="1166" class="body">Terraform/OpenTofu · HCP/TFE</text>
+    <text x="56" y="1202" class="body">or Crossplane + Kubernetes</text>
+    <text x="56" y="1238" class="body-compact">Target: Day-2 lifecycle + evidence</text>
+    <text x="56" y="1279" class="note">Execution parity remains unverified.</text>
+  </g>
+  <rect x="32" y="1354" width="576" height="225" rx="18" fill="#0b223c"/>
+  <text x="56" y="1390" class="boundary-title">CURRENT CAPABILITY BOUNDARY</text>
+  <text x="56" y="1433" class="boundary">Available today: Guard PR checks and</text>
+  <text x="56" y="1467" class="boundary">synthetic demos. Execution parity,</text>
+  <text x="56" y="1501" class="boundary">automatic approvals, live costs and</text>
+  <text x="56" y="1535" class="boundary">operational Day-2 remain unverified.</text>
+</svg>
