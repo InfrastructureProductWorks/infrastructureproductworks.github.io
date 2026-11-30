@@ -12,8 +12,10 @@ It updates public marketing, architecture, guides and authored diagrams.
 
 The source is intentionally public. It contains no copied private implementation
 code, prompts, entitlement rules, regression fixtures or operational coordinates.
-The two P0 owner decisions in `WEBSITE_OWNER_TASKS.md` remain pending. A reviewed
-source contract does not establish product readiness or authorize publication.
+At the initial source review, the two P0 owner decisions in
+`WEBSITE_OWNER_TASKS.md` were pending. The subsequent owner disposition and
+homepage export-link review are recorded below. Source-contract review alone
+does not establish product readiness or authorize publication.
 
 ## Independently reviewed complete sources
 
@@ -91,4 +93,50 @@ Content preservation, guide generation/validation, public language and 36-page
 navigation checks passed during review. Preservation emits existing baseline
 relative-path diagnostics for unchanged Northstar demo stylesheets and reports
 PASS. This review does not replace exact-head CI, required PR review, repository
-protections or the explicitly requested P0 owner confirmation before publishing.
+protections or the owner publication decision recorded below.
+
+## Owner approval and export-link review — November 30, 2026
+
+The owner accepted recommendations WEB-001 through WEB-007 and authorized PR
+#192's protected review and merge process. The approved scope retains the
+conservative availability matrix, duration-free Guard quickstart, existing
+documentation/demo entry, target-only framework mappings, access controls and
+aggregate reporting. It adds high-resolution PNG exports and defers PDF until
+a handout is needed. These decisions do not establish installation success,
+elapsed time, control coverage, ordinary-visitor acceptance or operational
+readiness. The remaining evidence work is explicit in the owner-task record.
+
+Both PNGs were rendered with Inkscape directly from the previously reviewed,
+unchanged authored SVGs. Independent visual inspection and full image decoding
+confirmed the dimensions, readable text and complete capability disclaimers.
+The homepage adds two same-origin download links with rounded decimal file
+sizes; its existing navigation, links, styles and executable behavior are
+unchanged.
+
+| Export | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/ipw-unified-flow.png` | 1280 × 3216 | 498,217 | `c7ab7694b1827fd03cf1c1d93804d7e4e4a98ab50ea2a09ebb228dbb66842f73` |
+| `assets/ipw-platform-architecture.png` | 3200 × 2168 | 629,163 | `a0804c5172c24248c5573a0799837fab57c20bccd42b74a695fcb3e52e46b614` |
+
+A reviewer who did not author the homepage change independently read the
+complete 95,934-byte candidate and its exact recognized public exception before
+the manual pin update. The approved homepage SHA-256 is
+`cd883f942cfa856c62aa1430efabc357ba68a686b873872eab7f0d5faf16bd37`.
+The same single intentional preview span is now at UTF-8 byte range
+`[94031, 94071)`, zero-based with the end excluded. Only the 301-byte download
+paragraph and final newline changed from the previously reviewed homepage.
+
+The unchanged scanner rejected the new homepage under its old pin and accepted
+only the exact candidate path, raw bytes and approved digest. Missing or wrong
+bindings and changed source bytes rejected. Altered preview hosts and injected
+unknown repository coordinates also rejected with matching candidate digests.
+Only the homepage entry was manually updated in this amendment; the other five
+approved source digests above remain unchanged. The first review table and byte
+ranges remain a historical record of the original implementation revision.
+
+The updated owner-task and plan dispositions were independently checked and
+approved. A fresh route audit resolves all 2,072 local reference occurrences,
+83 distinct local targets and 330 fragments across the 37 declared routes,
+including both PNG downloads, with no blocking findings. Exact-head CI and a
+fresh Codex review remain required before the normal protected merge; exact-main
+checks and deployment verification follow the merge.
