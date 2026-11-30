@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" role="img" aria-labelledby="guard-art-title guard-art-desc">
+<title id="guard-art-title">IaaP Guard: a pull request, a finding, and source-bound evidence</title>
+<desc id="guard-art-desc">Synthetic workflow illustration, not a live product screenshot. A proposed Terraform network range overlaps an existing range. IaaP Guard returns an architecture finding and binds evidence to the source context. The illustrated ranges are fictional examples. Guard validates proposed configuration; repository owners retain approval, merge and deployment authority.</desc>
+<defs><pattern id="guard-grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd8d0"/></pattern><marker id="guard-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="m2 1 3 3-3 3" fill="none" stroke="#5d8973" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="900" height="980" fill="#f4f8f5"/><rect width="900" height="980" fill="url(#guard-grid)" opacity=".6"/>
+<g font-family="Inter,Arial,Helvetica,sans-serif">
+<text x="36" y="44" font-size="21" fill="#4b6055" font-weight="650" letter-spacing="1.5">SYNTHETIC WORKFLOW ILLUSTRATION</text>
+<rect x="36" y="72" width="828" height="238" rx="20" fill="#fff" stroke="#b8ccc0" stroke-width="1.5"/>
+<path d="M56 72h788a20 20 0 0 1 20 20v60H36V92a20 20 0 0 1 20-20Z" fill="#183f32"/>
+<g transform="translate(62 91) scale(1.75)" fill="none" stroke="#f4faf6" color="#f4faf6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7.5v9M16 7h1a2 2 0 0 1 2 2v7.5M14 4.5 11.5 7 14 9.5"/><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle class="ipw-icon-accent" cx="6" cy="5" r="1.5" fill="currentColor" stroke="none"/></g>
+<text x="122" y="123" font-size="31" fill="#fff" font-weight="700" >GitHub pull request</text>
+<text x="828" y="120" font-size="24" fill="#d9e9df" font-weight="600" text-anchor="end">01</text>
+<text x="64" y="196" font-size="27" fill="#14243a" font-weight="650" font-family="ui-monospace,Menlo,Consolas,monospace">network.tf</text>
+<rect x="62" y="216" width="776" height="58" rx="8" fill="#edf5ef"/>
+<text x="80" y="254" font-size="28" fill="#175b3d" font-weight="500" font-family="ui-monospace,Menlo,Consolas,monospace">+ cidr = &quot;10.20.0.0/16&quot;</text>
+<path d="M104 310v49" stroke="#5d8973" stroke-width="2.5" marker-end="url(#guard-arrow)"/>
+<text x="132" y="344" font-size="25" fill="#4b6055" font-weight="500" >Inspect the proposed configuration</text>
+<rect x="36" y="380" width="828" height="272" rx="20" fill="#fff" stroke="#b8ccc0" stroke-width="1.5"/>
+<g transform="translate(62 401) scale(1.8333333333333333)" fill="none" stroke="#176645" color="#176645" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="ipw-icon-accent" d="m12 3 7.5 3v6c0 4-3 7-7.5 9-4.5-2-7.5-5-7.5-9V6Z" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="m12 3 7.5 3v6c0 4-3 7-7.5 9-4.5-2-7.5-5-7.5-9V6Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></g>
+<text x="126" y="434" font-size="31" fill="#14243a" font-weight="700" >IaaP Guard / Architecture</text>
+<text x="828" y="432" font-size="24" fill="#476e59" font-weight="600" text-anchor="end">02</text>
+<path d="M64 458h772" stroke="#dde5df" stroke-width="1.5"/>
+<rect x="64" y="482" width="5" height="142" rx="2.5" fill="#a16b2b"/>
+<text x="90" y="512" font-size="32" fill="#714a1c" font-weight="700" >CIDR overlap</text>
+<text x="90" y="553" font-size="26" fill="#47596d" font-weight="500" >Proposed 10.20.0.0/16 overlaps existing</text>
+<text x="90" y="589" font-size="26" fill="#47596d" font-weight="500" >10.20.8.0/21. Review the network ranges.</text>
+<text x="90" y="625" font-size="24" fill="#714a1c" font-weight="600" >Example finding · no infrastructure changed</text>
+<path d="M104 652v49" stroke="#5d8973" stroke-width="2.5" marker-end="url(#guard-arrow)"/>
+<text x="132" y="686" font-size="25" fill="#4b6055" font-weight="500" >Bind the finding to its source</text>
+<rect x="36" y="722" width="828" height="166" rx="18" fill="#e7f0e9" stroke="#c9dacf" stroke-width="1.5"/>
+<g transform="translate(62 748) scale(1.9166666666666667)" fill="none" stroke="#176645" color="#176645" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="ipw-icon-accent" d="M13 3v5h5Z" fill="currentColor" fill-opacity=".18" stroke="none"/><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7ZM13 3v6h6M8 13h4M8 17h2M14 16l2 2 3-4"/></g>
+<text x="128" y="781" font-size="31" fill="#14243a" font-weight="700" >Digest-bound evidence</text>
+<text x="828" y="779" font-size="24" fill="#476e59" font-weight="600" text-anchor="end">03</text>
+<text x="66" y="829" font-size="26" fill="#475e52" font-weight="500" >Source context · rule · finding · evidence digest</text>
+<text x="66" y="865" font-size="25" fill="#475e52" font-weight="500" >A reviewable record of the proposed change</text>
+<text x="36" y="932" font-size="25" fill="#47596d" font-weight="500" >Approval and deployment remain customer-controlled.</text>
+</g></svg>

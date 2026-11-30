@@ -1,138 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="cl-title cl-desc">
-  <title id="cl-title">From Raw Cloud Primitives to Off-the-Shelf Cloud Products &amp; Landing Zones</title>
-  <desc id="cl-desc">Architectural diagram showing four connected tiers: Raw Cloud Primitives (AWS, Azure, GCP) wrapped by Layer 1 Productized Cloud Services (versioned Crossplane APIs with guaranteed security minimums and immutable OCI digests), composed into Layer 2 Productized Cloud Landing Zones alongside a Day-1 Terraform/OpenTofu coexistence bridge, and consumed off the shelf in Layer 3 through Storefront, Backstage, or PRs with Tier-1 fast-lane auto-approval and plain-English Reconciliation Debugging.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="cl-title cl-desc">
+  <title id="cl-title">From cloud services to developer products — target architecture</title>
+  <desc id="cl-desc">Three illustrated layers connect versioned Crossplane Product APIs, composed Landing Zones and a developer catalog. Cloud primitives supply the services. A separate Terraform, OpenTofu and HCP Terraform or TFE coexistence bridge connects existing estates to the catalog. Guard PR checks are available; integrated APIs, bridge execution, continuous reconciliation and Assurance evidence remain roadmap capabilities.</desc>
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#07172b"/>
-      <stop offset="100%" stop-color="#0b223d"/>
-    </linearGradient>
-    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f3d28"/>
-      <stop offset="100%" stop-color="#134e32"/>
-    </linearGradient>
-    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0d2e52"/>
-      <stop offset="100%" stop-color="#123a63"/>
-    </linearGradient>
-    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#231a4a"/>
-      <stop offset="100%" stop-color="#2e2161"/>
-    </linearGradient>
-    <marker id="upArrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1 8 5 1 9 8" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="rightArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1 1 8 5 1 9" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
+    <pattern id="cl-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#183d32" opacity=".12"/></pattern>
+    <marker id="cl-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="m2 1 3 3-3 3" fill="none" stroke="#536b60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
-      text{font-family:Inter,Arial,Helvetica,sans-serif}
-      .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;fill:#86efac}
-      .eyebrow-blue{font-size:12px;font-weight:800;letter-spacing:1.2px;fill:#7dd3fc}
-      .eyebrow-purple{font-size:12px;font-weight:800;letter-spacing:1.2px;fill:#d8b4fe}
-      .eyebrow-muted{font-size:12px;font-weight:800;letter-spacing:1.2px;fill:#cbd5e1}
-      .h3{font-size:19px;font-weight:700;fill:#ffffff}
-      .sub{font-size:13px;fill:#d8e4ef}
-      .chip-text{font-size:13px;font-weight:700;fill:#f8fafc;text-anchor:middle}
-      .chip-muted{font-size:12px;font-weight:700;fill:#cbd5e1;text-anchor:middle}
-      .badge-text{font-size:12px;font-weight:700;fill:#bbf7d0}
-      .foot{font-size:13px;fill:#cbd5e1}
+      text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#14243a}
+      .label{font-size:14px;font-weight:700;letter-spacing:1.3px;fill:#406052}
+      .title{font-size:32px;font-weight:700;letter-spacing:-.65px}
+      .heading{font-size:25px;font-weight:700;letter-spacing:-.45px}
+      .body{font-size:18px;fill:#475a51}
+      .small{font-size:16px;fill:#475a51}
+      .line{fill:none;stroke:#183d32;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .connector{fill:none;stroke:#536b60;stroke-width:1.6;marker-end:url(#cl-arrow)}
     </style>
-  </defs>
+    <g id="cl-services">
+<rect x="5" y="27" width="272" height="182" rx="14" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<path d="M5 76h272" stroke="#dce7df"/>
+<text x="24" y="58" font-size="19" font-weight="700">Versioned service API</text>
+<rect x="24" y="94" width="66" height="62" rx="9" fill="#edf5ef"/>
+<rect x="108" y="94" width="66" height="62" rx="9" fill="#edf5ef"/>
+<rect x="192" y="94" width="66" height="62" rx="9" fill="#edf5ef"/>
+<g fill="none" stroke="#176b49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="57" cy="113" rx="13" ry="5"/><path d="M44 113v22c0 7 26 7 26 0v-22M44 124c0 7 26 7 26 0"/>
+<rect x="135" y="106" width="12" height="12" rx="2"/><rect x="120" y="132" width="12" height="12" rx="2"/><rect x="150" y="132" width="12" height="12" rx="2"/><path d="M141 118v7m-15 7v-7h30v7"/>
+<circle cx="219" cy="120" r="8"/><path d="m225 126 11 11m-3-3 4-4m-9-1 4-4"/>
+</g>
+<path d="M24 175h234" stroke="#dce7df"/><text x="24" y="196" font-size="16" style="fill:#476054">Defined security minimums</text>
+</g><g id="cl-zones">
+<rect x="5" y="27" width="272" height="182" rx="14" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<path d="M5 76h272" stroke="#dce7df"/>
+<text x="24" y="58" font-size="19" font-weight="700">Landing Zone composition</text>
+<rect x="24" y="94" width="234" height="29" rx="5" fill="#e8f2eb"/><text x="37" y="114" font-size="16" font-weight="700" style="fill:#176b49">Compute + network + data</text>
+<path d="M141 123v16M68 139h146M68 139v11m73-11v11m73-11v11" fill="none" stroke="#6b9c7e" stroke-width="1.5"/>
+<rect x="37" y="150" width="62" height="29" rx="5" fill="#f3f7f4" stroke="#c6d8ca"/><rect x="110" y="150" width="62" height="29" rx="5" fill="#f3f7f4" stroke="#c6d8ca"/><rect x="183" y="150" width="62" height="29" rx="5" fill="#f3f7f4" stroke="#c6d8ca"/>
+<text x="68" y="170" font-size="15" text-anchor="middle" style="fill:#315942">API</text><text x="141" y="170" font-size="15" text-anchor="middle" style="fill:#315942">API</text><text x="214" y="170" font-size="15" text-anchor="middle" style="fill:#315942">API</text>
+<text x="24" y="199" font-size="16" style="fill:#476054">Security minimums inherited</text>
+</g><g id="cl-catalog">
+<rect x="5" y="42" width="272" height="182" rx="14" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<path d="M19 42h244a14 14 0 0 1 14 14v35H5V56a14 14 0 0 1 14-14z" fill="#183d32"/>
+<text x="24" y="74" font-size="20" font-weight="700" style="fill:#fff">Storefront</text>
+<rect x="24" y="109" width="38" height="38" rx="8" fill="#e8f2eb"/>
+<g fill="none" stroke="#176b49" stroke-width="1.8"><rect x="33" y="118" width="8" height="8" rx="1"/><rect x="45" y="118" width="8" height="8" rx="1"/><rect x="33" y="130" width="8" height="8" rx="1"/><path d="M45 132h8m-8 5h6"/></g>
+<text x="77" y="126" font-size="17" font-weight="700">Cloud Foundation</text><text x="77" y="148" font-size="16" style="fill:#476054">Environment</text>
+<path d="M24 165h234" stroke="#dce7df"/>
+<text x="24" y="191" font-size="16" style="fill:#476054">One supported product contract</text>
+<text x="24" y="213" font-size="14" style="fill:#476054">Catalog / Backstage / PR</text>
+</g></defs>
 
-  <rect width="1200" height="580" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="720" fill="#f8f8f2"/>
+  <rect x="24" y="128" width="1152" height="354" fill="url(#cl-grid)"/>
+  <text x="48" y="43" class="label">THE COMPOSABLE PRODUCT MODEL</text>
+  <text x="48" y="93" class="title">From cloud services to developer products.</text>
+  <rect x="909" y="24" width="243" height="32" rx="16" fill="#ece9de"/>
+  <text x="1030" y="45" text-anchor="middle" font-size="14" font-weight="700" style="fill:#615b45">TARGET ARCHITECTURE</text>
+  <path d="M48 122h1104" stroke="#cdd5c6"/>
 
-  <!-- LAYER 3 (TOP): Off-the-Shelf Consumption -->
-  <rect x="28" y="24" width="820" height="114" rx="16" fill="url(#purpleGrad)" stroke="#a78bfa" stroke-width="1.8"/>
-  <text x="50" y="50" class="eyebrow-purple">LAYER 3 · OFF-THE-SHELF CONSUMPTION (ZERO KUBECTL)</text>
-  <text x="50" y="76" class="h3">Cloud Infrastructure Products</text>
-  <text x="342" y="76" class="sub">Tier-1 fast-lane target · Day-2 resize, drift &amp; TTL · Plain-English Debugger</text>
-  <g>
-    <rect x="50" y="92" width="175" height="32" rx="8" fill="#171033" stroke="#a78bfa88"/>
-    <text x="137" y="113" class="chip-text">Storefront Catalog</text>
-    <rect x="237" y="92" width="175" height="32" rx="8" fill="#171033" stroke="#a78bfa88"/>
-    <text x="324" y="113" class="chip-text">Backstage Adapter</text>
-    <rect x="424" y="92" width="195" height="32" rx="8" fill="#171033" stroke="#a78bfa88"/>
-    <text x="521" y="113" class="chip-text">GitHub PRs (Claim / TF)</text>
-    <rect x="631" y="92" width="195" height="32" rx="8" fill="#171033" stroke="#86efac88"/>
-    <text x="728" y="113" class="chip-text">Plain-English Debugger</text>
-  </g>
+  <use href="#cl-services" x="72" y="120"/>
+  <use href="#cl-zones" x="461" y="120"/>
+  <use href="#cl-catalog" x="850" y="98"/>
+  <path d="M368 244h57" class="connector"/>
+  <path d="M755 244h57" class="connector"/>
+  <path d="M408 347v107M792 347v107" stroke="#d7dece"/>
 
-  <!-- Connector L2 -> L3 -->
-  <path d="M438 164V142" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#upArrow)"/>
-  <text x="454" y="159" class="sub">Zero-kubectl off-the-shelf API contract</text>
+  <text x="48" y="371" class="label">01 / VERSION THE SERVICE</text>
+  <text x="48" y="407" class="heading">Productized cloud services</text>
+  <text x="48" y="438" class="body">Crossplane APIs wrap each service</text>
+  <text x="48" y="462" class="body">in a defined security baseline.</text>
 
-  <!-- LAYER 2: Productized Cloud Landing Zones -->
-  <rect x="28" y="170" width="820" height="118" rx="16" fill="url(#blueGrad)" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="50" y="196" class="eyebrow-blue">LAYER 2 · COMPOSED FOUNDATIONS (INHERITED BASELINES)</text>
-  <text x="50" y="222" class="h3">Productized Cloud Landing Zones</text>
-  <text x="372" y="222" class="sub">Composed cleanly via APIs — eliminating hand-built cloud foundations</text>
-  <g>
-    <rect x="50" y="240" width="244" height="34" rx="8" fill="#091f38" stroke="#38bdf888"/>
-    <text x="172" y="262" class="chip-text">App Workload Landing Zone</text>
-    <rect x="308" y="240" width="244" height="34" rx="8" fill="#091f38" stroke="#38bdf888"/>
-    <text x="430" y="262" class="chip-text">Regulated Data Landing Zone</text>
-    <rect x="566" y="240" width="260" height="34" rx="8" fill="#091f38" stroke="#38bdf888"/>
-    <text x="696" y="262" class="chip-text">Multi-Region Network Foundation</text>
-  </g>
+  <text x="432" y="371" class="label">02 / COMPOSE THE FOUNDATION</text>
+  <text x="432" y="407" class="heading">Productized landing zones</text>
+  <text x="432" y="438" class="body">Compose services into foundations.</text>
+  <text x="432" y="462" class="body">Carry their minimums forward.</text>
 
-  <!-- Connector L1 -> L2 -->
-  <path d="M438 314V292" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#upArrow)"/>
-  <text x="454" y="309" class="sub">Composed cleanly — cannot weaken inherited minimums</text>
+  <text x="816" y="371" class="label">03 / OFFER THE PRODUCT</text>
+  <text x="816" y="407" class="heading">Developer-facing products</text>
+  <text x="816" y="438" class="body">Request through Storefront,</text>
+  <text x="816" y="462" class="body">Backstage or a normal PR.</text>
 
-  <!-- LAYER 1: Productized Cloud Services -->
-  <rect x="28" y="320" width="820" height="122" rx="16" fill="url(#greenGrad)" stroke="#22c55e" stroke-width="2"/>
-  <text x="50" y="346" class="eyebrow">LAYER 1 · CERTIFIED BUILDING BLOCKS (VERSIONED CROSSPLANE APIS + OCI DIGESTS)</text>
-  <text x="50" y="372" class="h3">Productized Cloud Services</text>
-  <text x="314" y="372" class="badge-text">Guaranteed minimum security &amp; governance enforced continuously</text>
-  <g>
-    <rect x="50" y="392" width="122" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="111" y="414" class="chip-text">Database</text>
-    <rect x="180" y="392" width="122" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="241" y="414" class="chip-text">Storage</text>
-    <rect x="310" y="392" width="122" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="371" y="414" class="chip-text">Network</text>
-    <rect x="440" y="392" width="122" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="501" y="414" class="chip-text">KMS / Keys</text>
-    <rect x="570" y="392" width="122" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="631" y="414" class="chip-text">Identity</text>
-    <rect x="700" y="392" width="126" height="34" rx="8" fill="#082819" stroke="#4ade8099"/>
-    <text x="763" y="414" class="chip-text">Observability</text>
-  </g>
+  <path d="M48 490h1104" stroke="#cdd5c6"/>
+  <text x="48" y="522" class="label">BUILT ON YOUR CLOUD</text>
+  <text x="48" y="548" class="small">AWS · Azure · Google Cloud primitives</text>
 
-  <!-- Connector Raw -> L1 -->
-  <path d="M438 468V446" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#upArrow)"/>
-  <text x="454" y="463" class="sub">Wrapped by construction — never exposed raw to app teams</text>
+  <path d="M408 509v44" stroke="#cdd5c6"/>
+  <path d="M458 547v-14a12 12 0 0 1 24 0v14m-29-6h34m-29-5h24" fill="none" stroke="#9b6548" stroke-width="2" stroke-linecap="round"/>
+  <text x="505" y="522" class="label">COEXISTENCE BRIDGE / ROADMAP</text>
+  <text x="505" y="548" class="small">Terraform · OpenTofu · HCP Terraform / TFE</text>
+  <path d="M884 535h242v-50" class="connector" stroke-dasharray="4 5"/>
 
-  <!-- BOTTOM: Raw Cloud Primitives -->
-  <rect x="28" y="474" width="820" height="78" rx="14" fill="#0a1c30" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="50" y="500" class="eyebrow-muted">RAW CLOUD PRIMITIVES · UNSAFE OFF THE SHELF</text>
-  <text x="50" y="528" class="foot">AWS · Azure · Google Cloud — raw IAM, subnets, buckets, KMS policies, clusters &amp; provider APIs</text>
-
-  <!-- RIGHT SIDEBAR PANEL: Day-1 Terraform/OpenTofu Bridge + Guard & Assurance -->
-  <rect x="876" y="24" width="296" height="248" rx="16" fill="#0c2238" stroke="#38bdf888" stroke-width="1.8"/>
-  <text x="898" y="52" class="eyebrow-blue">CONTINUOUS GOVERNANCE</text>
-  <text x="898" y="78" class="h3">Guard + Assurance</text>
-  <text x="898" y="106" class="sub">• Pre-merge PR &amp; schema checks</text>
-  <text x="898" y="130" class="sub">• Offline crossplane render</text>
-  <text x="898" y="154" class="sub">• FinOps cost delta &amp; risk tier</text>
-  <text x="898" y="178" class="sub">• SOC 2 / ISO 27001 / NIST</text>
-  <text x="898" y="200" class="sub">  compliance evidence targets</text>
-  <rect x="898" y="220" width="252" height="32" rx="8" fill="#103b28" stroke="#4ade8099"/>
-  <text x="1024" y="241" class="chip-text">Guard checks: Available</text>
-
-  <rect x="876" y="294" width="296" height="258" rx="16" fill="#0c2238" stroke="#c084fc88" stroke-width="1.8"/>
-  <text x="898" y="322" class="eyebrow-purple">DAY-1 COEXISTENCE BRIDGE</text>
-  <text x="898" y="348" class="h3">Keep Your Terraform</text>
-  <text x="898" y="376" class="sub">Bring existing Terraform,</text>
-  <text x="898" y="398" class="sub">OpenTofu &amp; HCP/TFE modules</text>
-  <text x="898" y="420" class="sub">into the exact same catalog</text>
-  <text x="898" y="442" class="sub">on Day 1—then progressively</text>
-  <text x="898" y="464" class="sub">graduate to Crossplane APIs.</text>
-  <rect x="898" y="494" width="252" height="36" rx="8" fill="#231a4a" stroke="#c084fc99"/>
-  <text x="1024" y="517" class="chip-text">No Big-Bang Rewrite (Roadmap)</text>
-
-  <!-- Bridge connectors into L2 & L3 -->
-  <path d="M876 382H854" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
-  <path d="M876 226H854" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
-  <path d="M876 82H854" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+  <rect x="32" y="582" width="1136" height="108" rx="16" fill="#183d32"/>
+  <path d="m66 610 15-6 15 6v13c0 10-8 17-15 21-7-4-15-11-15-21z" fill="none" stroke="#d6e5c9" stroke-width="1.8"/>
+  <path d="m74 623 5 5 9-11" fill="none" stroke="#d6e5c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="620" font-size="20" font-weight="700" style="fill:#ffffff">Governance follows the product.</text>
+  <text x="116" y="650" font-size="17" style="fill:#e1e9dc">Guard PR checks: Available. Connected Assurance, live APIs and bridge execution: Roadmap.</text>
+  <text x="116" y="674" font-size="15" style="fill:#ceddc8">Conceptual model. A diagram does not establish operational readiness or compliance certification.</text>
 </svg>

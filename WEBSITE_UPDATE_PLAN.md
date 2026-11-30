@@ -53,3 +53,13 @@ Implementation proceeds on `website/developer-self-service-positioning-20261130`
 - The independent complete-source review is recorded in `docs/website-repositioning-contract-review.md`. Scanner logic, tests, allowlists, preservation thresholds, workflows and runtime data remain unchanged.
 
 This buildless repository has no root framework build, TypeScript typecheck or generic lint command. Its guide generator, syntax checks and repository validators are the applicable build/quality gates. Exact-head PR results and subsequent review disposition are recorded on GitHub. The approved defaults require no additional owner confirmation. Clean-adopter installation and timing, delivered framework coverage and ordinary-visitor acceptance still require the evidence follow-ups listed separately; no booking destination was introduced.
+
+## Visual refresh after PR #194 — November 30, 2026
+
+The owner requested a substantial improvement to the newly added images and icons, then rejected abstract physical-model imagery as a poor representation of IPW. The replacement direction uses product-specific interface illustrations and exact architecture diagrams. It preserves the newer #193 positioning and existing scope labels.
+
+1. Replace the homepage artwork with the Cloud Infrastructure Drive-Thru request and evidence concept, keeping the established media path.
+2. Replace Guard and coexistence artwork with readable, explicitly bounded workflow illustrations. Recompose the product hierarchy for desktop and phone widths.
+3. Unify inline glyphs across the six affected pages. Keep the established brand, visible labels, accessible focus and current demo behavior.
+4. Document source assets, responsive selection and publication boundaries in `docs/website-visual-system.md`. Retain the approved owner defaults; this refresh introduces no new commercial offer, status promotion, tracking or access decision.
+5. Independently review complete changed pinned sources before manual digest maintenance. Run the existing quality gates, inspect the actual responsive pages, then follow exact-head checks, fresh review, protected merge and exact-main verification.

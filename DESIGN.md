@@ -199,3 +199,9 @@ Use existing product imagery when it explains the workflow. Provide useful alter
 This is an original IPW design document grounded in the existing site. Its structure uses the [Google Labs DESIGN.md specification](https://stitch.withgoogle.com/docs/design-md/specification), which is currently alpha. The refinement process draws on [Impeccable](https://impeccable.style/) guidance for documenting the existing system, refining its presentation, and auditing accessibility and responsive behavior. These references add no installed skill or production dependency.
 
 For measurable accessibility requirements, consult W3C's [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [target-size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) explanations. The review checks above are scoped engineering checks, not a certification statement.
+
+## Product-specific visual language
+
+The current illustration system is documented in [website visual system](docs/website-visual-system.md). Use recognizable IPW request, findings, review and evidence surfaces. The Cloud Infrastructure Drive-Thru should communicate the customer outcome and the responsibilities behind it. Avoid decorative architectural models, generic glowing cubes and security-symbol collages.
+
+Use editable SVG for exact labels and connections, with separately composed phone layouts for dense information. Keep the current white, forest-green and navy identity. The 24-unit inline icon family uses a 1.7-unit rounded stroke and visible text labels. Conceptual screens must say they are concepts or synthetic examples; they must never suggest accepted operational execution.

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1160" viewBox="0 0 400 1160" role="img" aria-labelledby="bridge-title bridge-desc">
+<title id="bridge-title">Coexistence and progressive adoption — target architecture</title>
+<desc id="bridge-desc">Existing Terraform, OpenTofu and HCP Terraform or TFE estates use a planned coexistence bridge. Crossplane Product APIs compose into Landing Zones. The two paths converge on the same Storefront developer contract. Live bridge execution, reconciliation and parity remain Roadmap.</desc>
+<defs><pattern id="bridge-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#183d32" opacity=".1"/></pattern><marker id="bridge-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="m2 1 3 3-3 3" fill="none" stroke="#5d8a73" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker><style>text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#14243a}.wire{fill:none;stroke:#5d8a73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon{fill:none;stroke:#176b49;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+<rect width="400" height="1160" fill="#f5f9f5"/>
+<rect x="16" y="155" width="368" height="855" fill="url(#bridge-grid)"/>
+<text x="24" y="33" font-size="14" font-weight="700" style="fill:#476052">COEXISTENCE &amp; PROGRESSIVE ADOPTION</text>
+<text x="24" y="73" font-size="28" font-weight="700" letter-spacing="-.5">Two paths. One</text>
+<text x="24" y="107" font-size="28" font-weight="700" letter-spacing="-.5">product experience.</text>
+<text x="24" y="137" font-size="17" font-weight="700" style="fill:#476052">Target architecture · Roadmap</text>
+<path d="M24 154h352" stroke="#ccdacf"/>
+
+<rect x="24" y="179" width="328" height="131" rx="16" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<g class="icon" transform="translate(45 199)"><rect width="29" height="26" rx="4"/><path d="m6 8 5 5-5 5m12 0h5"/></g>
+<text x="89" y="218" font-size="16" font-weight="700" style="fill:#476052">EXISTING ESTATE</text>
+<text x="45" y="257" font-size="25" font-weight="700">Terraform / OpenTofu</text>
+<text x="45" y="287" font-size="20" style="fill:#475a51">HCP Terraform / TFE</text>
+<path d="M188 310v25" class="wire" marker-end="url(#bridge-arrow)"/>
+
+<rect x="24" y="346" width="328" height="131" rx="16" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<g class="icon" transform="translate(44 365) scale(.8)"><path d="m18 9 4-4a9 9 0 0 1 13 13l-7 7a9 9 0 0 1-13 0m3 0-4 4A9 9 0 0 1 1 16l7-7a9 9 0 0 1 13 0M12 21 24 9"/></g>
+<text x="89" y="386" font-size="16" font-weight="700" style="fill:#476052">PLANNED INTEGRATION</text>
+<text x="45" y="424" font-size="25" font-weight="700">Coexistence bridge</text>
+<text x="45" y="454" font-size="20" style="fill:#475a51">Adapt existing modules</text>
+
+<text x="24" y="519" font-size="15" font-weight="700" style="fill:#476052">COMPOSE VERSIONED SERVICES</text>
+<rect x="24" y="540" width="328" height="183" rx="16" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<g class="icon" transform="translate(46 560) scale(.8)"><path d="m1 9 17-8 17 8-17 8zM1 17l17 8 17-8M1 25l17 8 17-8"/></g>
+<text x="89" y="582" font-size="16" font-weight="700" style="fill:#476052">VERSIONED CONTRACTS</text>
+<text x="45" y="622" font-size="24" font-weight="700">Crossplane Product APIs</text>
+<text x="45" y="653" font-size="20" style="fill:#475a51">Composed into Productized</text>
+<text x="45" y="681" font-size="20" style="fill:#475a51">Cloud Landing Zones</text>
+
+<path d="M352 411h11a9 9 0 0 1 9 9v333a9 9 0 0 1-9 9H188v15M352 632h20" class="wire"/>
+<circle cx="372" cy="632" r="4" fill="#176b49"/>
+<path d="M188 769v8" class="wire" marker-end="url(#bridge-arrow)"/>
+<rect x="24" y="789" width="352" height="217" rx="16" fill="#fff" stroke="#bdd2c5" stroke-width="1.4"/>
+<path d="M40 789h320a16 16 0 0 1 16 16v51H24v-51a16 16 0 0 1 16-16z" fill="#183d32"/>
+<g fill="none" stroke="#e1eee5" stroke-width="2" transform="translate(46 810)"><rect width="10" height="10" rx="2"/><rect x="15" width="10" height="10" rx="2"/><rect y="15" width="10" height="10" rx="2"/><path d="M15 17h10m-10 6h7"/></g>
+<text x="89" y="834" font-size="27" font-weight="700" style="fill:#fff">Storefront</text>
+<text x="46" y="888" font-size="15" font-weight="700" style="fill:#476052">ONE DEVELOPER CONTRACT</text>
+<text x="46" y="924" font-size="26" font-weight="700">Cloud products.</text>
+<text x="46" y="957" font-size="26" font-weight="700">Familiar requests.</text>
+<text x="46" y="986" font-size="18" style="fill:#475a51">Discover · configure · request</text>
+
+<text x="24" y="1046" font-size="21" font-weight="700">Adopt at your own pace.</text>
+<text x="24" y="1077" font-size="19" style="fill:#475a51">Conceptual model. Live bridge</text>
+<text x="24" y="1105" font-size="19" style="fill:#475a51">execution, reconciliation and parity</text>
+<text x="24" y="1133" font-size="19" style="fill:#475a51">remain Roadmap.</text>
+</svg>

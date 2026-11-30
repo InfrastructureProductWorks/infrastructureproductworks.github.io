@@ -1,0 +1,92 @@
+# IPW website visual system
+
+## Purpose and scope
+
+This visual refresh replaces the illustrations introduced in PR #194 with
+product-specific workflow and architecture graphics. The website keeps the
+Productized Cloud Services, Crossplane Product APIs, Landing Zones,
+Terraform/OpenTofu coexistence and Reconciliation Debugger positioning from
+PR #193. The existing public capability status and authority boundaries remain
+in force.
+
+The central visual is the Cloud Infrastructure Drive-Thru: a developer requests
+a Cloud Foundation Environment through Storefront; Forge provides the product
+definition; Guard supplies findings; Console presents scoped decision context;
+Assurance connects change evidence; Northstar Signal provides outcome and
+investment context. The illustration shows a scoped-review example. It does
+not assert that every target change requires manual approval or that the
+connected workflow is released.
+
+## Production components
+
+| Component | Source | Responsibility |
+| --- | --- | --- |
+| Homepage product illustration | `assets/ipw-product-workflow.svg`, `assets/ipw-product-workflow-mobile.svg` | A clearly labeled conceptual request and evidence journey, using the public product vocabulary. |
+| Homepage raster fallback | `assets/ipw-hero-visual.webp` | Raster export of the desktop source; preserves the existing public media path. |
+| Guard workflow illustration | `assets/ipw-guard-workflow.svg`, `assets/ipw-guard-workflow-mobile.svg`, `assets/ipw-guard-pr-visual.webp` | A synthetic PR, reviewable findings and digest-bound evidence; no approval or deployment authority. |
+| Composable hierarchy | `assets/ipw-composable-layers.svg`, `assets/ipw-composable-layers-mobile.svg` | Service APIs, composed Landing Zones and developer consumption, with the coexistence bridge and explicit capability limits. |
+| Coexistence illustration | `assets/ipw-bridge-architecture.svg`, `assets/ipw-bridge-architecture-mobile.svg`, `assets/ipw-bridge-graduation.webp` | Existing Terraform/OpenTofu/HCP/TFE and Crossplane Product APIs connect to the intended product experience. Operational parity remains Roadmap. |
+| Shared presentation | `assets/platform.css` | Artwork frames, captions, icon proportions and responsive layout. |
+| Page integration | `index.html`, `guard/index.html`, `crossplane/index.html`, `operating-model/index.html` | Accessible image descriptions, responsive source selection and adjacent scope labels. Guard retains its local presentation rules. |
+| Inline icons | The four pages above, `forge/index.html`, `storefront/index.html` | Consistent, decorative glyphs beside meaningful visible HTML labels. |
+
+## Visual grammar
+
+Use white product surfaces, navy text, forest-green emphasis and restrained sage
+fields. Blue, muted purple and amber identify supporting roles; they must not
+carry meaning without a text label. Diagrams use clear connection lines and
+substantial type instead of decorative glow, stock technology metaphors or
+unreadable microcopy. Keep the main product request visually dominant.
+
+The inline icons share a 24 × 24 viewBox, a 1.7-unit rounded stroke, optically
+balanced geometry and small filled accents. The `data-icon` names identify the
+glyph's meaning. `aria-hidden="true"` and `focusable="false"` keep decorative
+SVGs out of keyboard navigation and avoid repeating nearby text to screen
+readers. The system uses no external icon font, sprite service or JavaScript.
+
+## Responsive and accessible rendering
+
+Each new information-rich illustration has a narrow-screen composition. The
+`picture` element chooses that source at the declared breakpoint; the fallback
+`img` retains the existing media reference. Width and height attributes reserve
+the correct aspect ratio. Do not crop technical artwork with `object-fit: cover`.
+
+SVG source files have a title and description. Embedded images have a meaningful
+HTML alternative and a visible caption identifying target architecture or a
+synthetic example. Full capability details remain in ordinary page text.
+Do not embed essential status information only as color, tiny text or a hover.
+
+The artwork is static. No new animation, user input, network request, tracking
+event, consent requirement or application behavior is introduced.
+
+## Public-source and claim boundary
+
+These are independently authored, intentionally public conceptual illustrations.
+They are not production screenshots, accepted deployment evidence, certification
+badges or customer proof. No private runtime source, prompts, entitlements,
+regression fixtures, credentials or operational coordinates were copied into
+the illustrations. Synthetic example labels do not identify a customer.
+
+The existing WebP media paths are retained with new raster exports. Existing
+product preview images, downloadable diagrams, guide outputs, public destinations
+and runtime controls are preserved. Homepage and Forge full-source pins are
+maintained only after independent review of their complete final bytes and
+their exact existing public preview spans.
+
+## Maintenance and verification
+
+Edit the SVG source first. Regenerate the matching WebP fallback with Inkscape
+and ImageMagick; use the source dimensions and preserve the complete scope
+labels. For example:
+
+```sh
+inkscape assets/ipw-product-workflow.svg --export-type=png --export-filename=/tmp/ipw-product-workflow.png
+magick /tmp/ipw-product-workflow.png -quality 90 assets/ipw-hero-visual.webp
+```
+
+Inspect the rendered result at desktop and phone widths, including the actual
+page caption and neighboring copy. Check keyboard navigation, source selection,
+document overflow, image dimensions, internal references and color contrast.
+Run the existing repository validators and protected-branch CI; do not relax a
+gate to accommodate artwork. Review and merge evidence belongs to the specific
+PR and exact commit, not to this design description.

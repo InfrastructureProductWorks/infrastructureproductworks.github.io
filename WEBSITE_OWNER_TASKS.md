@@ -89,3 +89,7 @@ Prepared and approved November 30, 2026. The owner accepted recommendations WEB-
 - **Action Needed from Owner:** Confirm that these starter examples match the first customer-facing catalog priorities, or substitute the exact product names and cloud providers you want highlighted first (e.g., AWS/Azure/GCP specific landing zone names) while keeping target vs. available status explicit.
 - **Affected Files:** `index.html`, `crossplane/index.html`, `operating-model/index.html`.
 
+
+## Visual refresh disposition — November 30, 2026
+
+The visual refresh introduces product-specific SVG workflow illustrations, phone compositions and a consistent icon family. Captions identify concepts, synthetic examples and target architecture. The existing approved decisions WEB-001 through WEB-007 remain in effect. No additional owner input, service credential, booking destination, asset purchase or maturity upgrade is required for this work. The existing installation/timing, framework-evidence and ordinary-visitor acceptance follow-ups remain open on their stated terms.

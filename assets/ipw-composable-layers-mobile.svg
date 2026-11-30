@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1236" viewBox="0 0 400 1236" role="img" aria-labelledby="cl-title cl-desc">
+  <title id="cl-title">From cloud services to developer products — target architecture</title>
+  <desc id="cl-desc">A vertical illustration of three layers: Crossplane Product APIs, composed Landing Zones, then a developer catalog. A Terraform, OpenTofu and HCP Terraform or TFE bridge connects existing estates to the catalog. Guard PR checks are available. Live APIs, bridge execution, reconciliation and connected Assurance remain Roadmap.</desc>
+  <defs>
+    <pattern id="cl-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#183d32" opacity=".12"/></pattern>
+    <marker id="cl-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="m2 1 3 3-3 3" fill="none" stroke="#536b60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#14243a}
+      .label{font-size:14px;font-weight:700;letter-spacing:1.3px;fill:#406052}
+      .title{font-size:32px;font-weight:700;letter-spacing:-.65px}
+      .heading{font-size:25px;font-weight:700;letter-spacing:-.45px}
+      .body{font-size:18px;fill:#475a51}
+      .small{font-size:16px;fill:#475a51}
+      .line{fill:none;stroke:#183d32;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .connector{fill:none;stroke:#536b60;stroke-width:1.6;marker-end:url(#cl-arrow)}
+    </style>
+    <g id="cl-services"><rect x="27" y="39" width="216" height="156" rx="22" fill="#fff" stroke="#bdd2c5" stroke-width="2"/><path d="M27 85h216" stroke="#dce7df" stroke-width="2"/><path d="M49 62h81" stroke="#176b49" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#176b49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="91" cy="120" rx="23" ry="9"/><path d="M68 120v37c0 13 46 13 46 0v-37M68 138c0 13 46 13 46 0m32 14 15 14 27-34"/></g></g><g id="cl-zones"><rect x="27" y="39" width="216" height="156" rx="22" fill="#fff" stroke="#bdd2c5" stroke-width="2"/><rect x="85" y="64" width="100" height="42" rx="9" fill="#e8f2eb" stroke="#176b49" stroke-width="2"/><path d="M135 106v22M75 128h120M75 128v18m60-18v18m60-18v18" fill="none" stroke="#176b49" stroke-width="3"/><rect x="54" y="146" width="42" height="27" rx="5" fill="#e8f2eb" stroke="#176b49" stroke-width="2"/><rect x="114" y="146" width="42" height="27" rx="5" fill="#e8f2eb" stroke="#176b49" stroke-width="2"/><rect x="174" y="146" width="42" height="27" rx="5" fill="#e8f2eb" stroke="#176b49" stroke-width="2"/></g><g id="cl-catalog"><rect x="27" y="39" width="216" height="156" rx="22" fill="#fff" stroke="#bdd2c5" stroke-width="2"/><path d="M49 39h172a22 22 0 0 1 22 22v24H27V61a22 22 0 0 1 22-22z" fill="#183d32"/><rect x="50" y="54" width="38" height="15" rx="4" fill="#d9e8dd"/><g fill="#e8f2eb" stroke="#176b49" stroke-width="2.5"><rect x="51" y="108" width="43" height="27" rx="5"/><rect x="114" y="108" width="43" height="27" rx="5"/><rect x="177" y="108" width="43" height="27" rx="5"/></g><path d="M51 154h169M51 169h95" stroke="#93b29e" stroke-width="4" stroke-linecap="round"/></g></defs><rect width="400" height="1236" fill="#f8f8f2"/>
+  <rect x="16" y="154" width="368" height="644" fill="url(#cl-grid)"/>
+  <text x="24" y="33" font-size="14" font-weight="700" style="fill:#406052">THE COMPOSABLE PRODUCT MODEL</text>
+  <text x="24" y="73" font-size="28" font-weight="700" letter-spacing="-.5">From cloud services</text>
+  <text x="24" y="107" font-size="28" font-weight="700" letter-spacing="-.5">to developer products.</text>
+  <text x="24" y="137" font-size="17" font-weight="700" style="fill:#615b45">Target architecture · Roadmap</text>
+  <path d="M24 155h352" stroke="#cdd5c6"/>
+
+  <use href="#cl-services" transform="translate(18 171) scale(.57)"/>
+  <text x="192" y="209" font-size="15" font-weight="700" style="fill:#406052">LAYER 01</text>
+  <text x="192" y="241" font-size="23" font-weight="700">Productized</text>
+  <text x="192" y="269" font-size="23" font-weight="700">cloud services</text>
+  <text x="24" y="328" font-size="20" style="fill:#475a51">Versioned Crossplane APIs with</text>
+  <text x="24" y="355" font-size="20" style="fill:#475a51">defined security baselines.</text>
+  <path d="M199 370v18" class="connector"/>
+
+  <use href="#cl-zones" transform="translate(18 394) scale(.57)"/>
+  <text x="192" y="432" font-size="15" font-weight="700" style="fill:#406052">LAYER 02</text>
+  <text x="192" y="464" font-size="23" font-weight="700">Productized</text>
+  <text x="192" y="492" font-size="23" font-weight="700">landing zones</text>
+  <text x="24" y="551" font-size="20" style="fill:#475a51">Compose services into foundations.</text>
+  <text x="24" y="578" font-size="20" style="fill:#475a51">Carry their minimums forward.</text>
+  <path d="M199 593v18" class="connector"/>
+
+  <use href="#cl-catalog" transform="translate(18 614) scale(.57)"/>
+  <text x="192" y="655" font-size="15" font-weight="700" style="fill:#406052">LAYER 03</text>
+  <text x="192" y="687" font-size="23" font-weight="700">Developer</text>
+  <text x="192" y="715" font-size="23" font-weight="700">products</text>
+  <text x="24" y="774" font-size="20" style="fill:#475a51">Request through Storefront,</text>
+  <text x="24" y="801" font-size="20" style="fill:#475a51">Backstage or a normal PR.</text>
+
+  <path d="M24 826h352" stroke="#cdd5c6"/>
+  <text x="24" y="859" font-size="15" font-weight="700" style="fill:#406052">BUILT ON YOUR CLOUD</text>
+  <text x="24" y="886" font-size="19" style="fill:#475a51">AWS · Azure · Google Cloud</text>
+  <path d="M24 906h352" stroke="#cdd5c6"/>
+  <text x="24" y="940" font-size="15" font-weight="700" style="fill:#7e5039">COEXISTENCE BRIDGE / ROADMAP</text>
+  <text x="24" y="967" font-size="19" style="fill:#475a51">Terraform · OpenTofu · HCP/TFE</text>
+  <text x="24" y="994" font-size="19" style="fill:#475a51">Existing estates → same catalog</text>
+
+  <rect x="16" y="1020" width="368" height="196" rx="16" fill="#183d32"/>
+  <text x="36" y="1056" font-size="21" font-weight="700" style="fill:#ffffff">Governance follows the product.</text>
+  <text x="36" y="1090" font-size="19" style="fill:#e1e9dc">Guard PR checks: Available.</text>
+  <text x="36" y="1118" font-size="19" style="fill:#e1e9dc">Live APIs, bridge execution and</text>
+  <text x="36" y="1146" font-size="19" style="fill:#e1e9dc">connected Assurance: Roadmap.</text>
+  <text x="36" y="1185" font-size="17" style="fill:#ceddc8">Conceptual model, not live proof.</text>
+</svg>
