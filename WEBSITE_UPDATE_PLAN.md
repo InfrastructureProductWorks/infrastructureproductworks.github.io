@@ -63,3 +63,19 @@ The owner requested a substantial improvement to the newly added images and icon
 3. Unify inline glyphs across the six affected pages. Keep the established brand, visible labels, accessible focus and current demo behavior.
 4. Document source assets, responsive selection and publication boundaries in `docs/website-visual-system.md`. Retain the approved owner defaults; this refresh introduces no new commercial offer, status promotion, tracking or access decision.
 5. Independently review complete changed pinned sources before manual digest maintenance. Run the existing quality gates, inspect the actual responsive pages, then follow exact-head checks, fresh review, protected merge and exact-main verification.
+# Owner-selected Drive-Thru hero and coordinated icons — November 30, 2026
+
+- Use the owner-supplied 1672 × 941 Drive-Thru illustration as the complete,
+  uncropped homepage hero, with responsive WebP delivery and the original PNG
+  available for full-size inspection.
+- Retain every existing page, visible copy block, link, status note and media
+  reference. Move the former workflow illustration intact into the architecture
+  section; preserve its mobile source and caption.
+- Match the decorative icon family to the supplied artwork's navy, glass-blue,
+  cyan and silver surfaces, with green validation accents and meaningful labels.
+- Keep existing capability boundaries. The illustration represents the target
+  operating model, including conceptual Copilot-assisted ordering.
+- Verify full content retention, responsive layout, keyboard behavior, image
+  loading and public-source contracts. Complete independent full-source review
+  before updating any reviewed-source pin, then exact-head CI, Codex review,
+  protected merge and exact-main deployment verification.

@@ -9,7 +9,11 @@ Terraform/OpenTofu coexistence and Reconciliation Debugger positioning from
 PR #193. The existing public capability status and authority boundaries remain
 in force.
 
-The central visual is the Cloud Infrastructure Drive-Thru: a developer requests
+The homepage's central visual is the owner-selected Drive-Thru illustration,
+documented in [homepage Drive-Thru artwork](homepage-drive-thru-artwork.md).
+It is shown uncropped, with a full-size view and a visible target-architecture
+caption. The following exact workflow illustration remains in the architecture
+section: a developer requests
 a Cloud Foundation Environment through Storefront; Forge provides the product
 definition; Guard supplies findings; Console presents scoped decision context;
 Assurance connects change evidence; Northstar Signal provides outcome and
@@ -21,8 +25,9 @@ connected workflow is released.
 
 | Component | Source | Responsibility |
 | --- | --- | --- |
-| Homepage product illustration | `assets/ipw-product-workflow.svg`, `assets/ipw-product-workflow-mobile.svg` | A clearly labeled conceptual request and evidence journey, using the public product vocabulary. |
-| Homepage raster fallback | `assets/ipw-hero-visual.webp` | Raster export of the desktop source; preserves the existing public media path. |
+| Homepage hero | `assets/ipw-drive-thru-hero.png`, `assets/ipw-drive-thru-hero.webp`, `assets/ipw-drive-thru-hero-836.webp` | Owner-supplied conceptual Drive-Thru artwork, complete composition with responsive delivery and original full-size view. |
+| Architecture workflow illustration | `assets/ipw-product-workflow.svg`, `assets/ipw-product-workflow-mobile.svg` | The former homepage illustration retained as a clearly labeled conceptual request and evidence journey. |
+| Workflow raster fallback | `assets/ipw-hero-visual.webp` | Raster export of the desktop workflow source; preserves the existing public media path. |
 | Guard workflow illustration | `assets/ipw-guard-workflow.svg`, `assets/ipw-guard-workflow-mobile.svg`, `assets/ipw-guard-pr-visual.webp` | A synthetic PR, reviewable findings and digest-bound evidence; no approval or deployment authority. |
 | Composable hierarchy | `assets/ipw-composable-layers.svg`, `assets/ipw-composable-layers-mobile.svg` | Service APIs, composed Landing Zones and developer consumption, with the coexistence bridge and explicit capability limits. |
 | Coexistence illustration | `assets/ipw-bridge-architecture.svg`, `assets/ipw-bridge-architecture-mobile.svg`, `assets/ipw-bridge-graduation.webp` | Existing Terraform/OpenTofu/HCP/TFE and Crossplane Product APIs connect to the intended product experience. Operational parity remains Roadmap. |
@@ -38,11 +43,14 @@ carry meaning without a text label. Diagrams use clear connection lines and
 substantial type instead of decorative glow, stock technology metaphors or
 unreadable microcopy. Keep the main product request visually dominant.
 
-The inline icons share a 24 × 24 viewBox, a 1.7-unit rounded stroke, optically
-balanced geometry and small filled accents. The `data-icon` names identify the
-glyph's meaning. `aria-hidden="true"` and `focusable="false"` keep decorative
-SVGs out of keyboard navigation and avoid repeating nearby text to screen
-readers. The system uses no external icon font, sprite service or JavaScript.
+The inline icons share a 48 × 48 viewBox with navy/glass-blue panels, silver
+edges, restrained cyan highlights and clear white glyphs that echo the selected
+hero. The `data-icon` names identify the glyph's meaning. Local gradient IDs
+are unique to each page and placement. `aria-hidden="true"` and
+`focusable="false"` keep decorative SVGs out of keyboard navigation and avoid
+repeating nearby text to screen readers. The system uses no external icon font,
+sprite service or JavaScript. Green decorative checks identify product roles,
+not live validation state.
 
 ## Responsive and accessible rendering
 
@@ -61,7 +69,8 @@ event, consent requirement or application behavior is introduced.
 
 ## Public-source and claim boundary
 
-These are independently authored, intentionally public conceptual illustrations.
+The technical SVGs are independently authored, intentionally public conceptual
+illustrations; the homepage raster artwork was supplied and selected by the owner.
 They are not production screenshots, accepted deployment evidence, certification
 badges or customer proof. No private runtime source, prompts, entitlements,
 regression fixtures, credentials or operational coordinates were copied into
