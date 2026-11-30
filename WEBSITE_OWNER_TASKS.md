@@ -93,3 +93,14 @@ Prepared and approved November 30, 2026. The owner accepted recommendations WEB-
 ## Visual refresh disposition — November 30, 2026
 
 The visual refresh introduces product-specific SVG workflow illustrations, phone compositions and a consistent icon family. Captions identify concepts, synthetic examples and target architecture. The existing approved decisions WEB-001 through WEB-007 remain in effect. No additional owner input, service credential, booking destination, asset purchase or maturity upgrade is required for this work. The existing installation/timing, framework-evidence and ordinary-visitor acceptance follow-ups remain open on their stated terms.
+
+## Owner-selected hero disposition — November 30, 2026
+
+The owner supplied and selected the Drive-Thru image for the homepage and
+authorized matching icon replacements with no content removal. The original
+PNG is retained unchanged, the hero displays the complete composition, and the
+former workflow illustration remains available in the architecture section.
+All existing copy, destinations and maturity boundaries remain. No new owner
+decision is needed; the previously recorded evidence follow-ups remain on their
+existing terms. Asset and presentation details are recorded in
+`docs/homepage-drive-thru-artwork.md`.

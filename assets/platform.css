@@ -1895,3 +1895,194 @@ a.platform-card:hover :is(h3, h4) {
     margin-inline: auto;
   }
 }
+
+/* Owner-selected Drive-Thru artwork. Keep the complete scene and all page copy. */
+.platform-icon-badge:has(> .ipw-product-icon) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.platform-icon-badge > svg.ipw-product-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
+}
+
+svg.platform-chip-icon.ipw-product-icon,
+.debugger-tab svg.ipw-product-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+
+.platform-hero--drive-thru {
+  padding-top: clamp(2rem, 4.2vw, 4rem);
+  background: linear-gradient(180deg, #f1f7fb 0, #fff 50rem);
+}
+
+.platform-hero--drive-thru > .platform-wrap:first-child {
+  display: block;
+  text-align: center;
+}
+
+.platform-hero--drive-thru .platform-hero-copy h1 {
+  max-width: 34ch;
+  margin: .75rem auto 0;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  line-height: 1.08;
+}
+
+.platform-hero--drive-thru .platform-hero-copy h1 span {
+  color: #174b70;
+}
+
+.platform-hero--drive-thru .platform-actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.platform-hero--drive-thru > .platform-drive-thru-stage {
+  max-width: 1440px;
+  margin-block: 2rem;
+}
+
+.platform-drive-thru-hero {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #bacbd9;
+  border-radius: 22px;
+  background: #e7eff5;
+  box-shadow: 0 20px 50px #142c4412;
+}
+
+.platform-drive-thru-hero picture,
+.platform-drive-thru-hero img {
+  display: block;
+  width: 100%;
+}
+
+.platform-drive-thru-hero img {
+  height: auto;
+  object-fit: contain;
+}
+
+.platform-drive-thru-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.125rem 1.5rem;
+  border-top: 1px solid #b9cfdd;
+  background: #f8fbfd;
+  color: #40556b;
+}
+
+.platform-drive-thru-caption-title {
+  margin: 0 0 .25rem;
+  color: #17344e;
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.platform-drive-thru-caption p:not(.platform-drive-thru-caption-title) {
+  max-width: 78ch;
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+.platform-drive-thru-caption a {
+  color: #14577e;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.platform-art-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .625rem 1rem;
+  border: 1px solid #9fbccc;
+  border-radius: 10px;
+  background: #fff;
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.platform-art-open:hover {
+  border-color: #2878a3;
+  background: #eaf5fb;
+}
+
+.platform-hero--drive-thru > .platform-hero-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding-block: .5rem 1.25rem;
+}
+
+.platform-hero-context .platform-lede {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.platform-hero-context-detail p {
+  margin: 0 0 1rem;
+  color: var(--platform-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.platform-hero-context-detail p:last-child {
+  margin-bottom: 0;
+}
+
+.platform-workflow-detail .platform-workflow-visual {
+  width: calc(100% - 2rem);
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+@media (max-width: 900px) {
+  .platform-drive-thru-caption {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .platform-hero--drive-thru > .platform-hero-context {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .platform-hero--drive-thru .platform-hero-copy h1 {
+    font-size: clamp(2.125rem, 8.5vw, 3rem);
+  }
+
+  .platform-hero--drive-thru > .platform-drive-thru-stage {
+    margin-block: 1.5rem;
+  }
+
+  .platform-drive-thru-hero {
+    border-radius: 14px;
+  }
+
+  .platform-drive-thru-caption {
+    padding: 1rem;
+  }
+
+  .platform-art-open {
+    width: 100%;
+  }
+}
