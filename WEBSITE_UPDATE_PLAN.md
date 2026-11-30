@@ -105,3 +105,30 @@ not identify the cache or delivery layer responsible.
    and desktop widths. Freeze final sources for independent source-binding and
    preservation review, then complete exact-head CI, Codex review, protected
    merge and exact-main deployment verification under the standing authority.
+
+
+## Interactive Drive-Thru and lifecycle — November 30, 2026
+
+The owner approved trying dimensional interaction on the existing website. This
+work starts from protected main `d6743396a260a240068d5b4f6cc900c6114aa34f`.
+
+- Preserve the complete selected hero, its delivery sizes, every original
+  paragraph, link, meaningful section ID, diagram and capability boundary.
+- Add a six-stop native-button tour with matching desktop scene hotspots,
+  truthful module scope, and on-site product destinations. Keep all descriptions
+  readable when JavaScript is absent or the enhancement cannot initialize.
+- Offer pointer-based hero depth as an explicit option. Respect reduced motion,
+  fine-pointer capability, touch scrolling, page visibility and keyboard use.
+- Add a user-controlled six-stage illustrative lifecycle with a spatial product
+  stack and native range/previous/next controls. Selecting a stage never means
+  a request was approved, executed or completed. Keep target and synthetic labels
+  next to every stage. No live customer or runtime data is introduced.
+- Use independently authored public HTML/CSS/JavaScript, existing artwork and
+  content-addressed assets. Add no third-party runtime, network request, storage,
+  analytics, authority, credentials or deployment-control change.
+- Review keyboard/touch, reduced-motion, no-JS/missing-style fallbacks, layout and
+  all selected states at phone, tablet and desktop sizes. Run existing contracts
+  plus focused behavior/asset tests. Independently review the complete homepage
+  before maintaining its protected source digest.
+- Close the new PR through exact-head checks, fresh Codex review, protected merge
+  and exact-main/deployment verification under the owner's standing authority.

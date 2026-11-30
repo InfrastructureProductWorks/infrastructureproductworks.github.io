@@ -1,0 +1,88 @@
+# Homepage interactive experience
+
+## Purpose and scope
+
+The owner asked to try dimensional interaction on the existing IPW website.
+This change starts from protected main
+`d6743396a260a240068d5b4f6cc900c6114aa34f`. It preserves the approved Drive-Thru
+hero and every existing content block. The visual effect is native CSS depth
+plus visitor-controlled stages, not a new platform capability or a claim of
+literal four-dimensional rendering.
+
+## Drive-Thru tour
+
+Six product buttons select authored descriptions and status labels. At desktop
+widths, matching 44px scene markers select the same panels. On smaller screens,
+the labeled buttons remain the primary controls and scene markers are hidden.
+Each link leads to an existing on-site product or quickstart destination.
+
+| Product | Published boundary |
+| --- | --- |
+| Storefront | Synthetic demonstration; no production order |
+| IaaP Forge | Synthetic preview; no live publication or provisioning |
+| IaaP Guard | Available bounded PR checks; no approval or deployment authority |
+| IaaP Console | Synthetic evidence review; no authenticated approval |
+| IaaP Assurance | Synthetic demonstration; no resource authority |
+| Northstar Signal | Synthetic demonstration; no funding or execution authority |
+
+The original 1672 × 941 hero, responsive sources, alternative text, scope caption
+and full-size image link are unchanged. Optional depth is off initially, uses
+bounded ±2° rotation and requires a fine hover pointer. It ignores touch input.
+Motion is disabled when reduced motion is requested or media preferences cannot
+be observed. Preference changes revoke the opt-in. Pointer exit/cancellation,
+focus exit, window blur and page hiding cancel queued work and reset rotation.
+One animation frame handles the latest pointer position; no continuous loop runs.
+
+## Illustrative lifecycle
+
+The new region follows the existing four-step architecture flow. All original
+flow content, executor cards and expandable diagrams remain. Visitors select
+Request, Check, Decide, Deliver, Operate or Prove with native buttons, previous/
+next controls or an integer range input. Stage selection changes a decorative
+three-layer composition and the corresponding authored explanation. It never
+records a request, authorization, completion or operational result.
+
+The visible scope note identifies the entire walkthrough as synthetic. Guard
+checks retain their bounded available scope; delivery and operational Day-2
+remain Roadmap. The other stages identify synthetic examples or target decisions.
+Evidence examples do not claim accepted production evidence or certification.
+The decorative scene is hidden from assistive technology; equivalent meaning
+is present in the adjacent article. There is no autoplay. Short layer transitions
+run only after selection and are suppressed for reduced motion.
+
+## Progressive enhancement and accessibility
+
+All twelve descriptions are present and readable in the initial HTML. Controls
+start hidden. Each component independently checks its exact key set, unique
+panel IDs, native buttons and CSS readiness before hiding alternate panels.
+A missing script, missing stylesheet or malformed component retains the readable
+static content. Failure of one component does not block the other.
+
+Controls use native keyboard behavior, visible focus, explicit pressed states,
+associated panel IDs and polite selection announcements. Initial enhancement
+does not announce an action. Previous/next buttons are disabled at the endpoints;
+the slider exposes the selected stage in its accessible value. New interactive
+targets are at least 44px high. Layouts use wrapping controls and natural text
+height; the page must not acquire horizontal overflow.
+
+## Source and publication contract
+
+- `index.html`: additive content and two dedicated asset bindings.
+- `assets/ipw-experience.css`: scoped canonical styling.
+- `assets/ipw-experience.js`: independent native controllers; no requests,
+  storage, timers, new analytics, credentials or third-party runtime.
+- `scripts/build_homepage_experience.py`: builds and verifies physical SHA-256
+  fingerprints, changing only the two marked homepage URL values. Run it after
+  canonical asset edits; run `--check` in CI. It does not update source-review pins.
+- `scripts/test_homepage_experience_assets.py`: packaging/fail-closed fixtures.
+- `scripts/test_ipw_experience.cjs`: controller and preference behavior tests.
+- `scripts/audit_site_contrast.cjs`: the existing contrast gate also activates
+  and audits all twelve authored selected states at desktop and mobile widths.
+
+The existing private-reference source binding requires independent review of
+the entire final homepage before its existing digest can change. No scanner,
+allowlist, branch protection or access rule is relaxed. The shared product styles
+remain untouched. Verification evidence is recorded in `docs/visual-reviews/`.
+
+No new owner decision is introduced. Existing evidence, installation and
+ordinary-visitor acceptance follow-ups remain in `WEBSITE_OWNER_TASKS.md`.

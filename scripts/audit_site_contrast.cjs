@@ -104,6 +104,34 @@ function pages(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(item
       if(process.env.CONTRAST_ROUTES&&!process.env.CONTRAST_ROUTES.split(',').includes(route))continue;
       await page.goto(base+route,{waitUntil:'networkidle'});
       await audit(route,'default');
+      if(route==='/'){
+        // Exercise the new homepage controls as a visitor would. Selection is
+        // illustration navigation, never approval or workflow completion.
+        if(await page.locator('[data-ipw-tour][data-enhanced="true"]').count()!==1||
+           await page.locator('[data-ipw-lifecycle][data-enhanced="true"]').count()!==1)
+          throw new Error('Both homepage experiences must initialize');
+        for(const key of ['storefront','forge','guard','console','assurance','northstar']){
+          const control=page.locator(`[data-tour-choice="${key}"]`);
+          await control.press('Enter');
+          if(await control.getAttribute('aria-pressed')!=='true'||
+             await page.locator('[data-tour-panel]:visible').count()!==1||
+             !await page.locator(`[data-tour-panel="${key}"]`).isVisible())
+            throw new Error('Tour selection must expose exactly its authored panel');
+          await audit(route,'Drive-Thru tour '+key);
+        }
+        for(const key of ['request','check','decide','deliver','operate','prove']){
+          const control=page.locator(`[data-lifecycle-step="${key}"]`);
+          await control.press('Enter');
+          if(await control.getAttribute('aria-pressed')!=='true'||
+             await page.locator('[data-lifecycle-panel]:visible').count()!==1||
+             !await page.locator(`[data-lifecycle-panel="${key}"]`).isVisible()||
+             !await page.locator('.ipw-journey-scope').isVisible())
+            throw new Error('Lifecycle selection must retain its scope and one panel');
+          await audit(route,'Illustrative lifecycle '+key);
+        }
+        await page.locator('[data-tour-choice="storefront"]').press('Enter');
+        await page.locator('[data-lifecycle-step="request"]').press('Enter');
+      }
       if(route==='/guard/demo/'){
         await page.waitForSelector('#guard-output:not([hidden])');
         for(const id of ['pass','warning','fail']){

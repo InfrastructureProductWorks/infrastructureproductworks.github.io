@@ -1,0 +1,122 @@
+[
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "request"
+  },
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "check"
+  },
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "decide"
+  },
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "deliver"
+  },
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "operate"
+  },
+  {
+    "gridContent": "none",
+    "labels": [
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      },
+      {
+        "background": "rgb(23, 52, 78)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    ],
+    "overflow": 0,
+    "recordBackground": "rgb(255, 255, 255)",
+    "stage": "prove"
+  }
+]

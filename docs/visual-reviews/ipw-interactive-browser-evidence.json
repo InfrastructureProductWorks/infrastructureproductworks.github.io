@@ -1,0 +1,101 @@
+{
+  "responsiveEvidence": [
+    {
+      "frameWidth": 320,
+      "brokenImages": [],
+      "contentWidth": 305,
+      "enhanced": 2,
+      "hero": {
+        "bottom": 657.0625,
+        "height": 161.6875,
+        "left": 9,
+        "right": 296,
+        "top": 495.375,
+        "width": 287,
+        "x": 9,
+        "y": 495.375
+      },
+      "minControlHeight": 44,
+      "scrollWidth": 305,
+      "errors": []
+    },
+    {
+      "frameWidth": 390,
+      "brokenImages": [],
+      "contentWidth": 375,
+      "enhanced": 2,
+      "hero": {
+        "bottom": 625.78125,
+        "height": 201.125,
+        "left": 9,
+        "right": 366,
+        "top": 424.65625,
+        "width": 357,
+        "x": 9,
+        "y": 424.65625
+      },
+      "minControlHeight": 44,
+      "scrollWidth": 375,
+      "errors": []
+    },
+    {
+      "frameWidth": 768,
+      "brokenImages": [],
+      "contentWidth": 753,
+      "enhanced": 2,
+      "hero": {
+        "bottom": 634.5625,
+        "height": 412.734375,
+        "left": 10.203125,
+        "right": 742.796875,
+        "top": 221.828125,
+        "width": 732.59375,
+        "x": 10.203125,
+        "y": 221.828125
+      },
+      "minControlHeight": 44,
+      "scrollWidth": 753,
+      "errors": []
+    },
+    {
+      "frameWidth": 1440,
+      "brokenImages": [],
+      "contentWidth": 1425,
+      "enhanced": 2,
+      "hero": {
+        "bottom": 1124.59375,
+        "height": 781.421875,
+        "left": 18.265625,
+        "right": 1406.734375,
+        "top": 343.171875,
+        "width": 1388.46875,
+        "x": 18.265625,
+        "y": 343.171875
+      },
+      "minControlHeight": 44,
+      "scrollWidth": 1425,
+      "errors": []
+    }
+  ],
+  "noScriptEvidence": {
+    "enhanced": 0,
+    "heroWidth": 1313.3125,
+    "visibleNewButtons": 0,
+    "visiblePanels": 12
+  },
+  "noStyleEvidence": {
+    "enhanced": 0,
+    "visibleNewButtons": 0,
+    "visiblePanels": 12
+  },
+  "desktop": {
+    "tourStates": 6,
+    "lifecycleStates": 6,
+    "rangeHomeEnd": true,
+    "depthOptIn": true,
+    "depthRotation": "-0.2deg / -1.05deg",
+    "depthReset": "0deg / 0deg",
+    "debuggerTabs": true
+  },
+  "mobileMenu": true
+}
