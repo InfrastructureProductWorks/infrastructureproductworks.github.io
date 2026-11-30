@@ -61,7 +61,7 @@ Prepared and approved November 30, 2026. The owner accepted recommendations WEB-
 - **Category:** Assets
 - **Priority:** P2 (Nice to Have)
 - **Owner Disposition:** Approved and implemented. Keep SVG for the website and provide high-resolution PNG exports; defer PDF until a customer handout is needed.
-- **Current Default Implemented:** The authored SVG diagrams and readable HTML flow remain. The homepage links to a 1280 × 3216 target-flow PNG and a 3200 × 2168 platform-architecture PNG, rendered from the existing SVGs with their complete capability disclaimers. Existing brand/social artwork remains unchanged.
+- **Current Default Implemented:** The authored SVG diagrams and readable HTML flow remain. The homepage links to a 1280 × 3360 target-flow PNG and a 3200 × 2200 platform-architecture PNG, rendered from the existing SVGs with their complete capability disclaimers. Existing brand/social artwork remains unchanged.
 - **Action Needed from Owner:** None for this release. Request a PDF handout or channel-specific crop if a concrete distribution need arises; preserve the same maturity labels in any derivative.
 - **Affected Files:** `assets/ipw-unified-flow.svg`, `assets/ipw-unified-flow.png`, `assets/iaap-drive-thru-product-model.webp`, `assets/iaap-hero.svg`, `assets/ipw-platform-architecture.png`, `assets/infrastructure-product-works-social.jpg`, `index.html`.
 
@@ -83,7 +83,7 @@ Prepared and approved November 30, 2026. The owner accepted recommendations WEB-
 
 ## WEB-010: Confirm starter Productized Cloud Service and Landing Zone catalog examples
 
-- **Category:** Content/Positioning
+- **Category:** Brand/Copy
 - **Priority:** P2 (Nice to Have)
 - **Current Default Implemented:** The 3-layer Composable Product Hierarchy and Reconciliation Debugger preview use representative target catalog examples (`Database API`, `Encrypted Storage API`, `Private Network API`, `KMS & Keys API`, `Identity API`, `Observability API`; `App Workload Landing Zone`, `Regulated Data Landing Zone`, `Multi-Region Network Foundation`; and synthetic `PostgresClaim / orders-db-dev`).
 - **Action Needed from Owner:** Confirm that these starter examples match the first customer-facing catalog priorities, or substitute the exact product names and cloud providers you want highlighted first (e.g., AWS/Azure/GCP specific landing zone names) while keeping target vs. available status explicit.
