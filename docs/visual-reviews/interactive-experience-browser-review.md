@@ -34,6 +34,22 @@ The console reported only browser-extension metadata messages during inspection;
 no application error was observed. Runtime dependencies, network requests,
 analytics and storage were not added by this experience.
 
+## Contrast follow-up
+
+The first exact-head CI run found the same 21 unresolved `pseudoContent` cases
+at both widths: the three spatial layer labels and the text in all six context
+cards. The full-scene decorative grid pseudo-element prevented background
+measurement. The grid was removed from the production stylesheet; the radial
+backdrop, orbit, artwork, labels and controls remain. No contrast rule, threshold,
+fallback or exclusion was changed. A new physical CSS fingerprint binds the fix.
+
+Browser inspection of all six stages confirms that the grid pseudo-element is
+absent, record cards have opaque white backgrounds, and layer labels retain white
+text on opaque navy. There is no component overflow. Desktop and phone screenshots
+were refreshed. The unchanged full desktop/mobile CI audits remain the release
+gate; this focused browser check does not substitute for their result.
+See [background inspection](ipw-interactive-background-evidence.json).
+
 ## Evidence
 
 - [Desktop lifecycle](ipw-interactive-lifecycle-desktop.jpg)

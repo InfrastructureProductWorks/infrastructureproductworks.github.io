@@ -256,7 +256,6 @@
   background: radial-gradient(ellipse at 50% 35%, #fff 0, #edf5f7 54%, #dae8ed 100%);
   isolation: isolate;
 }
-.ipw-world::after { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(#7598a71a 1px, transparent 1px), linear-gradient(90deg, #7598a71a 1px, transparent 1px); background-size: 32px 32px; }
 .ipw-world-orbit { position: absolute; inset: 90px 6% 25px; border: 1px solid #a8c3ce; border-radius: 50%; transform: rotateX(58deg); box-shadow: 0 0 0 30px #dae9ee70, 0 0 0 60px #dae9ee40; }
 .ipw-world-stack {
   position: absolute;

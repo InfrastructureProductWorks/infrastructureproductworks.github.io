@@ -1,6 +1,6 @@
 # Interactive homepage: independent source review
 
-## Disposition
+## Disposition — revision 2
 
 **Approved for manual maintenance of the existing homepage source digest.** No
 blocking finding remains in the reviewed application bytes. This approval is
@@ -17,8 +17,8 @@ reviewer.
 
 | Reviewed source | Raw byte count | SHA-256 |
 | --- | ---: | --- |
-| `index.html` | 163,723 | `8bf76d7b23cf421e3632a1d14e1e7b0d71a7a68f202c818b1750fa8224114fa4` |
-| `assets/ipw-experience.css` | 16,028 | `7cf9231723ec82d16e4418a4fa358346c7186b415b705e6baf8d69cd2be5d429` |
+| `index.html` | 163,723 | `82acfec0731bdb764d49ffbca597ac237c688ec0c84ea52252e402af2331b7c9` |
+| `assets/ipw-experience.css` | 15,799 | `0867b9574695415ad33b37168fcccbe7e747c94dc758d39b1d8894b0cc8c8e6c` |
 | `assets/ipw-experience.js` | 13,297 | `211f921a4216529678a8f3ee7cf6fd8f643e22af8e0b6c5b326e22bd267228fc` |
 | `scripts/build_homepage_experience.py` | 14,565 | `84c277b1ee263c1aba1ace7ee300677fe667cf7ef6224235a61070e0b78eb373` |
 | `scripts/test_homepage_experience_assets.py` | 12,684 | `5bfe9bdeff4af8f9e4d796ba217eea37787e367d555c89fc4d6c1c98de0cbfd0` |
@@ -30,15 +30,55 @@ corresponding SHA-256 digest. The dedicated homepage references point to those
 physical files. The existing product-scenes stylesheet remains last in the
 head, and the new deferred script follows the existing debugger script.
 
+## Superseded review and contrast correction
+
+The first full-source review approved the following bytes at commit
+`e2fc7b190582815631a0a9db5bc733681ccad2e1`. That approval is retained here as
+history and is **superseded by revision 2 above**:
+
+| Superseded source | SHA-256 |
+| --- | --- |
+| `index.html` | `8bf76d7b23cf421e3632a1d14e1e7b0d71a7a68f202c818b1750fa8224114fa4` |
+| `assets/ipw-experience.css` | `7cf9231723ec82d16e4418a4fa358346c7186b415b705e6baf8d69cd2be5d429` |
+
+Subsequent CI reported 21 unresolved mobile contrast targets involving the
+lifecycle's decorative grid pseudo-element: three layer labels and eighteen
+text targets across the six record cards. The correction removes the single
+`.ipw-world::after` grid rule from the production stylesheet. It preserves the
+radial backdrop, orbit, spatial layers, all labels and every stage description.
+No contrast rule, unresolved-result handling, exemption or threshold changes.
+
+Independent review reread the resulting canonical stylesheet and inspected this
+entire decorative-overlay class. Layer labels retain opaque navy backgrounds;
+record text retains opaque white cards. The retained radial backdrop remains
+subject to the unchanged gradient endpoint checks. The only other pseudo-element
+in the canonical experience stylesheet is an empty circle confined to a labeled
+native hotspot button; it does not create an ancestor overlay behind lifecycle
+text. No additional source-level concern was found in this class. The complete
+contrast gate must still establish the corrected release result.
+
+The complete revised stylesheet was verified byte-for-byte against the first
+reviewed stylesheet with exactly that rule removed. The complete revised
+homepage was verified byte-for-byte against the previously read full source
+with exactly the expected CSS fingerprint URL replacement; every other byte is
+unchanged. The JavaScript, packaging logic, tests, contrast audit and all content
+remain unchanged from the first reviewed commit. The previously published CSS
+fingerprint is retained without modification. The new physical fingerprint and
+homepage binding pass the packaging check.
+
 ## Exact source binding and public exception
 
 The private-reference scanner was loaded from the immutable baseline, rather
-than trusting a modified worktree definition. Before and after the probes, the
-worktree scanner was byte-identical to that baseline. Its existing homepage pin
-rejected the changed homepage, as intended. A temporary in-memory map containing
-the reviewed new homepage digest accepted only the exact reviewed source under
-the existing lexical exception rules. No pin or scanner file was rewritten by
-the probes.
+than trusting a modified worktree definition. In the first review, the worktree
+scanner was byte-identical to that baseline. For revision 2, its only difference
+from the baseline is the previously approved homepage pin; the complete scanner
+comparison confirmed no logic or exception changes. Both the baseline pin and
+the superseded approved pin rejected the revised homepage, as intended. A
+temporary in-memory map containing the newly reviewed homepage digest accepted
+only the exact reviewed source under the existing lexical exception rules.
+The 19-case matrix was rerun for revision 2, and an additional check confirmed
+rejection under the superseded pin. No pin or scanner file was rewritten by the
+probes.
 
 The homepage retains exactly one previously reviewed public preview URL. The
 complete URL value, excluding its surrounding quotes, is the only masked span.
@@ -207,13 +247,16 @@ Independently executed during this review:
 Separate browser QA was supplied by the implementation workstream and recorded
 in `ipw-interactive-browser-evidence.json`. This independent source review read
 those measurements; it did not claim to have driven that browser session. The
-record covers 320, 390, 768 and 1440px frames, with no recorded horizontal
+record predates the grid correction and covers 320, 390, 768 and 1440px frames,
+with no recorded horizontal
 overflow or broken images and a 44px minimum new-control height. It also records
 six tour and six lifecycle states, native range Home/End behavior, opt-in depth
 and reset, existing debugger tabs and the mobile menu. No-script and
 missing-stylesheet checks each retain twelve visible descriptions and expose
 zero nonfunctional new buttons. The desktop images are retained alongside the
-measurement file.
+measurement file. These earlier layout and interaction observations do not
+constitute a passing contrast result for revision 2; unchanged exact-head CI is
+still required after the corrected source digest is maintained.
 
 This is source and presentation evidence. It introduces no claim of operational
 readiness, customer acceptance, production deployment, cost accuracy or control
