@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Infrastructure Product Works
-description: Public website design guidance for a clear, consistent infrastructure product portfolio.
+description: Public website design guidance for developer self-service and automated governance, with explicit capability status.
 colors:
   background: "#ffffff"
   panel: "#ffffff"
@@ -21,6 +21,10 @@ colors:
   action-ink: "#082b19"
   inverse-text: "#f8fafc"
   inverse-muted: "#d8e2ec"
+  platform-muted: "#47596d"
+  platform-sage: "#eff7f1"
+  platform-primary: "#146c3a"
+  platform-primary-hover: "#0f542d"
 typography:
   body:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
@@ -76,13 +80,13 @@ components:
 
 ## Overview
 
-IPW helps teams understand and deliver cloud infrastructure as governed products. The public website should make that proposition understandable, show the role of each product, and lead visitors to the relevant product information, guide, demo, or verified portfolio status.
+IPW's platform direction is fast developer self-service with automated governance, cost context and traceable evidence. Lead with that customer journey and the available Guard entry point. Introduce the six module responsibilities after visitors understand the common flow, then lead them to the relevant quickstart, architecture, synthetic demonstration or verified portfolio status.
 
 The main audiences are platform and technology leaders evaluating the operating model, engineers evaluating the workflow, and governance stakeholders looking for traceable decisions and evidence. Lead with the customer problem and useful outcome; introduce technical detail when it helps the visitor assess the product.
 
 Preserve the established IPW identity: light reading surfaces, dark blue text, green brand emphasis, blue navigation accents, and dark product illustrations where they already explain a workflow. This document guides refinement of the existing static HTML/CSS site. It does not introduce a new frontend framework or require a third-party runtime.
 
-The tokens above capture the shared foundation in `@assets/site.css`, including its later light-theme overrides. The early dark `:root` block is not the current reading theme. Page-specific and later CSS rules can refine these values; check the computed result before editing. Update this document when the shared foundation changes.
+The tokens above capture the shared foundation in `@assets/site.css`, including its later light-theme overrides, and the scoped platform presentation in `@assets/platform.css`. The early dark `:root` block is not the current reading theme. Load `platform.css` after `site.css` on pages using the platform patterns; check the computed result before editing. Update this document when the shared foundation changes.
 
 ## Colors
 
@@ -90,7 +94,7 @@ Map the documented palette to existing variables: `background` → `--bg`, `pane
 
 Use green to emphasize IPW's brand and a primary action. Use blue/cyan for navigation and short section labels. Purple, amber, and pink support existing product diagrams and callouts; avoid assigning new status meanings to decorative colors. A state must have a readable text label.
 
-The existing primary button uses the `action-start`/`action-end` gradient with dark `action-ink`. Do not replace that ink with white without checking contrast across the entire gradient. Dark illustrations keep their own light text, including `inverse-text` and `inverse-muted`; light-theme muted text is not suitable for every dark surface.
+The existing primary button uses the `action-start`/`action-end` gradient with dark `action-ink`. The scoped `.platform-primary` action uses white text on the darker `platform-primary` green, with `platform-primary-hover` on hover. Do not apply white text to the older light gradient. Dark illustrations keep their own light text, including `inverse-text` and `inverse-muted`; light-theme muted text is not suitable for every dark surface.
 
 Check actual foreground/background combinations, including hover and focus states. Normal text needs at least 4.5:1 contrast and large text at least 3:1. A palette alone does not establish accessibility compliance.
 
@@ -106,15 +110,15 @@ Keep body copy at 16px or larger. Keep long explanatory passages near 65–75 ch
 
 Organize customer journeys in this order of need:
 
-1. Understand what IPW helps the organization achieve.
-2. Find the product that addresses the visitor's problem.
-3. Read its purpose, workflow, and current availability.
-4. Open the existing guide or correctly labeled demo.
-5. Inspect verified portfolio status and supporting public evidence.
+1. Understand developer self-service and automated governance as one platform direction.
+2. See the four-step request, evaluation, authorization and execution/evidence flow.
+3. Compare capabilities, operating approaches, progressive adoption and current availability.
+4. Start with Guard on an existing GitHub pull request or open a correctly labeled demonstration.
+5. Inspect the six modules, deeper architecture and verified portfolio evidence.
 
 Use one dominant introduction and give each following section a distinct job. Avoid repeating the same proposition through several equally prominent hero sections. Product navigation should remain easier to find than supporting architecture detail.
 
-The refined homepage uses `--content-width:78rem`; new reading blocks use `--reading-width:68ch`. Other established wide layouts retain widths around 1180–1320px. Shared sections use 96px vertical space on desktop and 64px on mobile. Scoped product introductions use 4rem/3rem top/bottom padding, reduced to 2.5rem/2rem on narrow screens. Keep descriptions, cards, and action groups aligned with their section heading.
+New platform sections use `.platform-section > .platform-wrap` at a maximum 1180px width, with 56–88px responsive vertical spacing and 48px on phones. Existing reading patterns retain `--reading-width:68ch`; older wide layouts retain their established widths. Keep descriptions, cards, and action groups aligned with their section heading.
 
 The header switches to its mobile disclosure at 1180px. Existing card groups use 1050px, 700px, and 420px breakpoints; the homepage introduction stacks at 900px, with compact product layouts at 600px. Card groups move from three columns to two and then one. Retain readable DOM order when a visual layout changes. At narrow widths, stack actions and allow product names to wrap without clipping, sideways scrolling, or reduced text sizes. The shared 6rem scroll padding keeps section targets clear of the sticky header; verify focused controls remain visible too.
 
@@ -142,6 +146,10 @@ Make product information answer: who it helps, what they can do, what is availab
 
 Present demos, documented workflows, availability, and verified delivery status accurately. Do not turn a visual refresh into new capability claims, fabricated customer results, implied compliance certification, or increased roadmap percentages. A stale, unavailable, blocked, or incomplete state remains visible with its explanation. Keep source and update information with status data.
 
+Give Terraform/OpenTofu, HCP Terraform/TFE and Crossplane equal architectural placement without claiming verified runtime parity. Guard's static GitHub checks do not require customer Kubernetes; selecting Crossplane does. In the target flow, eligible standard changes use an explicitly preapproved envelope and consequential exceptions receive scoped review. Current synthetic demonstrations retain their actual review and handoff stops.
+
+Use readable status text beside the relevant claim: Available for a stated runnable scope, local synthetic proof for bounded engineering evidence, and Roadmap for capabilities without operational acceptance. Beta / Staging and In Rollout require evidence of the named environment or release. Keep the fifteen-minute onboarding goal distinct from a measured completion promise. Framework mappings support evidence preparation; they do not establish certification or an audit opinion.
+
 Action labels must describe the real destination. Use an existing guide link for reading and a clearly labeled demo link for exploration. Do not imply that a contact, purchase, deployment, or production workflow exists because a button can be drawn.
 
 ## Components
@@ -157,6 +165,14 @@ Use `.product-overview` for a short definition list of the audience, useful outc
 ### Product cards
 
 Use a consistent order: product name, short customer outcome, concise description, truthful availability when provided, and a descriptive link. Keep whole-card links unambiguous and avoid nesting interactive controls. Align repeated action positions without fixing card heights that clip longer copy.
+
+### Platform flow, comparison and architecture detail
+
+Use the ordered `.platform-flow` and `.platform-adoption` patterns for the four-step workflow and four-stage adoption path. They move from four columns to two below 1024px and one below 600px. Decorative line icons use explicit SVG fill/stroke rules; the meaningful labels remain in HTML.
+
+Capability cards use `.platform-grid` with three, two and one columns. The comparison table retains its caption, row/column headings and a named, keyboard-focusable `.platform-table-wrap` for horizontal scrolling. Keep the page itself within the viewport.
+
+Place the six modules under “Under the hood.” Native `.platform-disclosures` retain the full reference content and keyboard-operable summaries. An open disclosure must remain readable, including old dark diagrams, status notes and image captions. Do not use disclosures to bury the current availability boundary; that belongs above them as well.
 
 ### Actions
 

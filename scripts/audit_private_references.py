@@ -244,18 +244,18 @@ REVIEWED_PUBLIC_CONTRACT_SOURCES={'assets/assurance-demo.js': '220862a6ea2117b86
  'assets/assurance-records.json': '326a9310fee5872132deb0cd1e8a43e324fb3123e9762faf02b420f0b1603ff1',
  'assets/console-demo.js': '91a0a4f1d54fd220a0f9c32be06c7cc2031dc3c616e48a83818ca0b01e56b636',
  'docs/assurance-record-projection.md': '4c558e8e2428ca8176c9924476042ec99a52c5f7f88453ccce925b0f6d699b80',
- 'forge/index.html': 'b9920d73b4f75e30bf7d3a1e6abc6dffb3ddbda30dcff368a732c34a9c470eb5',
+ 'forge/index.html': 'a1458590721c0f1edfb07878645b71106ead237491d593514838ec136e346067',
  'guides/assurance/index.html': 'e10280d15e14df1401f3149ec4d62ee9bd2cdbbc010d03211bee87dd9ce91728',
  'guides/console/index.html': '015f6fa67c0b8b83f71ca20480dfc7d7692bce7da5181e8d9ac878c5ebdf8de6',
  'guides/content/assurance.md': '91a04f01170d3e7e8cd2fe1b7a7a6c0a37af13876302f79f3d769180c69d6ac8',
  'guides/content/console.md': 'd2303ed58fe03ec3e85caf2ccddb703d8bed59f9c1355c2e71139fd22ba684a0',
- 'guides/content/forge.md': 'd008beb179526c02053fcf9c7f5e3ce4c461a5d502fca3c8052708f6c471b47b',
- 'guides/forge/index.html': '954c2e5bc54c27e5aeb96481bd83c1167c851322a1b6d7d6ff6b39ec7f002185',
- 'guides/index.html': '0f22463527d31c74110d46836a166e27de98f93d8775e3e40cb73d005d883cd1',
- 'index.html': 'd819e9a60b2e370562d93ec33e8b288f8d21dab558e76177de390efbcaa1889f',
+ 'guides/content/forge.md': 'b3f8fc51f157aad5e8a20017ff0a36d6491ff8d84d0044b5ad1d9d170d7994ee',
+ 'guides/forge/index.html': '6884174dca906bec19ed86c5bd5a16f70a19c40dc236b03019d98fbf1875f143',
+ 'guides/index.html': '5275c39cc5886b0ee4e7d224208bd4115f3816c055a9da8d070567782661758b',
+ 'index.html': 'cd883f942cfa856c62aa1430efabc357ba68a686b873872eab7f0d5faf16bd37',
  'scripts/audit_public_projections.py': '48074bf8eacc7dee551c4b183c941b5c351b7f95a797e7dc7b0b61f12fa694e7',
  'scripts/build_assurance_records.cjs': '4fbc46b0778cf60db1e55981e3c8b4c19d061e9ada9aeb3edf1ebb5f668f6551',
- 'scripts/build_guides.py': '23b04383db47e411ff3bed95e70fcdb8c57997366a218dcba33806aeba3b0a05'}
+ 'scripts/build_guides.py': 'a7f400b5c026af9b1e5d6829d74cf9b04bd38fc86437e94224bff837905a49e2'}
 
 def public_name_scan_text(text):
     spans=[]

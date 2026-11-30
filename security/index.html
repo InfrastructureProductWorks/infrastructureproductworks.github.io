@@ -95,7 +95,7 @@
 <div class="security-intro">
 <p class="eyebrow">SECURITY &amp; TRUST ARCHITECTURE</p>
 <h1>Security is part of the <em>operating model.</em></h1>
-<p class="lede">Infrastructure Product Works is designed around bounded authority, deterministic validation, verifiable evidence and explicit human authorization. Proposal, validation, review, authorization and infrastructure execution are intentionally separate jobs.</p>
+<p class="lede">Infrastructure Product Works is designed around bounded authority, deterministic validation, verifiable evidence and explicit human authorization. Proposal, validation, review, authorization and infrastructure execution are intentionally separate jobs. Standard requests can use a valid, previously authorized product envelope; exceptions and material changes need the accountable decision defined by customer policy.</p>
 <div class="security-badges">
 <span>LEAST AUTHORITY</span><span>DETERMINISTIC GATES</span><span>EVIDENCE BINDING</span><span>HUMAN AUTHORIZATION</span><span>CUSTOMER CONTROLLED</span>
 </div>
@@ -119,16 +119,17 @@
 <div class="security-wrap">
 <p class="eyebrow">END-TO-END TRUST MODEL</p>
 <h2>Every surface has a job. None quietly becomes the whole control plane.</h2>
-<p class="section-lede">These products can participate in one governed infrastructure journey, but this diagram is a trust model rather than a claim that every deployment uses one rigid runtime sequence.</p>
+<p class="section-lede">These modules can participate in one governed infrastructure journey, but this diagram is a target trust model rather than a claim that every deployment uses one rigid runtime sequence. The six IPW modules sit behind the customer experience; a selected execution path remains a separate implementation responsibility. Current public demos do not establish a connected production service.</p>
 <div class="trust-model">
 <div class="trust-flow">
+<article class="trust-node"><small>DECIDE</small><h3>Northstar Signal</h3><p>Connects intent, reuse decisions and outcome evidence while retaining accountable acceptance.</p><b>INTENT ≠ EXECUTION AUTHORITY</b></article>
 <article class="trust-node"><small>EXPERIENCE</small><h3>Storefront</h3><p>Captures a bounded product request without exposing provider implementation as the consumer contract.</p><b>REQUEST, NOT AUTHORITY</b></article>
 <article class="trust-node"><small>VALIDATE</small><h3>Guard</h3><p>Evaluates infrastructure intent against deterministic architecture, policy, security and evidence rules.</p><b>PASS ≠ DEPLOY</b></article>
 <article class="trust-node"><small>CONSTRUCT</small><h3>Forge</h3><p>Defines governed infrastructure products, capabilities, versions and reviewable product artifacts.</p><b>CONSTRUCT ≠ APPROVE</b></article>
 <article class="trust-node"><small>REVIEW</small><h3>Console</h3><p>Presents verified producer evidence, provenance and review context without becoming approval authority.</p><b>VISIBILITY ≠ DECISION</b></article>
 <article class="trust-node"><small>ASSURE</small><h3>Assurance</h3><p>Rechecks whether authority, identity, purpose, scope, time, custody and evidence still support the requested action or retained runtime state.</p><b>TRUST MUST STILL HOLD</b></article>
 <article class="trust-node"><small>AUTHORIZE</small><h3>Accountable decision</h3><p>An authorized person or customer-controlled system grants the bounded permission required for action.</p><b>EXPLICIT AUTHORITY</b></article>
-<article class="trust-node"><small>RECONCILE</small><h3>Crossplane</h3><p>Reconciles authorized product state through replaceable provider implementations behind stable contracts.</p><b>ACT ONLY AFTER AUTHORIZATION</b></article>
+<article class="trust-node"><small>EXECUTE</small><h3>Selected execution adapter</h3><p>Acts on authorized product state through an accepted Terraform/OpenTofu, hosted Terraform, native API or Crossplane path behind stable contracts. Crossplane reconciliation uses a Kubernetes control plane when that option is chosen.</p><b>ACT ONLY AFTER AUTHORIZATION</b></article>
 </div>
 <div class="trust-foot"><strong>Security comes from the boundaries between the stages as much as the controls inside them.</strong><span>Each handoff should preserve identity, source context, evidence and scope so downstream systems can verify what they received instead of assuming trust.</span></div>
 </div>
@@ -176,7 +177,7 @@
 <div class="security-wrap">
 <p class="eyebrow">ASSURANCE ACROSS THE LIFECYCLE</p>
 <h2>Validation is a point-in-time finding. Assurance keeps trust from silently going stale.</h2>
-<p class="section-lede">A prior PASS, review or authority package should not remain usable merely because it was once valid. IaaP Assurance is the authority, custody, safeguard-continuity and runtime-assurance layer that rechecks whether the exact identity, purpose, scope, time, evidence and constraints still support what a downstream system is about to do or continue trusting.</p>
+<p class="section-lede">A prior PASS, review or authority package should not remain usable merely because it was once valid. IaaP Assurance is the authority, custody, safeguard-continuity and runtime-assurance layer that rechecks whether the exact identity, purpose, scope, time, evidence and constraints still support what a downstream system is about to do or continue trusting. This section describes the intended operating boundary; the public Assurance demonstrations exercise bounded synthetic cases, not live customer enforcement.</p>
 <div class="security-grid">
 <article><small>AUTHORITY PACKAGE</small><h3>Is the authority still active and in scope?</h3><p>Assurance verifies that the authority being relied upon is present, active, time-bounded, purpose-bound and tied to the exact customer, environment, product and requested action.</p></article>
 <article><small>ATTENUATION</small><h3>Authority may narrow, never silently widen</h3><p>Delegated authority may stay equal or become more restrictive. A downstream handoff that broadens scope, privilege, purpose or permitted action must stop or return for accountable review.</p></article>
@@ -197,8 +198,8 @@
 <div class="authority-row"><div>ASSURANCE CONDITION</div><div>ENFORCEMENT POINT</div><div>BOUNDED RESPONSE</div></div>
 <div class="authority-row"><div><strong>Pre-release finding</strong></div><div><span>Release, Git/GitOps, CI/CD or product-handoff gate.</span></div><div><span>Do not promote, merge, release or hand off the candidate until the required review or correction is satisfied.</span></div></div>
 <div class="authority-row"><div><strong>Expired or mismatched authority</strong></div><div><span>Authority consumer or execution-admission boundary.</span></div><div><span>Refuse to issue or consume execution authority; return hold, review-required or deny rather than widening scope.</span></div></div>
-<div class="authority-row"><div><strong>Pre-reconciliation failure</strong></div><div><span>Crossplane / executor handoff and customer-controlled admission controls.</span></div><div><span>Do not reconcile the proposed state. Crossplane acts only when the required bounded authority has survived Assurance.</span></div></div>
-<div class="authority-row"><div><strong>Runtime drift or safeguard break</strong></div><div><span>Assurance runtime profile plus customer-controlled IAM, policy, GitOps, Kubernetes, Crossplane or provider controls.</span></div><div><span>Record the finding, block new protected actions and coordinate only pre-authorized containment or restoration. Autonomous remediation remains separately gated.</span></div></div>
+<div class="authority-row"><div><strong>Pre-execution or pre-reconciliation failure</strong></div><div><span>Selected executor handoff and customer-controlled admission controls; Crossplane is one possible reconciliation path.</span></div><div><span>Do not apply or reconcile the proposed state. An executor acts only when the required bounded authority has survived the accepted Assurance boundary.</span></div></div>
+<div class="authority-row"><div><strong>Runtime drift or safeguard break</strong></div><div><span>Assurance runtime profile plus the selected customer-controlled IAM, policy, Terraform/OpenTofu, GitOps, Kubernetes, Crossplane or provider controls.</span></div><div><span>Record the finding, block new protected actions and coordinate only pre-authorized containment or restoration. Autonomous remediation remains separately gated.</span></div></div>
 <div class="authority-row"><div><strong>Broken custody or evidence binding</strong></div><div><span>Console, Assurance and downstream evidence consumers.</span></div><div><span>Stop relying on the affected evidence or decision context and require revalidation or accountable review.</span></div></div>
 </div>
 
@@ -286,7 +287,7 @@
 <article><h3>What this does not claim</h3><ul>
 <li>Universal operation in every enterprise network or GHES topology.</li>
 <li>Production authorization merely because restricted-network tests pass.</li>
-<li>Customer identity, audit, Crossplane or cloud-provider integrations before they are individually accepted.</li>
+<li>Customer identity, audit, Terraform/OpenTofu, hosted Terraform, Crossplane or cloud-provider integrations before they are individually accepted.</li>
 <li>Operational readiness without customer-selected evidence in the target environment.</li>
 </ul></article>
 </div>
@@ -304,7 +305,7 @@
 <li>Deterministic Guard behavior and evidence-oriented product contracts.</li>
 <li>Console source-revision and digest verification concepts in the current bounded baseline.</li>
 <li>Assurance synthetic proofs for authority attenuation, custody, rollback, independent evidence and bounded deny/rollback behavior.</li>
-<li>Synthetic connected-app paths that stop at human review rather than provisioning.</li>
+<li>Separate Storefront and Forge synthetic previews that stop at human review rather than provisioning, plus bounded Console and Assurance routine and exception cases. Matching records do not prove connected-app operation.</li>
 </ul></article>
 <article><small>ACTIVE VALIDATION</small><h3>Enterprise and customer-operational trust</h3><ul>
 <li>GHES and restricted-network portability.</li>
