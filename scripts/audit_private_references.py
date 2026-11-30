@@ -244,7 +244,7 @@ REVIEWED_PUBLIC_CONTRACT_SOURCES={'assets/assurance-demo.js': '220862a6ea2117b86
  'assets/assurance-records.json': '326a9310fee5872132deb0cd1e8a43e324fb3123e9762faf02b420f0b1603ff1',
  'assets/console-demo.js': '91a0a4f1d54fd220a0f9c32be06c7cc2031dc3c616e48a83818ca0b01e56b636',
  'docs/assurance-record-projection.md': '4c558e8e2428ca8176c9924476042ec99a52c5f7f88453ccce925b0f6d699b80',
- 'forge/index.html': '3de2e81728943eaa9f44f67e4db4347f8f450f8dcba76ea4039ab31ab191f5bb',
+ 'forge/index.html': '04154b8847d40d1167c3a6d4c07f9ef44df7ed05144302c9814b0bddd05e336b',
  'guides/assurance/index.html': 'e10280d15e14df1401f3149ec4d62ee9bd2cdbbc010d03211bee87dd9ce91728',
  'guides/console/index.html': '015f6fa67c0b8b83f71ca20480dfc7d7692bce7da5181e8d9ac878c5ebdf8de6',
  'guides/content/assurance.md': '91a04f01170d3e7e8cd2fe1b7a7a6c0a37af13876302f79f3d769180c69d6ac8',
@@ -252,7 +252,7 @@ REVIEWED_PUBLIC_CONTRACT_SOURCES={'assets/assurance-demo.js': '220862a6ea2117b86
  'guides/content/forge.md': '8f165ef3c36017034f86442385ea5d2b66e7afb576baf6cb45b96e0dc7165214',
  'guides/forge/index.html': 'd426845cb77c23dbbbd558430eac8c7764a6a12f29ecbbcf13f58b4e2311632a',
  'guides/index.html': '5275c39cc5886b0ee4e7d224208bd4115f3816c055a9da8d070567782661758b',
- 'index.html': '6c65f5072bede6e62e3e54030e6e2e50e0a5b663465fd39af4d2609ff9243d21',
+ 'index.html': '99d839c5ed0704d83f81cd8332f3885716e68c84cd2e18a1630a47a9e08bec51',
  'scripts/audit_public_projections.py': '48074bf8eacc7dee551c4b183c941b5c351b7f95a797e7dc7b0b61f12fa694e7',
  'scripts/build_assurance_records.cjs': '4fbc46b0778cf60db1e55981e3c8b4c19d061e9ada9aeb3edf1ebb5f668f6551',
  'scripts/build_guides.py': 'a7f400b5c026af9b1e5d6829d74cf9b04bd38fc86437e94224bff837905a49e2'}

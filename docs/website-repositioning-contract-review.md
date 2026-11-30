@@ -172,3 +172,32 @@ unchanged. Owner tasks `WEB-008` through `WEB-010` are appended to
 `WEBSITE_OWNER_TASKS.md` while preserving approved `WEB-001` through `WEB-007`
 dispositions verbatim.
 
+## Addendum: Homepage hero artwork, architecture visuals & site-wide icon system — November 30, 2026
+
+Stacked cleanly on `main` (`5844b627df197025024c62aade3ea3b27f8af746`).
+
+Two reviewed complete-source SHA-256 pins in `scripts/audit_private_references.py`
+were refreshed solely to add the homepage hero visual, inline architecture
+diagrams and inline SVG icon badges while preserving all existing copy and exact
+recognized public preview destination occurrences unchanged:
+
+| Source | Approved SHA-256 | Preview URL occurrences |
+| --- | --- | ---: |
+| `index.html` | `99d839c5ed0704d83f81cd8332f3885716e68c84cd2e18a1630a47a9e08bec51` | 1 |
+| `forge/index.html` | `04154b8847d40d1167c3a6d4c07f9ef44df7ed05144302c9814b0bddd05e336b` | 2 |
+
+Four new bespoke static visual assets were added under `assets/` with zero
+external runtime dependencies and honest target-architecture captions:
+
+| Asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/ipw-hero-visual.webp` | 1376 × 768 | 42,554 | `7f174a8916e2a030af0412a1bdb61d72a1a5a1949bc9395d91fb8bb64f1d4707` |
+| `assets/ipw-bridge-graduation.webp` | 1376 × 768 | 45,082 | `4daa26e88ace68724e35372ab5697f32300e890682cd502e974c84191e783908` |
+| `assets/ipw-guard-pr-visual.webp` | 1376 × 768 | 36,154 | `5d653afa3f705ac5b713096737f606e53e78359dd1740a77490322274e6c714b` |
+| `assets/ipw-composable-layers.svg` | 1200 × 580 | 9,447 | `7a8034b879dd49dcd48755b73fa121b5e7011569d875664fa4dfe4e67d2741f4` |
+
+Scanner logic, repository allowlists, exception patterns, security regression
+tests, preservation thresholds, publication manifests and CI workflows remain
+unchanged.
+
+
