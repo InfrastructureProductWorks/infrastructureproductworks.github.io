@@ -64,3 +64,28 @@ Prepared and approved November 30, 2026. The owner accepted recommendations WEB-
 - **Current Default Implemented:** The authored SVG diagrams and readable HTML flow remain. The homepage links to a 1280 × 3216 target-flow PNG and a 3200 × 2168 platform-architecture PNG, rendered from the existing SVGs with their complete capability disclaimers. Existing brand/social artwork remains unchanged.
 - **Action Needed from Owner:** None for this release. Request a PDF handout or channel-specific crop if a concrete distribution need arises; preserve the same maturity labels in any derivative.
 - **Affected Files:** `assets/ipw-unified-flow.svg`, `assets/ipw-unified-flow.png`, `assets/iaap-drive-thru-product-model.webp`, `assets/iaap-hero.svg`, `assets/ipw-platform-architecture.png`, `assets/infrastructure-product-works-social.jpg`, `index.html`.
+
+## WEB-008: Confirm availability labels for Crossplane Product APIs, Landing Zones, Terraform Bridge and Embedded Reconciliation Debugger
+
+- **Category:** Truthfulness/Status
+- **Priority:** P0 (Before Publishing)
+- **Current Default Implemented:** Crossplane composable Product APIs, Productized Cloud Landing Zones, the Terraform/OpenTofu and HCP/TFE coexistence bridge, and the embedded Storefront/PR Reconciliation Debugger are labeled Roadmap (with the portable `crossplane-debugger` diagnostic methodology/preview clearly labeled as a synthetic preview and read-only workflow pattern). Live reconciliation, bridge parity and embedded remediation remain unclaimed until backed by accepted operational evidence.
+- **Action Needed from Owner:** Confirm these conservative maturity badges, or supply accepted release revisions and verification evidence for any capability ready to move to `Available`, `Beta / Staging` or `In Rollout`. Recommended: publish with conservative Roadmap/synthetic labels and promote each row individually once accepted in shared staging or production.
+- **Affected Files:** `index.html`, `crossplane/index.html`, `operating-model/index.html`, `portfolio/index.html`, `assets/ipw-unified-flow.svg`, `assets/ipw-unified-flow.png`, `assets/iaap-hero.svg`, `assets/ipw-platform-architecture.png`, `DESIGN.md`.
+
+## WEB-009: Approve public installation or repository destination for the portable `crossplane-debugger` Agent Skill & CLI
+
+- **Category:** CTA/Links
+- **Priority:** P1 (Recommended Soon)
+- **Current Default Implemented:** The homepage spotlight explains both form factors (embedded Storefront/PR diagnostics and portable `crossplane-debugger` Agent Skill/CLI) and shows a synthetic interactive two-audience diagnostic card without linking to an unapproved or unpublished repository URL.
+- **Action Needed from Owner:** Decide whether to publish the `crossplane-debugger` Agent Skill and CLI docs in an approved public repository (and add it to `config/public-surface-manifest.json` if a new public repo is introduced), or retain the on-site interactive preview and architecture explanation until the public package is released.
+- **Affected Files:** `index.html`, `crossplane/index.html`, `assets/reconciliation-debugger.js`, `config/public-surface-manifest.json`.
+
+## WEB-010: Confirm starter Productized Cloud Service and Landing Zone catalog examples
+
+- **Category:** Content/Positioning
+- **Priority:** P2 (Nice to Have)
+- **Current Default Implemented:** The 3-layer Composable Product Hierarchy and Reconciliation Debugger preview use representative target catalog examples (`Database API`, `Encrypted Storage API`, `Private Network API`, `KMS & Keys API`, `Identity API`, `Observability API`; `App Workload Landing Zone`, `Regulated Data Landing Zone`, `Multi-Region Network Foundation`; and synthetic `PostgresClaim / orders-db-dev`).
+- **Action Needed from Owner:** Confirm that these starter examples match the first customer-facing catalog priorities, or substitute the exact product names and cloud providers you want highlighted first (e.g., AWS/Azure/GCP specific landing zone names) while keeping target vs. available status explicit.
+- **Affected Files:** `index.html`, `crossplane/index.html`, `operating-model/index.html`.
+

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1608" viewBox="0 0 640 1608" role="img" aria-labelledby="title desc">
-  <title id="title">IPW target operating model: from a product request to evidence</title>
-  <desc id="desc">Four target steps: order or open a pull request; Guard checks with planned cost and risk classification; an approved standard or development envelope or scoped review; and customer-controlled execution with lifecycle evidence. Available today: Guard PR checks and synthetic demos. Execution parity, automatic approvals, live costs and operational Day-2 remain unverified.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1680" viewBox="0 0 640 1680" role="img" aria-labelledby="title desc">
+  <title id="title">IPW target operating model: composable Crossplane Product APIs from request to continuous reconciliation and evidence</title>
+  <desc id="desc">Four target steps: order a Productized Cloud Service or Landing Zone in Storefront or Backstage, or open a PR with a Crossplane Claim or bridged Terraform/OpenTofu change; run Guard architecture checks, offline crossplane render and schema validation, plus planned FinOps cost delta and risk tiering; route eligible Tier-1 and dev requests through a fast lane enabled by baked-in security minimums while routing production, over-budget or custom exceptions to scoped human review; and continuously reconcile through Crossplane with a native Terraform/OpenTofu coexistence bridge, plain-English Reconciliation Debugger and IaaP Assurance compliance evidence. Available today: Guard PR checks and synthetic demos. Live reconciliation, bridge parity, automatic approvals, live costs and operational Day-2 remain Roadmap.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M1 1 9 5 1 9" fill="none" stroke="#0f6fae" stroke-width="2"/>
@@ -9,75 +9,78 @@
       text{font-family:Arial,Helvetica,sans-serif}
       .status{font-size:20px;font-weight:700;fill:#135b35}
       .status-detail{font-size:19px;fill:#135b35}
-      .title{font-size:44px;font-weight:700;fill:#14243a}
-      .subtitle{font-size:28px;fill:#344962}
-      .intro{font-size:22px;fill:#4b6076}
-      .step-title{font-size:30px;font-weight:700;fill:#14243a}
+      .title{font-size:40px;font-weight:700;fill:#14243a}
+      .subtitle{font-size:25px;fill:#344962}
+      .intro{font-size:21px;fill:#4b6076}
+      .step-title{font-size:28px;font-weight:700;fill:#14243a}
       .number{font-size:24px;font-weight:700;fill:#ffffff;text-anchor:middle}
-      .body{font-size:26px;fill:#344962}
-      .body-compact{font-size:24px;fill:#344962}
-      .note{font-size:22px;fill:#4b6076}
+      .body{font-size:24px;fill:#344962}
+      .body-compact{font-size:22px;fill:#344962}
+      .note{font-size:20px;fill:#4b6076}
       .boundary-title{font-size:19px;font-weight:700;letter-spacing:1px;fill:#a7f3c1}
-      .boundary{font-size:24px;fill:#f8fafc}
+      .boundary{font-size:23px;fill:#f8fafc}
       .card{fill:#ffffff;stroke:#d7e1ea;stroke-width:2}
       .connector{stroke:#0f6fae;stroke-width:3;fill:none;marker-end:url(#arrow)}
     </style>
   </defs>
-  <rect width="640" height="1608" rx="24" fill="#f5f8fb"/>
+  <rect width="640" height="1680" rx="24" fill="#f5f8fb"/>
   <rect x="32" y="24" width="576" height="60" rx="12" fill="#e8f4ee" stroke="#b7dcc6"/>
   <text x="52" y="49" class="status">TARGET OPERATING MODEL —</text>
   <text x="52" y="73" class="status-detail">capability status varies</text>
-  <text x="32" y="139" class="title">Order the outcome.</text>
-  <text x="32" y="180" class="subtitle">A governed product drive-thru.</text>
-  <text x="32" y="216" class="intro">One contract. Explicit authority. Evidence.</text>
+  <text x="32" y="136" class="title">Order certified products.</text>
+  <text x="32" y="176" class="subtitle">Composable APIs + baked-in guardrails.</text>
+  <text x="32" y="212" class="intro">Crossplane APIs · Terraform bridge · Proof.</text>
   <g>
-    <rect x="32" y="246" width="576" height="201" rx="18" class="card"/>
-    <circle cx="68" cy="283" r="22" fill="#15803d"/>
-    <text x="68" y="292" class="number">1</text>
-    <text x="104" y="294" class="step-title">Order or open a PR</text>
-    <text x="56" y="344" class="body">Storefront / Backstage</text>
-    <text x="56" y="380" class="body">or a Terraform/OpenTofu PR</text>
-    <text x="56" y="420" class="note">A bounded request, not permission to act.</text>
+    <rect x="32" y="242" width="576" height="218" rx="18" class="card"/>
+    <circle cx="68" cy="279" r="22" fill="#15803d"/>
+    <text x="68" y="288" class="number">1</text>
+    <text x="104" y="290" class="step-title">Order or open a PR</text>
+    <text x="56" y="338" class="body">Storefront / Backstage catalog or PR</text>
+    <text x="56" y="372" class="body-compact">Productized Services &amp; Landing Zones</text>
+    <text x="56" y="404" class="body-compact">Crossplane Claim or bridged Terraform</text>
+    <text x="56" y="440" class="note">Zero-kubectl developer intake; not permission.</text>
   </g>
-  <path d="M320 455V478" class="connector"/>
+  <path d="M320 468V492" class="connector"/>
   <g>
-    <rect x="32" y="490" width="576" height="201" rx="18" class="card"/>
-    <circle cx="68" cy="527" r="22" fill="#15803d"/>
-    <text x="68" y="536" class="number">2</text>
-    <text x="104" y="538" class="step-title">Guard, price &amp; risk-tier</text>
-    <text x="56" y="588" class="body">Policy checks</text>
-    <text x="56" y="624" class="body-compact">Planned: cost delta + risk classification</text>
-    <text x="56" y="664" class="note">A finding supports a decision.</text>
+    <rect x="32" y="504" width="576" height="218" rx="18" class="card"/>
+    <circle cx="68" cy="541" r="22" fill="#15803d"/>
+    <text x="68" y="550" class="number">2</text>
+    <text x="104" y="552" class="step-title">Guard, price &amp; risk-tier</text>
+    <text x="56" y="600" class="body">Guard checks + offline crossplane render</text>
+    <text x="56" y="634" class="body-compact">Schema &amp; minimum-baseline verification</text>
+    <text x="56" y="666" class="body-compact">Planned: FinOps cost delta + risk tier</text>
+    <text x="56" y="702" class="note">Deterministic evidence supports a decision.</text>
   </g>
-  <path d="M320 699V723" class="connector"/>
+  <path d="M320 730V754" class="connector"/>
   <g>
-    <rect x="32" y="735" width="576" height="253" rx="18" class="card"/>
-    <circle cx="68" cy="772" r="22" fill="#15803d"/>
-    <text x="68" y="781" class="number">3</text>
-    <text x="104" y="783" class="step-title">Fast lane or scoped review</text>
-    <rect x="56" y="809" width="528" height="73" rx="10" fill="#e8f4ee"/>
-    <text x="72" y="837" class="body-compact">Target fast lane: approved</text>
-    <text x="72" y="868" class="body-compact">standard / development envelope.</text>
-    <rect x="56" y="896" width="528" height="73" rx="10" fill="#fff5e4"/>
-    <text x="72" y="924" class="body-compact">Prod, over budget or custom:</text>
-    <text x="72" y="955" class="body-compact">scoped review + explicit authority.</text>
+    <rect x="32" y="766" width="576" height="260" rx="18" class="card"/>
+    <circle cx="68" cy="803" r="22" fill="#15803d"/>
+    <text x="68" y="812" class="number">3</text>
+    <text x="104" y="814" class="step-title">Fast lane or scoped review</text>
+    <rect x="56" y="840" width="528" height="76" rx="10" fill="#e8f4ee"/>
+    <text x="72" y="868" class="body-compact">Target fast lane: baked-in baseline enables</text>
+    <text x="72" y="899" class="body-compact">safe Tier-1 / dev auto-approval in minutes.</text>
+    <rect x="56" y="930" width="528" height="76" rx="10" fill="#fff5e4"/>
+    <text x="72" y="958" class="body-compact">Prod, over budget or bounded-AI custom:</text>
+    <text x="72" y="989" class="body-compact">scoped human review + explicit authority.</text>
   </g>
-  <path d="M320 996V1020" class="connector"/>
+  <path d="M320 1034V1058" class="connector"/>
   <g>
-    <rect x="32" y="1032" width="576" height="278" rx="18" class="card"/>
-    <circle cx="68" cy="1069" r="22" fill="#15803d"/>
-    <text x="68" y="1078" class="number">4</text>
-    <text x="104" y="1080" class="step-title">Execute &amp; prove</text>
-    <text x="56" y="1130" class="body">Customer-controlled execution:</text>
-    <text x="56" y="1166" class="body">Terraform/OpenTofu · HCP/TFE</text>
-    <text x="56" y="1202" class="body">or Crossplane + Kubernetes</text>
-    <text x="56" y="1238" class="body-compact">Target: Day-2 lifecycle + evidence</text>
-    <text x="56" y="1279" class="note">Execution parity remains unverified.</text>
+    <rect x="32" y="1070" width="576" height="312" rx="18" class="card"/>
+    <circle cx="68" cy="1107" r="22" fill="#15803d"/>
+    <text x="68" y="1116" class="number">4</text>
+    <text x="104" y="1118" class="step-title">Reconcile, diagnose &amp; prove</text>
+    <text x="56" y="1166" class="body">Crossplane control plane enforces baseline</text>
+    <text x="56" y="1200" class="body-compact">+ native Terraform / OpenTofu bridge</text>
+    <text x="56" y="1234" class="body-compact">+ plain-English Reconciliation Debugger</text>
+    <text x="56" y="1268" class="body-compact">+ Assurance SOC 2 / ISO / NIST evidence</text>
+    <text x="56" y="1302" class="body-compact">+ Day-2 resize, drift &amp; TTL teardown</text>
+    <text x="56" y="1352" class="note">Operational reconciliation &amp; Day-2: Roadmap.</text>
   </g>
-  <rect x="32" y="1354" width="576" height="225" rx="18" fill="#0b223c"/>
-  <text x="56" y="1390" class="boundary-title">CURRENT CAPABILITY BOUNDARY</text>
-  <text x="56" y="1433" class="boundary">Available today: Guard PR checks and</text>
-  <text x="56" y="1467" class="boundary">synthetic demos. Execution parity,</text>
-  <text x="56" y="1501" class="boundary">automatic approvals, live costs and</text>
-  <text x="56" y="1535" class="boundary">operational Day-2 remain unverified.</text>
+  <rect x="32" y="1420" width="576" height="232" rx="18" fill="#0b223c"/>
+  <text x="56" y="1456" class="boundary-title">CURRENT CAPABILITY BOUNDARY</text>
+  <text x="56" y="1498" class="boundary">Available today: Guard PR checks and</text>
+  <text x="56" y="1532" class="boundary">synthetic demos. Live Crossplane &amp; bridge</text>
+  <text x="56" y="1566" class="boundary">reconciliation, automatic approvals, live</text>
+  <text x="56" y="1600" class="boundary">costs and embedded debugger: Roadmap.</text>
 </svg>
