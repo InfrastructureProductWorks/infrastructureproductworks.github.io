@@ -62,13 +62,14 @@
   z-index: 2;
   left: var(--spot-x);
   top: var(--spot-y);
-  width: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
-  border: 2px solid #fff;
+  border: 2px solid #17344e;
   border-radius: 50%;
-  background: #173e55;
-  color: #fff;
-  box-shadow: 0 3px 15px #08233166, 0 0 0 6px #fff4;
+  background: #ffc857;
+  color: #17344e;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #17344e, 0 6px 18px #08233180;
   transform: translate(-50%, -50%) translateZ(18px);
 }
 
@@ -82,15 +83,21 @@
   border-radius: 50%;
 }
 
-.ipw-tour-hotspot[aria-pressed="true"] {
-  background: #146c3a;
-  box-shadow: 0 3px 15px #08233166, 0 0 0 8px #b2f2d4aa;
+.ipw-tour-hotspot:hover { background: #ffda85; }
+.ipw-tour-hotspot[aria-pressed="true"] { z-index: 3; background: #a43c25; color: #fff; }
+.ipw-tour-hotspot[aria-pressed="true"]::before { background: currentColor; }
+.ipw-tour-hotspot:hover { z-index: 4; }
+[data-ipw-tour] .ipw-tour-hotspot:focus-visible {
+  z-index: 5;
+  outline: 3px solid #17344e;
+  outline-offset: 8px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #17344e, 0 0 0 8px #fff, 0 6px 18px #08233180;
 }
 
 .ipw-tour-hotspot span {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 10px);
+  bottom: 100%;
   width: max-content;
   max-width: 12rem;
   padding: .35rem .65rem;
@@ -106,7 +113,7 @@
   pointer-events: none;
 }
 
-.ipw-tour-hotspot:is(:hover, :focus-visible, [aria-pressed="true"]) span { opacity: 1; }
+.ipw-tour-hotspot:is(:hover, :focus-visible, [aria-pressed="true"]):not([data-label-dismissed="true"]) span { opacity: 1; pointer-events: auto; }
 
 .ipw-tour-console {
   margin-top: 1rem;
@@ -370,7 +377,12 @@
 }
 
 @media (forced-colors: active) {
-  .ipw-tour-hotspot { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .ipw-tour-hotspot,
+  .ipw-tour-hotspot:hover,
+  .ipw-tour-hotspot[aria-pressed="true"] { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .ipw-tour-hotspot[aria-pressed="true"]::before { background: ButtonText; }
+  [data-ipw-tour] .ipw-tour-hotspot:focus-visible { outline-color: Highlight; box-shadow: none; }
+  .ipw-tour-hotspot[aria-pressed="true"],
   .ipw-tour-choices button[aria-pressed="true"],
   .ipw-journey-steps button[aria-pressed="true"],
   .ipw-depth-toggle[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -4px; }

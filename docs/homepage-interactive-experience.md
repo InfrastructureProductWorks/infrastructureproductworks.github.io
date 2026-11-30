@@ -12,7 +12,7 @@ literal four-dimensional rendering.
 ## Drive-Thru tour
 
 Six product buttons select authored descriptions and status labels. At desktop
-widths, matching 44px scene markers select the same panels. On smaller screens,
+widths, matching 48px scene markers select the same panels. On smaller screens,
 the labeled buttons remain the primary controls and scene markers are hidden.
 Each link leads to an existing on-site product or quickstart destination.
 
@@ -26,12 +26,26 @@ Each link leads to an existing on-site product or quickstart destination.
 | Northstar Signal | Synthetic demonstration; no funding or execution authority |
 
 The original 1672 × 941 hero, responsive sources, alternative text, scope caption
-and full-size image link are unchanged. Optional depth is off initially, uses
-bounded ±2° rotation and requires a fine hover pointer. It ignores touch input.
-Motion is disabled when reduced motion is requested or media preferences cannot
-be observed. Preference changes revoke the opt-in. Pointer exit/cancellation,
-focus exit, window blur and page hiding cancel queued work and reset rotation.
-One animation frame handles the latest pointer position; no continuous loop runs.
+and full-size image link are unchanged. Following the owner's November 30
+feedback, the markers use amber/navy with opaque light and dark keylines; the
+selected marker uses terracotta and a filled white center. A persistent selected
+label, pressed state and distinct center shape supplement the color difference.
+Visible labels are pointer-hit-testable and touch the marker's hover region.
+Escape dismisses the tour labels even while focus is elsewhere, without consuming
+the key event, moving focus or changing selection. Fresh pointer entry, focus or
+explicit product activation restores the relevant label; pointer movement alone
+does not. Focus and hover paint their markers above inactive ones, and keyboard
+focus retains the opaque marker keylines.
+
+Depth starts enabled for an eligible fine hover pointer, uses bounded ±2° rotation
+and ignores touch input. The illustration stays flat until a pointer event;
+initialization does not schedule animation. The visible toggle can switch depth
+off, and selections or repeated initialization do not turn it back on. Motion
+stays disabled when reduced motion is requested, media preferences cannot be
+observed, or frame APIs are unavailable. Preference changes disable depth and
+require explicit reactivation once eligible. Pointer exit/cancellation, focus
+exit, window blur and page hiding cancel queued work and reset rotation. One
+animation frame handles the latest pointer position; no continuous loop runs.
 
 ## Illustrative lifecycle
 

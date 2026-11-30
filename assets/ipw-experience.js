@@ -149,6 +149,8 @@
       doc.addEventListener('visibilitychange', function () { if (doc.hidden) reset(); });
       listenPreference(reduced);
       listenPreference(finePointer);
+      // Eligible desktop pointers start enabled; movement still requires a pointer event.
+      enabled = Boolean(available());
       reset();
       describe();
       toggle.hidden = false;
@@ -184,9 +186,28 @@
         if (user) status.textContent = 'Showing ' + label(choices.get(key)) + '.';
       }
 
+      function restoreLabel(event) {
+        event.currentTarget.removeAttribute('data-label-dismissed');
+      }
+
+      function dismissLabels(event) {
+        if (event.key !== 'Escape') return;
+        // Also dismiss hover-only labels when keyboard focus is outside the illustration.
+        for (const hotspot of hotspots.values()) hotspot.setAttribute('data-label-dismissed', 'true');
+      }
+
+      doc.addEventListener('keydown', dismissLabels);
       for (const key of TOUR_KEYS) {
-        choices.get(key).addEventListener('click', function () { select(key, true); });
-        hotspots.get(key).addEventListener('click', function () { select(key, true); });
+        const hotspot = hotspots.get(key);
+        const activate = function () {
+          // Also restore an already-selected product without repeating its announcement.
+          hotspot.removeAttribute('data-label-dismissed');
+          select(key, true);
+        };
+        choices.get(key).addEventListener('click', activate);
+        hotspot.addEventListener('click', activate);
+        hotspot.addEventListener('pointerenter', restoreLabel);
+        hotspot.addEventListener('focus', restoreLabel);
       }
       select(TOUR_KEYS[0], false);
       finish(root);

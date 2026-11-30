@@ -1,0 +1,105 @@
+{
+  "source": {
+    "html": "4b5f25bb77f57d6486af08eb65fe2f610713d8b13ceb6b41d77b370e5e2b4cd1",
+    "css": "4cb47e7c68a433cfaaa4a497875c273755118b4687c3a99c0722bcc4f64e0319",
+    "js": "86ef25e1211841d9ec77ffcdc540799f879cc98e98728cb54906651a12002625"
+  },
+  "markerChecks": [
+    {
+      "focus": true,
+      "gap": -2.02,
+      "key": "storefront",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    },
+    {
+      "focus": true,
+      "gap": -2.02,
+      "key": "forge",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    },
+    {
+      "focus": true,
+      "gap": -2.05,
+      "key": "guard",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    },
+    {
+      "focus": true,
+      "gap": -2.07,
+      "key": "console",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    },
+    {
+      "focus": true,
+      "gap": -2.09,
+      "key": "assurance",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    },
+    {
+      "focus": true,
+      "gap": -2.35,
+      "key": "northstar",
+      "pointer": "auto",
+      "selected": "true",
+      "visible": "1"
+    }
+  ],
+  "widthChecks": [
+    {
+      "choiceCount": 6,
+      "depth": "on",
+      "heroHeight": 161.6875,
+      "heroWidth": 287,
+      "markerDisplay": "none",
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "choiceCount": 6,
+      "depth": "on",
+      "heroHeight": 201.125,
+      "heroWidth": 357,
+      "markerDisplay": "none",
+      "scrollWidth": 375,
+      "width": 375
+    },
+    {
+      "choiceCount": 6,
+      "depth": "on",
+      "heroHeight": 412.734375,
+      "heroWidth": 732.59375,
+      "markerDisplay": "none",
+      "scrollWidth": 753,
+      "width": 753
+    },
+    {
+      "choiceCount": 6,
+      "depth": "on",
+      "heroHeight": 552.90625,
+      "heroWidth": 982.4375,
+      "markerDisplay": "block",
+      "scrollWidth": 1009,
+      "width": 1009
+    },
+    {
+      "choiceCount": 6,
+      "depth": "on",
+      "heroHeight": 781.421875,
+      "heroWidth": 1388.46875,
+      "markerDisplay": "block",
+      "scrollWidth": 1425,
+      "width": 1425
+    }
+  ],
+  "notes": "Responsive cases use real iframes in a fine-pointer desktop browser, not device emulation. Reduced-motion/coarse-pointer behavior covered by Node tests. No automated physical device preference emulation performed."
+}
