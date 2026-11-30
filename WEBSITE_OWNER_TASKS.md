@@ -104,3 +104,13 @@ All existing copy, destinations and maturity boundaries remain. No new owner
 decision is needed; the previously recorded evidence follow-ups remain on their
 existing terms. Asset and presentation details are recorded in
 `docs/homepage-drive-thru-artwork.md`.
+
+## Image-panel correction disposition — November 30, 2026
+
+The owner rejected the glass icon tiles and requested images with a larger hero.
+The original hero remains unchanged. Prominent cards now use generated concept
+scenes, the hierarchy keeps all example labels in three image-and-text panels,
+and utility glyphs have explicit small dimensions. Fingerprinted CSS and safe
+intrinsic sizing address the stale-style failure path without changing cache
+or access-control policies. This correction introduces no new owner decision
+or maturity upgrade. WEB-005 retains its existing visitor-acceptance scope.

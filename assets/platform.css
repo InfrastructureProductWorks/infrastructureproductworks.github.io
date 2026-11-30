@@ -1547,7 +1547,7 @@ a.platform-card:hover :is(h3, h4) {
 }
 
 /* Product-native artwork and shared icon language. See docs/website-visual-system.md. */
-.platform-hero > .platform-wrap + .platform-wrap {
+.platform-hero > .platform-wrap + .platform-wrap:not(.platform-hero-context) {
   display: block;
 }
 
@@ -1945,7 +1945,7 @@ svg.platform-chip-icon.ipw-product-icon,
 }
 
 .platform-hero--drive-thru > .platform-drive-thru-stage {
-  max-width: 1440px;
+  max-width: 1672px;
   margin-block: 2rem;
 }
 
