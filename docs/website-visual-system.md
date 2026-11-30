@@ -31,7 +31,8 @@ connected workflow is released.
 | Guard workflow illustration | `assets/ipw-guard-workflow.svg`, `assets/ipw-guard-workflow-mobile.svg`, `assets/ipw-guard-pr-visual.webp` | A synthetic PR, reviewable findings and digest-bound evidence; no approval or deployment authority. |
 | Composable hierarchy | `assets/ipw-composable-layers.svg`, `assets/ipw-composable-layers-mobile.svg` | Service APIs, composed Landing Zones and developer consumption, with the coexistence bridge and explicit capability limits. |
 | Coexistence illustration | `assets/ipw-bridge-architecture.svg`, `assets/ipw-bridge-architecture-mobile.svg`, `assets/ipw-bridge-graduation.webp` | Existing Terraform/OpenTofu/HCP/TFE and Crossplane Product APIs connect to the intended product experience. Operational parity remains Roadmap. |
-| Shared presentation | `assets/platform.css` | Artwork frames, captions, icon proportions and responsive layout. |
+| Shared presentation | `assets/platform.css`, `assets/product-scenes.css` and their generated content-hashed copies | Responsive layout, scene panels, captions and resilient image/utility sizing. |
+| Concept scenes | `assets/scenes/*.webp` | Eight coordinated generated landscape scenes used in prominent cards and the three hierarchy panels. |
 | Page integration | `index.html`, `guard/index.html`, `crossplane/index.html`, `operating-model/index.html` | Accessible image descriptions, responsive source selection and adjacent scope labels. Guard retains its local presentation rules. |
 | Inline icons | The four pages above, `forge/index.html`, `storefront/index.html` | Consistent, decorative glyphs beside meaningful visible HTML labels. |
 
@@ -43,14 +44,15 @@ carry meaning without a text label. Diagrams use clear connection lines and
 substantial type instead of decorative glow, stock technology metaphors or
 unreadable microcopy. Keep the main product request visually dominant.
 
-The inline icons share a 48 × 48 viewBox with navy/glass-blue panels, silver
-edges, restrained cyan highlights and clear white glyphs that echo the selected
-hero. The `data-icon` names identify the glyph's meaning. Local gradient IDs
-are unique to each page and placement. `aria-hidden="true"` and
-`focusable="false"` keep decorative SVGs out of keyboard navigation and avoid
-repeating nearby text to screen readers. The system uses no external icon font,
-sprite service or JavaScript. Green decorative checks identify product roles,
-not live validation state.
+Prominent decorative tiles are replaced by landscape concept scenes. The three
+hierarchy panels pair an image with their complete existing explanation and
+example labels. See [product scene system](product-scene-system.md).
+
+The remaining utilities use a 24 × 24 viewBox, simple current-color line glyphs,
+and explicit width/height bounds. They have no glass shells or gradients.
+`aria-hidden="true"` and `focusable="false"` keep decorative SVGs out of keyboard
+navigation. Their meaning remains in adjacent visible text. No icon font,
+sprite service or JavaScript is required.
 
 ## Responsive and accessible rendering
 
@@ -64,13 +66,15 @@ HTML alternative and a visible caption identifying target architecture or a
 synthetic example. Full capability details remain in ordinary page text.
 Do not embed essential status information only as color, tiny text or a hover.
 
-The artwork is static. No new animation, user input, network request, tracking
+The artwork is static. No new animation, user input, third-party request, tracking
 event, consent requirement or application behavior is introduced.
 
 ## Public-source and claim boundary
 
 The technical SVGs are independently authored, intentionally public conceptual
-illustrations; the homepage raster artwork was supplied and selected by the owner.
+illustrations; the homepage raster artwork was supplied and selected by the owner. The supporting
+landscape scenes are generated concept art derived from that style reference,
+with prompts and provenance in `product-scene-prompts.json`.
 They are not production screenshots, accepted deployment evidence, certification
 badges or customer proof. No private runtime source, prompts, entitlements,
 regression fixtures, credentials or operational coordinates were copied into

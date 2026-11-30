@@ -79,3 +79,29 @@ The owner requested a substantial improvement to the newly added images and icon
   loading and public-source contracts. Complete independent full-source review
   before updating any reviewed-source pin, then exact-head CI, Codex review,
   protected merge and exact-main deployment verification.
+
+## Image panels and resilient hero sizing — November 30, 2026
+
+The owner rejected the glass icon tiles and supplied a screenshot showing
+oversized, inconsistent symbols and a reduced hero. The previous markup had no intrinsic
+icon dimensions, and older platform styling could put the hero into one grid
+column. The response mismatch is reproducible from source; the screenshot does
+not identify the cache or delivery layer responsible.
+
+1. Keep the selected original hero unchanged, show its complete composition in a
+   nearly edge-to-edge stage up to its original 1672px width, and give the stage,
+   figure and image safe sizing before external CSS arrives.
+2. Replace prominent decorative tiles with a coordinated collection of generated
+   concept scenes derived from the selected Drive-Thru artwork. Use three image
+   and text panels for the hierarchy; retain every example label as readable text.
+3. Reserve simple, explicitly sized 20–24px glyphs for small utility and status
+   roles. Remove the glass icon shells across all six affected pages.
+4. Publish CSS under content-hashed filenames and verify the filename against its
+   bytes. Keep canonical authoring files; do not change cache/security controls.
+5. Preserve all existing copy, links, images, responsive sources, captions,
+   meaningful IDs and maturity boundaries. Generated scenes are conceptual,
+   decorative artwork, not customer proof or released-product screenshots.
+6. Verify normal, older-style and missing-style presentation at phone, tablet
+   and desktop widths. Freeze final sources for independent source-binding and
+   preservation review, then complete exact-head CI, Codex review, protected
+   merge and exact-main deployment verification under the standing authority.

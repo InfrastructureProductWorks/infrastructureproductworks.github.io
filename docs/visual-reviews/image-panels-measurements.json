@@ -1,0 +1,239 @@
+{
+  "normal": [
+    {
+      "sample": "320-normal",
+      "scroll": 305,
+      "viewport": 305,
+      "hero": {
+        "height": 162,
+        "width": 287
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "768-normal",
+      "scroll": 753,
+      "viewport": 753,
+      "hero": {
+        "height": 413,
+        "width": 733
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1280-normal",
+      "scroll": 1265,
+      "viewport": 1265,
+      "hero": {
+        "height": 694,
+        "width": 1232
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1440-normal",
+      "scroll": 1425,
+      "viewport": 1425,
+      "hero": {
+        "height": 781,
+        "width": 1388
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1920-normal",
+      "scroll": 1905,
+      "viewport": 1905,
+      "hero": {
+        "height": 940,
+        "width": 1670
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "390-old",
+      "scroll": 375,
+      "viewport": 375,
+      "hero": {
+        "height": 202,
+        "width": 359
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1440-old",
+      "scroll": 1425,
+      "viewport": 1425,
+      "hero": {
+        "height": 783,
+        "width": 1390
+      },
+      "maxGlyph": 24
+    }
+  ],
+  "fallback": [
+    {
+      "sample": "320-missing",
+      "scroll": 305,
+      "viewport": 305,
+      "hero": {
+        "height": 154,
+        "width": 273
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "390-missing",
+      "scroll": 375,
+      "viewport": 375,
+      "hero": {
+        "height": 193,
+        "width": 343
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "980-missing",
+      "scroll": 965,
+      "viewport": 965,
+      "hero": {
+        "height": 477,
+        "width": 847
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1440-missing",
+      "scroll": 1425,
+      "viewport": 1425,
+      "hero": {
+        "height": 705,
+        "width": 1252
+      },
+      "maxGlyph": 24
+    },
+    {
+      "sample": "1440-before",
+      "scroll": 1425,
+      "viewport": 1425,
+      "hero": {
+        "height": 353,
+        "width": 628
+      },
+      "maxGlyph": 707.59375
+    }
+  ],
+  "products": [
+    {
+      "emptyLabels": 0,
+      "glyphMax": 24,
+      "path": "/crossplane/",
+      "scenes": 3,
+      "scroll": 1348,
+      "viewport": 1348
+    },
+    {
+      "emptyLabels": 0,
+      "glyphMax": 0,
+      "path": "/operating-model/",
+      "scenes": 6,
+      "scroll": 1348,
+      "viewport": 1348
+    },
+    {
+      "emptyLabels": 0,
+      "glyphMax": 24,
+      "path": "/forge/",
+      "scenes": 6,
+      "scroll": 1348,
+      "viewport": 1348
+    },
+    {
+      "emptyLabels": 0,
+      "glyphMax": 24,
+      "path": "/storefront/",
+      "scenes": 6,
+      "scroll": 1348,
+      "viewport": 1348
+    },
+    {
+      "emptyLabels": 0,
+      "glyphMax": 24,
+      "path": "/guard/",
+      "scenes": 6,
+      "scroll": 1348,
+      "viewport": 1348
+    }
+  ],
+  "productResponsive": [
+    {
+      "sample": "390-crossplane",
+      "scroll": 375,
+      "width": 375,
+      "glyphMax": 24
+    },
+    {
+      "sample": "390-operating-model",
+      "scroll": 375,
+      "width": 375,
+      "glyphMax": 0
+    },
+    {
+      "sample": "390-forge",
+      "scroll": 375,
+      "width": 375,
+      "glyphMax": 24
+    },
+    {
+      "sample": "390-storefront",
+      "scroll": 375,
+      "width": 375,
+      "glyphMax": 24
+    },
+    {
+      "sample": "390-guard",
+      "scroll": 375,
+      "width": 375,
+      "glyphMax": 24
+    },
+    {
+      "sample": "768-crossplane",
+      "scroll": 753,
+      "width": 753,
+      "glyphMax": 24
+    },
+    {
+      "sample": "768-operating-model",
+      "scroll": 753,
+      "width": 753,
+      "glyphMax": 0
+    },
+    {
+      "sample": "768-forge",
+      "scroll": 753,
+      "width": 753,
+      "glyphMax": 24
+    },
+    {
+      "sample": "768-storefront",
+      "scroll": 753,
+      "width": 753,
+      "glyphMax": 24
+    },
+    {
+      "sample": "768-guard",
+      "scroll": 753,
+      "width": 753,
+      "glyphMax": 24
+    }
+  ],
+  "keyboard": {
+    "mobileMenu": "Space opens and closes native disclosure",
+    "architecture": "Space opens and closes complete architecture disclosure"
+  },
+  "notes": [
+    "Outer iframe test widths include a 15px browser scrollbar. Metrics are measured CSS pixels inside each iframe.",
+    "Fallback variants are local-only QA fixtures.",
+    "before pairs baseline00a248 markup with pre-icon5844b62 CSS; old pairs revised markup with that same CSS; missing removes the two visual stylesheets but retains site.css."
+  ]
+}

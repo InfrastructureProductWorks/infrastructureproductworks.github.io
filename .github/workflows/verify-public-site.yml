@@ -24,6 +24,11 @@ jobs:
           python3 scripts/audit_public_language.py
           node scripts/test_guard_demo.cjs
 
+      - name: Verify visual asset sizing and stylesheet versions
+        run: |
+          python3 scripts/build_visual_styles.py --check
+          python3 scripts/test_visual_asset_contract.py
+
   validate-ethics-boundary:
     name: validate-ethics-boundary
     runs-on: ubuntu-latest

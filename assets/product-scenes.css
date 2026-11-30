@@ -1,0 +1,235 @@
+/* IPW concept photography and resilient sizing. See docs/product-scene-system.md. */
+
+/* Small symbols retain intrinsic bounds when an older stylesheet is cached. */
+svg.ipw-utility-icon {
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+}
+
+.platform-icon-badge:has(> .ipw-utility-icon),
+.guard-icon-badge:has(> .ipw-utility-icon) {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  flex: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Each scene is decorative. The adjacent HTML carries the product meaning. */
+.ipw-scene-panel {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  /* Keep natural image height in column cards; never claim the card's height. */
+  flex: 0 0 auto;
+  margin: 0 0 1.125rem;
+  overflow: hidden;
+  border: 1px solid #d5e1e7;
+  border-radius: 12px;
+  background: #edf3f6;
+}
+
+.ipw-scene-media {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dfeaf0;
+}
+
+/* The inline automatic height is the safe no-CSS fallback. */
+.ipw-scene-media img[data-product-scene] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+}
+
+.ipw-scene-label {
+  display: block;
+  padding: .375rem .75rem;
+  color: #405466;
+  background: #edf3f6;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .015em;
+}
+
+.platform-card-head > .ipw-scene-panel {
+  /* This wrapping row context alone reserves a full-width flex line. */
+  flex: 0 0 100%;
+  margin-bottom: .25rem;
+}
+
+.platform-objections .ipw-scene-panel,
+.platform-benefits .ipw-scene-panel,
+.platform-module-map .ipw-scene-panel {
+  margin-bottom: 1.125rem;
+}
+
+/* The hero owns its full row; readable text widths are independent of artwork. */
+.platform-section.platform-hero--drive-thru {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  padding-inline: clamp(.5rem, 1.2vw, 1.5rem);
+}
+
+.platform-hero--drive-thru > .platform-drive-thru-stage {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 1672px;
+  margin: 1.5rem auto 2rem;
+}
+
+.platform-hero--drive-thru .platform-hero-copy h1 {
+  max-width: 34ch;
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+}
+
+.platform-drive-thru-hero {
+  margin: 0;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px #17344e0d;
+}
+
+.platform-drive-thru-hero picture,
+.platform-drive-thru-hero img {
+  display: block;
+  width: 100%;
+}
+
+.platform-drive-thru-hero img {
+  height: auto;
+  object-fit: contain;
+}
+
+.platform-hero.platform-hero--drive-thru > .platform-hero-context {
+  display: grid;
+}
+
+/* Replace the hierarchy's icon wall with three image-and-text panels. */
+.platform-hierarchy .platform-layer {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: center;
+  padding: clamp(1.125rem, 2vw, 1.75rem);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.platform-layer-visual,
+.platform-layer-copy {
+  min-width: 0;
+}
+
+.platform-layer-visual .ipw-scene-panel {
+  margin: 0;
+}
+
+.platform-layer-visual .ipw-scene-media {
+  aspect-ratio: auto;
+}
+
+.platform-layer-visual img[data-product-scene] {
+  height: auto !important;
+  object-fit: contain;
+}
+
+.platform-layer-copy .platform-layer-head {
+  display: block;
+  margin-bottom: .875rem;
+}
+
+.platform-layer-copy .platform-card-head {
+  display: block;
+  width: 100%;
+  margin-bottom: .5rem;
+}
+
+.platform-layer-copy .platform-status-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.platform-layer-copy h3 {
+  margin: 0 0 .625rem;
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  line-height: 1.25;
+}
+
+.platform-layer-copy > p {
+  margin: 0;
+  color: #47596d;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.platform-layer-copy .platform-layer-chips {
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.platform-layer-copy .platform-layer-chips li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: .4375rem .625rem;
+  border-radius: 6px;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.platform-hierarchy .platform-layer-connector {
+  padding: .375rem 1rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .platform-hierarchy .platform-layer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .platform-layer-visual {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .platform-hero.platform-hero--drive-thru > .platform-hero-context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .platform-hero--drive-thru > .platform-drive-thru-stage {
+    margin-top: 1.25rem;
+  }
+
+  .platform-drive-thru-hero {
+    border-radius: 8px;
+  }
+
+  .platform-hero--drive-thru > .platform-wrap:not(.platform-drive-thru-stage) {
+    width: calc(100% - 1.5rem);
+  }
+
+  .platform-layer-copy .platform-layer-chips li {
+    flex: 1 1 auto;
+  }
+}
