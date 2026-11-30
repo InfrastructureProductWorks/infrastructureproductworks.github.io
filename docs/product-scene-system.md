@@ -134,7 +134,25 @@ Review evidence:
 - [Phone image panel](visual-reviews/image-panels-mobile.jpg)
 - [Measured responsive and fallback results](visual-reviews/image-panels-measurements.json)
 - [Independent complete-source and image review](visual-reviews/image-panels-source-review.md)
+- [Corrected module-card layout](visual-reviews/image-panels-modules.jpg)
+- [Rendered card-containment measurements](visual-reviews/image-panels-containment.json)
 
 The screenshot fixtures and the intentionally stale or missing styles are
 local review aids only; they are not published routes. The production source
 continues to require the two correctly bound, content-addressed stylesheets.
+
+### Full-page contrast finding and correction
+
+The first PR candidate's protected desktop/mobile contrast audits caught a
+vertical layout defect in the six operating-model cards and six homepage
+portfolio links. A shared `flex: 1 0 100%` scene rule filled the height of a
+column card, pushing its heading and description beyond the card and into the
+following row or note. The browser reproduced the overflow directly.
+
+Scenes now keep their natural height with `flex: 0 0 auto`. A full-width basis
+is limited to the wrapping horizontal card-header context. No content is
+clipped or hidden, and the contrast checks and their rejection criteria remain
+unchanged. A renewed browser sweep measured all 48 scene placements at desktop,
+phone and tablet widths, plus the narrow homepage and expanded homepage
+disclosures. Every measured scene card contains its text and direct children;
+the homepage portfolio has a separate gap before the following note.

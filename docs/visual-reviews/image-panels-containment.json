@@ -1,0 +1,110 @@
+{
+  "stylesheet": "product-scenes.0cee2dabd15ed614.css",
+  "results": [
+    {
+      "sample": "desktop-home",
+      "issues": [],
+      "panels": 21
+    },
+    {
+      "sample": "desktop-crossplane/",
+      "issues": [],
+      "panels": 3
+    },
+    {
+      "sample": "desktop-operating-model/",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "desktop-forge/",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "desktop-storefront/",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "desktop-guard/",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "320-normal",
+      "issues": [],
+      "panels": 21
+    },
+    {
+      "sample": "390-normal",
+      "issues": [],
+      "panels": 21
+    },
+    {
+      "sample": "768-normal",
+      "issues": [],
+      "panels": 21
+    },
+    {
+      "sample": "390-crossplane",
+      "issues": [],
+      "panels": 3
+    },
+    {
+      "sample": "390-operating-model",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "390-forge",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "390-storefront",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "390-guard",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "768-crossplane",
+      "issues": [],
+      "panels": 3
+    },
+    {
+      "sample": "768-operating-model",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "768-forge",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "768-storefront",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "768-guard",
+      "issues": [],
+      "panels": 6
+    },
+    {
+      "sample": "desktop-home-expanded",
+      "issues": [],
+      "panels": 21
+    },
+    {
+      "sample": "390-home-expanded",
+      "issues": [],
+      "panels": 21
+    }
+  ]
+}

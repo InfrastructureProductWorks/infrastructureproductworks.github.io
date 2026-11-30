@@ -27,7 +27,8 @@ svg.ipw-utility-icon {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  flex: 1 0 100%;
+  /* Keep natural image height in column cards; never claim the card's height. */
+  flex: 0 0 auto;
   margin: 0 0 1.125rem;
   overflow: hidden;
   border: 1px solid #d5e1e7;
@@ -68,7 +69,8 @@ svg.ipw-utility-icon {
 }
 
 .platform-card-head > .ipw-scene-panel {
-  flex-basis: 100%;
+  /* This wrapping row context alone reserves a full-width flex line. */
+  flex: 0 0 100%;
   margin-bottom: .25rem;
 }
 

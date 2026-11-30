@@ -2,20 +2,24 @@
 
 Date: November 30, 2026
 
-Repository: `/workspace/ipw-image-panels/repo`
-
 Immutable preservation baseline: `00a248eb8bd1eee25668aa9dbd02860fe9575650`
 
 ## Decision
 
-**Approved for manual maintenance of the two existing reviewed-source digest entries. No blocking source, preservation, claim-boundary or image-provenance findings.** The complete final raw source of each page was independently read. The raw bytes were checked again after the review and all negative probes. No repository file, security pin, allowlist, baseline, workflow, GitHub state or branch protection was modified by this reviewer.
+**Approved for manual maintenance of the two existing reviewed-source digest entries. No blocking source, preservation, claim-boundary or image-provenance findings.** The complete final raw source of each page was independently read. The raw bytes were checked again after the review and all negative probes. During this renewed review, the reviewer updated this report only. No site source, security pin, allowlist, baseline, workflow, GitHub state or branch protection was modified by the reviewer.
 
 | Reviewed file | Bytes | Approved SHA256 |
 | --- | ---: | --- |
-| `index.html` | 145,863 | `bd2e9c193dcfe4435171520735bb4bdf4a2d67e1bb6474cad2877294c807eef6` |
-| `forge/index.html` | 23,065 | `53cb22ceedfa8ef53d85030f2ee7f63519d199131a27190ea2403696b52c5a38` |
+| `index.html` | 145,865 | `835ac122e30a4164009f41eb59693b44c1ab267a473291424eafa9292a28e824` |
+| `forge/index.html` | 23,067 | `a56f543f34f4ada07102d54f6544af03a3c6ce04bb3dc90fcb7694960d1a4af9` |
 
 This approval is exact-byte and exact-path specific. It preserves only the existing approved public preview spans. It does not create a whole-file exemption or authorize another URL, path, query, fragment, repository coordinate or different source body. Any later HTML edit requires another review of its resulting bytes. Normal protected-branch checks and review requirements still apply.
+
+## Renewed review after flex sizing correction
+
+This approval supersedes the preceding image-panel source approval. The scene stylesheet now uses `flex: 0 0 auto` for a generic scene panel, preserving its natural height inside a column card. Only `.platform-card-head > .ipw-scene-panel`, a wrapping row context, uses `flex: 0 0 100%` to reserve the row width. The earlier percentage basis could consume the column card's height and push its following text outside the card.
+
+The correction changes those two flex declarations and explanatory comments, then binds all six pages to the new content-hashed stylesheet. The resulting homepage and Forge changes are the stylesheet filename and two blank lines in each head. Both entire final HTML sources were read again, all six strict preservation comparisons were repeated against the same immutable baseline, and all 38 source-binding probes were rerun. No clipping rule, test exclusion, status change or authority change was introduced. The 16 reviewed scene assets and 18 baseline media files were also rechecked unchanged.
 
 ## Exact existing preview spans
 
@@ -23,9 +27,9 @@ Offsets are zero-based and half-open. The unchanged approved preview target was 
 
 | Source | Existing occurrence | UTF-8 byte range | Unicode character range |
 | --- | ---: | --- | --- |
-| `index.html` | 1 | [143831, 143871) | [143597, 143637) |
-| `forge/index.html` | 1 | [5611, 5651) | [5609, 5649) |
-| `forge/index.html` | 2 | [16746, 16786) | [16743, 16783) |
+| `index.html` | 1 | [143833, 143873) | [143599, 143639) |
+| `forge/index.html` | 1 | [5613, 5653) | [5611, 5651) |
+| `forge/index.html` | 2 | [16748, 16788) | [16745, 16785) |
 
 Masking changes exactly those complete approved URL spans: one homepage occurrence and two Forge occurrences. No surrounding text or additional source span is exempted.
 
@@ -50,13 +54,13 @@ Exact comparisons also passed for scripts, event handlers, form/control attribut
 
 ## Adversarial source binding
 
-**38 of 38 in-memory cases passed: 19 per pinned page.** The original scanner definitions were loaded without executing its repository-wide entry point. Only a temporary Python digest map was changed; the original map was restored after each file. The scanner and source bytes were checked unchanged on disk at the end of the probes, and the scanner matched the immutable baseline.
+**38 of 38 renewed in-memory cases passed: 19 per pinned page.** Scanner definitions were loaded directly from the immutable baseline without executing the repository-wide entry point. Only a temporary Python digest map was changed and restored after each file. The on-disk scanner differs from that baseline solely in the two previously approved digest entries; scanner logic is unchanged. The current scanner, its existing pin entries and both candidate source files remained unchanged on disk throughout the probes.
 
 The cases establish:
 
-1. The baseline raw-byte digest matches its existing reviewed pin.
+1. The immutable baseline raw-byte digest matches its baseline reviewed pin.
 2. The exact baseline path, body and raw bytes are accepted.
-3. The new candidate is rejected by the old pin.
+3. The new candidate is rejected by the preceding approved pin currently on disk.
 4. The exact candidate is accepted only with its temporary matching reviewed pin.
 5. A wrong path is rejected.
 6. Missing raw bytes are rejected.
@@ -93,7 +97,7 @@ The scoped scene stylesheet was read in full, and the existing platform styleshe
 Both physical hashed files are byte-identical to their canonical sources:
 
 - `assets/platform.8fc8d9ecb06e7cd5.css`: SHA256 `8fc8d9ecb06e7cd525eae5cd5949dda0c89efe0fb9c14b4a37fe352bdb262a50`.
-- `assets/product-scenes.0d3649d4c400a563.css`: SHA256 `0d3649d4c400a5635808e1c4e28eef440a57f6256cdfff579403e6c8f3fc824a`.
+- `assets/product-scenes.0cee2dabd15ed614.css`: SHA256 `0cee2dabd15ed614b8236277fe677cb8b180382ab738d10aff44f677db6bf500`.
 
 The CI workflow diff is additive: it adds stylesheet and visual-asset contract checks and removes or weakens no existing gate. The maintenance helper does not update source-review pins. Its final negative-case hardening is a separate unpinned tooling review, not a change to either approved HTML digest.
 
@@ -105,4 +109,4 @@ The newly published desktop/mobile QA screenshots and measured JSON were inspect
 - `work/independent-binding.json`: all 38 cases, exact digests and span coordinates.
 - `work/independent-asset-integrity.json`: 16 delivered scene files and 18 unchanged baseline media assets.
 
-The evidence files and this report were created outside the repository. No exact-head CI, Codex review, merge or deployment approval is implied by source-pin approval.
+Detailed probe evidence remains outside the repository; this report is the public release record. No exact-head CI, Codex review, merge or deployment approval is implied by source-pin approval.
