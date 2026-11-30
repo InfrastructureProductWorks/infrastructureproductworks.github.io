@@ -1,5 +1,18 @@
 # Website owner tasks
 
+## Hero visibility and desktop default — November 30, 2026
+
+The owner requested stronger contrast for the hero's interactive markers and
+depth enabled by default for desktop browsers. The implementation uses amber
+markers, a terracotta selected state, opaque light/dark keylines and 48px targets.
+Eligible fine-hover pointers start with depth on; reduced motion, unsupported
+capabilities, the visible off switch and preference-change revocation remain
+effective. Original artwork, content, destinations and capability status remain.
+No new owner decision or external asset is needed. Existing WEB-001 through
+WEB-010 dispositions and follow-ups are unchanged. Affected files: `index.html`,
+`assets/ipw-experience.css`, `assets/ipw-experience.js`, `DESIGN.md` and
+`docs/homepage-interactive-experience.md`.
+
 ## Interactive experience disposition — November 30, 2026
 
 The owner authorized trying dimensional interaction on the approved artwork.

@@ -211,12 +211,24 @@ authored descriptions and honest status labels; they do not connect the public
 demos or grant approval, provisioning or operational authority. The lifecycle
 scope note stays visible above every selected stage.
 
-Depth is optional and off initially. It requires explicit activation, a fine
-hover pointer and no reduced-motion preference. Keep rotation bounded to two
-degrees, stop work when the pointer leaves or the page loses focus, and revoke
-activation when motion preferences change. Lifecycle transitions occur only
-after a visitor selects a stage; there is no autoplay. Phone visitors use the
-same native buttons and range control, with no pointer-dependent requirement.
+At the owner's request, depth starts enabled for a fine hover pointer when no
+reduced-motion preference is set and the browser supports observing preference
+changes. The illustration stays flat until the visitor moves the pointer. Keep
+the visible on/off toggle, rotation bounded to two degrees, and reset work when
+the pointer leaves or the page loses focus. Preference changes disable depth;
+becoming eligible again requires explicit reactivation. Lifecycle transitions
+occur only after a visitor selects a stage; there is no autoplay. Phone visitors
+use the same native buttons and range control, with no pointer-dependent requirement.
+
+Make hero markers distinct from the blue-green illustration: use flat amber
+with navy glyphs and borders, separated from the artwork by opaque white and navy
+keylines. The selected marker uses terracotta with a filled white center and a
+visible product label, so selection does not rely on color alone. Keep the 48px
+targets, keyboard focus treatment and system colors in forced-color modes.
+Visible labels must share a continuous hover region with their marker. Escape
+dismisses them without moving focus or changing selection; fresh entry, focus or
+explicit activation can reveal them again. Preserve the marker keylines during
+keyboard focus and paint focused/hovered labels above inactive markers.
 
 All descriptions are readable in the initial HTML. Hide alternate panels only
 after the component validates its controls and its stylesheet readiness. A

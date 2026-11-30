@@ -254,8 +254,9 @@ test('static content is complete before enhancement; initial selections do not a
   assert.equal(journey.status.textWrites, 0);
   assert.equal(tour.root.getAttribute('data-interacted'), null);
   assert.equal(journey.root.getAttribute('data-interacted'), null);
-  assert.equal(tour.root.getAttribute('data-depth'), 'off');
+  assert.equal(tour.root.getAttribute('data-depth'), 'on');
   assert.equal(win.frameRequests, 0);
+  flat(tour, win);
   assert.deepEqual([...Object.values(tour.panels), ...Object.values(journey.panels)].map(panel => panel.textContent), copy);
 });
 
@@ -276,6 +277,126 @@ test('tour buttons and hotspots select the same panels and announce only real us
   tour.choices.storefront.emit('click');
   assertSelected(tour.panels, [tour.choices, tour.hotspots], 'storefront');
   assert.equal(tour.root.getAttribute('data-interacted'), 'true');
+});
+
+test('Escape from any focused marker dismisses all labels without changing focus, selection or depth', () => {
+  for (const key of Object.keys(productLabels)) {
+    const { api, tour, journey, doc, win } = fixture();
+    api.init();
+    tour.choices.guard.emit('click');
+    journey.steps.operate.emit('click');
+    doc.activeElement = tour.hotspots[key];
+    tour.hotspots[key].emit('focus');
+    const hoveredKey = key === 'forge' ? 'assurance' : 'forge';
+    tour.hotspots[hoveredKey].emit('pointerenter');
+    pointer(tour);
+    win.flushFrame();
+    pointer(tour, 10, 20);
+    const pendingFrames = [...win.frames.keys()];
+    const announcements = [tour.status.textWrites, journey.status.textWrites];
+    const rotations = ['--tour-rx', '--tour-ry'].map(name => tour.plane.style.getPropertyValue(name));
+    doc.emit('keydown', { key: 'Escape', target: tour.hotspots[key] });
+    for (const hotspot of Object.values(tour.hotspots)) assert.equal(hotspot.getAttribute('data-label-dismissed'), 'true');
+    assert.equal(doc.activeElement, tour.hotspots[key], key + ': Escape must leave focus on the marker.');
+    assertSelected(tour.panels, [tour.choices, tour.hotspots], 'guard');
+    assertSelected(journey.panels, [journey.steps], 'operate');
+    assert.deepEqual([tour.status.textWrites, journey.status.textWrites], announcements);
+    assert.equal(tour.root.getAttribute('data-depth'), 'on');
+    assert.equal(tour.toggle.getAttribute('aria-pressed'), 'true');
+    assert.equal(tour.note.textContent, 'Owner-authored active note.');
+    assert.deepEqual(['--tour-rx', '--tour-ry'].map(name => tour.plane.style.getPropertyValue(name)), rotations);
+    assert.deepEqual([...win.frames.keys()], pendingFrames, 'Dismissal must not cancel or schedule depth frames.');
+    assert.equal(win.frameCancellations, 0);
+  }
+});
+
+test('document Escape dismisses hover-only labels with focus elsewhere and does not consume the event', () => {
+  for (const focusTarget of ['a', 'body']) {
+    const { api, tour, win, doc } = fixture();
+    api.init();
+    const outside = new Element(focusTarget, focusTarget === 'a' ? { href: '/about/' } : {}, 'Outside the tour');
+    doc.append(outside);
+    doc.activeElement = outside;
+    tour.choices.guard.emit('click');
+    tour.hotspots.forge.emit('pointerenter');
+    pointer(tour);
+    win.flushFrame();
+    pointer(tour, 10, 20);
+    const pendingFrames = [...win.frames.keys()];
+    const rotations = ['--tour-rx', '--tour-ry'].map(name => tour.plane.style.getPropertyValue(name));
+    const announcements = tour.status.textWrites;
+    assert.deepEqual(api.init(), { tours: 0, lifecycles: 0 });
+    assert.deepEqual(createIPWExperience(win, doc).init(), { tours: 0, lifecycles: 0 });
+    assert.equal(doc.listeners.get('keydown').length, 1, 'Reinitialization must not duplicate the document listener.');
+    assert(Object.values(tour.hotspots).every(hotspot => !hotspot.listeners.has('keydown')), 'Escape uses one shared document listener.');
+    const event = doc.emit('keydown', {
+      key: 'Escape', target: outside, defaultPrevented: false, cancelBubble: false,
+      preventDefault() { this.defaultPrevented = true; },
+      stopPropagation() { this.cancelBubble = true; }
+    });
+    assert.equal(event.defaultPrevented, false);
+    assert.equal(event.cancelBubble, false);
+    assert(Object.values(tour.hotspots).every(hotspot => hotspot.getAttribute('data-label-dismissed') === 'true'));
+    assert.equal(doc.activeElement, outside);
+    assertSelected(tour.panels, [tour.choices, tour.hotspots], 'guard');
+    assert.equal(tour.status.textWrites, announcements);
+    assert.equal(tour.root.getAttribute('data-depth'), 'on');
+    assert.equal(tour.toggle.getAttribute('aria-pressed'), 'true');
+    assert.deepEqual(['--tour-rx', '--tour-ry'].map(name => tour.plane.style.getPropertyValue(name)), rotations);
+    assert.deepEqual([...win.frames.keys()], pendingFrames);
+    assert.equal(win.frameCancellations, 0);
+  }
+});
+
+test('fresh entry, focus and explicit product activation restore only the relevant marker label', () => {
+  for (const mode of ['pointerenter', 'focus', 'hotspot activation', 'product activation']) {
+    for (const key of Object.keys(productLabels)) {
+      const { api, tour, doc } = fixture();
+      api.init();
+      // Activation of an already-selected product must still restore its label.
+      tour.choices[key].emit('click');
+      doc.activeElement = tour.hotspots[key];
+      doc.emit('keydown', { key: 'Escape', target: tour.hotspots[key] });
+      const announcements = tour.status.textWrites;
+      if (mode === 'hotspot activation') tour.hotspots[key].emit('click');
+      else if (mode === 'product activation') tour.choices[key].emit('click', { detail: 0 });
+      else tour.hotspots[key].emit(mode);
+      for (const [otherKey, hotspot] of Object.entries(tour.hotspots)) {
+        assert.equal(hotspot.getAttribute('data-label-dismissed'), otherKey === key ? null : 'true', mode + ': ' + otherKey);
+      }
+      assertSelected(tour.panels, [tour.choices, tour.hotspots], key);
+      assert.equal(tour.status.textWrites, announcements, 'Restoring an existing selection must not repeat its announcement.');
+      assert.equal(tour.root.getAttribute('data-depth'), 'on');
+    }
+  }
+  for (const group of ['hotspots', 'choices']) {
+    const { api, tour, doc } = fixture();
+    api.init();
+    doc.emit('keydown', { key: 'Escape', target: tour.hotspots.storefront });
+    tour[group].guard.emit('click');
+    assert.equal(tour.hotspots.guard.getAttribute('data-label-dismissed'), null);
+    assert.equal(tour.hotspots.storefront.getAttribute('data-label-dismissed'), 'true');
+    assertSelected(tour.panels, [tour.choices, tour.hotspots], 'guard');
+    assert.equal(tour.status.textContent, 'Showing IaaP Guard.');
+  }
+});
+
+test('unrelated keys do not dismiss labels and pointer movement does not restore dismissed labels', () => {
+  const { api, tour, win, doc } = fixture();
+  api.init();
+  doc.activeElement = tour.hotspots.guard;
+  for (const key of ['ArrowLeft', 'ArrowRight', 'Shift', 'Alt']) doc.emit('keydown', { key, target: tour.hotspots.guard });
+  assert(Object.values(tour.hotspots).every(hotspot => hotspot.getAttribute('data-label-dismissed') === null));
+  doc.emit('keydown', { key: 'Escape', target: tour.hotspots.guard });
+  for (const key of ['ArrowLeft', 'ArrowRight', 'Shift', 'Alt']) doc.emit('keydown', { key, target: tour.hotspots.guard });
+  tour.hotspots.guard.emit('pointermove', { clientX: 200, clientY: 200, pointerType: 'mouse' });
+  pointer(tour);
+  win.flushFrame();
+  assert(Object.values(tour.hotspots).every(hotspot => hotspot.getAttribute('data-label-dismissed') === 'true'));
+  assert.equal(tour.plane.style.getPropertyValue('--tour-ry'), '2deg', 'Depth remains usable while labels are dismissed.');
+  assertSelected(tour.panels, [tour.choices, tour.hotspots], 'storefront');
+  assert.equal(tour.status.textWrites, 0);
+  assert.equal(doc.activeElement, tour.hotspots.guard);
 });
 
 test('initialization is idempotent across repeat calls and duplicate script instances', () => {
@@ -325,15 +446,14 @@ test('invalid tour contracts retain static content without blocking the lifecycl
   });
 });
 
-test('depth requires opt-in, coalesces pointer events, clamps tilt and never loops', () => {
+test('eligible desktop depth starts on, coalesces pointer events, clamps tilt and never loops', () => {
   const { api, tour, win } = fixture();
   api.init();
   assert(!tour.toggle.hidden);
   assert(!tour.toggle.disabled);
-  assert.equal(tour.note.textContent, 'Owner-authored ready note.');
-  pointer(tour);
-  assert.equal(win.frames.size, 0);
-  tour.toggle.emit('click');
+  assert.equal(tour.root.getAttribute('data-depth'), 'on');
+  assert.equal(win.frameRequests, 0, 'Default depth must not schedule motion without a pointer event.');
+  flat(tour, win);
   assert.equal(tour.toggle.textContent, 'Interactive depth');
   assert.equal(tour.toggle.getAttribute('aria-pressed'), 'true');
   assert.equal(tour.note.textContent, 'Owner-authored active note.');
@@ -357,10 +477,51 @@ test('depth requires opt-in, coalesces pointer events, clamps tilt and never loo
   assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
 });
 
+test('manual off survives product choices, lifecycle controls, page events and repeated initialization', () => {
+  const { api, tour, journey, win, doc } = fixture();
+  api.init();
+  pointer(tour);
+  win.flushFrame();
+  pointer(tour, 10, 20);
+  tour.toggle.emit('click');
+  assert.equal(win.frameCancellations, 1);
+  flat(tour, win);
+  assert.equal(tour.root.getAttribute('data-depth'), 'off');
+  assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
+  assert.equal(tour.note.textContent, 'Owner-authored ready note.');
+  const requests = win.frameRequests;
+  tour.choices.guard.emit('click');
+  tour.hotspots.forge.emit('click');
+  journey.steps.operate.emit('click');
+  pointer(tour);
+  tour.scene.emit('pointerleave');
+  tour.scene.emit('focusout', { relatedTarget: tour.choices.guard });
+  win.emit('blur');
+  doc.hidden = true;
+  doc.emit('visibilitychange');
+  doc.hidden = false;
+  doc.emit('visibilitychange');
+  win.finePointer.set(false);
+  win.finePointer.set(true);
+  assert.deepEqual(api.init(), { tours: 0, lifecycles: 0 });
+  assert.deepEqual(createIPWExperience(win, doc).init(), { tours: 0, lifecycles: 0 });
+  pointer(tour);
+  win.flushFrame();
+  flat(tour, win);
+  assert.equal(win.frameRequests, requests, 'Unrelated interactions must not restore disabled depth.');
+  assert.equal(tour.root.getAttribute('data-depth'), 'off');
+  assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
+  assertSelected(tour.panels, [tour.choices, tour.hotspots], 'forge');
+  assertSelected(journey.panels, [journey.steps], 'operate');
+  tour.toggle.emit('click');
+  pointer(tour);
+  assert.equal(tour.root.getAttribute('data-depth'), 'on');
+  assert.equal(win.frames.size, 1, 'The user can explicitly turn depth back on.');
+});
+
 test('depth does not react to touch, invalid coordinates, hidden pages, or an unfocused window', () => {
   const { api, tour, win, doc } = fixture();
   api.init();
-  tour.toggle.emit('click');
   pointer(tour, 100, 100, 'touch');
   pointer(tour, NaN, 100);
   pointer(tour, 100, Infinity);
@@ -388,7 +549,6 @@ test('leave, cancellation, focus exit, blur, and page hiding cancel pending fram
   for (const [name, reset] of Object.entries(resets)) await t.test(name, () => {
     const state = fixture();
     state.api.init();
-    state.tour.toggle.emit('click');
     pointer(state.tour);
     state.win.flushFrame();
     pointer(state.tour, 10, 20);
@@ -403,7 +563,6 @@ test('leave, cancellation, focus exit, blur, and page hiding cancel pending fram
 test('focus moves within the illustration do not cancel a pending frame', () => {
   const { api, tour, win } = fixture();
   api.init();
-  tour.toggle.emit('click');
   pointer(tour);
   tour.scene.emit('focusout', { relatedTarget: tour.hotspots.guard });
   assert.equal(win.frames.size, 1);
@@ -414,7 +573,6 @@ test('focus moves within the illustration do not cancel a pending frame', () => 
 test('zero-size scenes remain flat without producing invalid CSS values', () => {
   const { api, tour, win } = fixture();
   api.init();
-  tour.toggle.emit('click');
   tour.scene.bounds.width = 0;
   pointer(tour);
   win.flushFrame();
@@ -426,7 +584,7 @@ test('motion and pointer preferences revoke depth and require a new explicit opt
     const state = fixture();
     const { api, tour, win } = state;
     api.init();
-    tour.toggle.emit('click');
+    assert.equal(tour.root.getAttribute('data-depth'), 'on');
     pointer(tour);
     win[preference].set(preference === 'reduced');
     flat(tour, win);
@@ -452,6 +610,8 @@ test('initial reduced motion or a coarse pointer keeps all content usable withou
     win[preference].matches = preference === 'reduced';
     api.init();
     assert(tour.toggle.disabled);
+    assert.equal(tour.root.getAttribute('data-depth'), 'off');
+    assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
     tour.toggle.emit('click');
     pointer(tour);
     assert.equal(win.frameRequests, 0);
@@ -459,6 +619,14 @@ test('initial reduced motion or a coarse pointer keeps all content usable withou
     journey.steps.prove.emit('click');
     assertSelected(tour.panels, [tour.choices, tour.hotspots], 'guard');
     assertSelected(journey.panels, [journey.steps], 'prove');
+    win[preference].set(preference !== 'reduced');
+    assert(!tour.toggle.disabled);
+    assert.equal(tour.root.getAttribute('data-depth'), 'off', 'Becoming eligible later must not automatically enable depth.');
+    pointer(tour);
+    assert.equal(win.frameRequests, 0);
+    tour.toggle.emit('click');
+    pointer(tour);
+    assert.equal(win.frames.size, 1);
   });
 });
 
@@ -469,6 +637,10 @@ test('missing optional motion APIs do not block either content controller', asyn
     assert.deepEqual(api.init(), { tours: 1, lifecycles: 1 });
     assert(tour.toggle.disabled);
     assert.equal(tour.root.getAttribute('data-depth'), 'off');
+    assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
+    tour.toggle.emit('click');
+    pointer(tour);
+    assert.equal(win.frameRequests, 0);
     tour.choices.forge.emit('click');
     assertSelected(tour.panels, [tour.choices, tour.hotspots], 'forge');
   });
@@ -479,7 +651,7 @@ test('legacy media-query listeners honor preference changes too', () => {
   win.reduced.addEventListener = undefined;
   win.finePointer.addEventListener = undefined;
   api.init();
-  tour.toggle.emit('click');
+  assert.equal(tour.root.getAttribute('data-depth'), 'on');
   pointer(tour);
   win.reduced.set(true);
   flat(tour, win);
@@ -492,6 +664,8 @@ test('depth stays unavailable when preference changes cannot be observed', () =>
   win.reduced.addListener = undefined;
   api.init();
   assert(tour.toggle.disabled);
+  assert.equal(tour.root.getAttribute('data-depth'), 'off');
+  assert.equal(tour.toggle.getAttribute('aria-pressed'), 'false');
   tour.toggle.emit('click');
   pointer(tour);
   assert.equal(win.frameRequests, 0);

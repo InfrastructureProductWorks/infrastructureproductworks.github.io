@@ -132,3 +132,25 @@ work starts from protected main `d6743396a260a240068d5b4f6cc900c6114aa34f`.
   before maintaining its protected source digest.
 - Close the new PR through exact-head checks, fresh Codex review, protected merge
   and exact-main/deployment verification under the owner's standing authority.
+
+## Hero marker contrast and desktop default — November 30, 2026
+
+The owner's follow-up starts from protected main
+`730742b59da1135ab6ea61c974ddfc93bad181cf` after PR #198.
+
+1. Replace the blue/green hero markers with warm amber and a terracotta selected
+   state. Use 48px targets, opaque light/dark keylines, a filled selected center,
+   existing product labels and keyboard focus to improve visibility on the artwork.
+2. Start depth enabled for eligible desktop pointers. Preserve a visible off
+   switch, reduced-motion and capability checks, preference-change revocation,
+   neutral initial transforms and all existing cancellation/fallback behavior.
+3. Retain the full original hero, every existing content block and the lifecycle
+   composition. Update current design and interaction notes to match the requested
+   default; keep previous review reports as historical evidence.
+4. Verify the actual hero at desktop/tablet/phone widths, all selected markers,
+   default pointer response and manual off behavior. Run the applicable build,
+   behavior, packaging, link, content and security gates. Keep the contrast audit
+   and every repository safeguard unchanged.
+5. Freeze sources for independent whole-homepage review before manually updating
+   its sole existing digest. Complete exact-head CI, fresh Codex review, protected
+   merge and exact-main/deployment verification. No new owner decision is needed.
