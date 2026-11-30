@@ -50,6 +50,33 @@ were refreshed. The unchanged full desktop/mobile CI audits remain the release
 gate; this focused browser check does not substitute for their result.
 See [background inspection](ipw-interactive-background-evidence.json).
 
+## Caption geometry follow-up
+
+The next exact-head run passed desktop contrast across 37 pages and 594 states.
+Mobile retained two unresolved `elmPartiallyObscuring` findings: the Deliver
+context description and the Prove context heading. Both belonged to the same
+layout class: absolute captions shared paint bounds with transformed artwork.
+
+All six captions now occupy a normal-flow wrapper above the bounded scene. Their
+headings and descriptions are block elements, so wrapped text expands the caption
+area. The scene contains its own paint; the narrow-screen stack is centered with
+room for the decision layer's lateral movement. No content, audit threshold,
+fallback, exclusion or security control was removed or weakened.
+
+Checking complete transformed artwork, beyond label boxes, then exposed clipped
+outer corners at compact widths and the 600/601px breakpoint. The final scene
+has more vertical clearance and proportionate compact-screen scaling. All six
+stages were activated at 320, 390, 600, 601, 768 and 1440px frame widths, with
+repeated screenshot and transform observations confirming settled states before
+measurement. All 36 states have zero horizontal overflow, static-positioned
+captions with at least 13px clearance above the canvas, and all three complete
+layers inside the canvas with at least 6.35px edge clearance. The desktop and
+phone screenshots below reflect this revision, with all three artwork assets
+confirmed loaded.
+See [final caption and layer geometry](ipw-interactive-geometry-evidence.json).
+The recorded source hashes bind those observations to the reviewed revision;
+the full unchanged desktop/mobile CI audits still determine release readiness.
+
 ## Evidence
 
 - [Desktop lifecycle](ipw-interactive-lifecycle-desktop.jpg)

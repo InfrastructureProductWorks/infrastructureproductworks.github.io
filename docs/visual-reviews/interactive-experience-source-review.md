@@ -1,6 +1,6 @@
 # Interactive homepage: independent source review
 
-## Disposition — revision 2
+## Disposition — revision 4
 
 **Approved for manual maintenance of the existing homepage source digest.** No
 blocking finding remains in the reviewed application bytes. This approval is
@@ -17,8 +17,8 @@ reviewer.
 
 | Reviewed source | Raw byte count | SHA-256 |
 | --- | ---: | --- |
-| `index.html` | 163,723 | `82acfec0731bdb764d49ffbca597ac237c688ec0c84ea52252e402af2331b7c9` |
-| `assets/ipw-experience.css` | 15,799 | `0867b9574695415ad33b37168fcccbe7e747c94dc758d39b1d8894b0cc8c8e6c` |
+| `index.html` | 163,783 | `f01290738608b19b4f615330ecaa6801b17417e8002c464212f9b370c3e28e2d` |
+| `assets/ipw-experience.css` | 15,757 | `7128bc050fab878b5adcbdf340b2dc8780831cef00f69ab6b0bf194985074518` |
 | `assets/ipw-experience.js` | 13,297 | `211f921a4216529678a8f3ee7cf6fd8f643e22af8e0b6c5b326e22bd267228fc` |
 | `scripts/build_homepage_experience.py` | 14,565 | `84c277b1ee263c1aba1ace7ee300677fe667cf7ef6224235a61070e0b78eb373` |
 | `scripts/test_homepage_experience_assets.py` | 12,684 | `5bfe9bdeff4af8f9e4d796ba217eea37787e367d555c89fc4d6c1c98de0cbfd0` |
@@ -30,16 +30,29 @@ corresponding SHA-256 digest. The dedicated homepage references point to those
 physical files. The existing product-scenes stylesheet remains last in the
 head, and the new deferred script follows the existing debugger script.
 
-## Superseded review and contrast correction
+## Superseded reviews and contrast corrections
+
+### Revision 1
 
 The first full-source review approved the following bytes at commit
 `e2fc7b190582815631a0a9db5bc733681ccad2e1`. That approval is retained here as
-history and is **superseded by revision 2 above**:
+history and is **superseded by revision 4 above**:
 
 | Superseded source | SHA-256 |
 | --- | --- |
 | `index.html` | `8bf76d7b23cf421e3632a1d14e1e7b0d71a7a68f202c818b1750fa8224114fa4` |
 | `assets/ipw-experience.css` | `7cf9231723ec82d16e4418a4fa358346c7186b415b705e6baf8d69cd2be5d429` |
+
+### Revision 2: remove the shared decorative grid
+
+Revision 2 approved the following bytes at commit
+`6c602f09e58b007608b184ebf813208aac6287c9`. This approval is also
+**superseded by revision 4**:
+
+| Superseded source | SHA-256 |
+| --- | --- |
+| `index.html` | `82acfec0731bdb764d49ffbca597ac237c688ec0c84ea52252e402af2331b7c9` |
+| `assets/ipw-experience.css` | `0867b9574695415ad33b37168fcccbe7e747c94dc758d39b1d8894b0cc8c8e6c` |
 
 Subsequent CI reported 21 unresolved mobile contrast targets involving the
 lifecycle's decorative grid pseudo-element: three layer labels and eighteen
@@ -57,26 +70,110 @@ native hotspot button; it does not create an ancestor overlay behind lifecycle
 text. No additional source-level concern was found in this class. The complete
 contrast gate must still establish the corrected release result.
 
-The complete revised stylesheet was verified byte-for-byte against the first
-reviewed stylesheet with exactly that rule removed. The complete revised
-homepage was verified byte-for-byte against the previously read full source
+For revision 2, the complete stylesheet was verified byte-for-byte against the
+first reviewed stylesheet with exactly that rule removed. That revision's
+complete homepage was verified byte-for-byte against the previously read source
 with exactly the expected CSS fingerprint URL replacement; every other byte is
 unchanged. The JavaScript, packaging logic, tests, contrast audit and all content
 remain unchanged from the first reviewed commit. The previously published CSS
 fingerprint is retained without modification. The new physical fingerprint and
 homepage binding pass the packaging check.
 
+### Revision 3: separate every context card from the spatial canvas
+
+Revision 3 approved the following unpublished candidate bytes. That approval is
+**superseded by revision 4**:
+
+| Superseded source | SHA-256 |
+| --- | --- |
+| `index.html` | `49aeff16982afd697303fe6df349d54ce7eb46f1e40fa94e11e155665768fcb8` |
+| `assets/ipw-experience.css` | `9aa4a66eac06c65964c468e7dacda7527f874138108e7c170f3fd477d54601be` |
+
+The next CI run retained two mobile partially-obscured text cases, in the
+delivery and evidence context cards. Revision 3 addresses the shared geometry
+for all six stages: the six unchanged cards now live inside one normal-flow
+`.ipw-world-records` wrapper immediately above, and outside, `.ipw-world`.
+The selected card has natural height; its `small`, `strong` and `span` children
+are all separate blocks. Absolute positioning, coordinate offsets, constrained
+card widths and the obsolete narrow-screen offsets have been removed from the
+entire card class. The visual canvas contains its own paint, so transformed
+layers cannot overlap the context-card text.
+
+The complete resulting stylesheet was read again. The responsive spatial stack
+was repositioned for the shorter dedicated canvas, including a shared 12px
+phone centering adjustment to keep transformed labels inside its bounds. All
+three images, layer labels, six card texts, stage descriptions and scope labels
+remain. No selector targets only the two failing text nodes. No audit logic,
+threshold, exclusion, controller behavior or authority boundary changes.
+
+The complete homepage was independently reconstructed from reviewed revision 2
+using only the inspected six-card relocation and wrapper, expected CSS URL
+replacement, and a terminal newline. Its bytes match the frozen revision 3
+exactly. The controller, packaging helper, tests, contrast audit and CI workflow
+are byte-identical to revision 2. Both earlier published CSS fingerprints remain
+immutable; the current physical CSS copy matches its canonical source.
+
+At revision 3, the implementation workstream supplied 24 geometry records bound
+to that candidate: six stages at each of the 320, 390, 768 and 1440px frames.
+This review inspected all 24. They established static context cards, at least
+13px clearance above the canvas, contained layer labels and no horizontal
+overflow. They did not measure the complete transformed artwork. A subsequent
+broader inspection found top-corner clipping in high-lift stages, including
+around the 600/601px breakpoint. Those earlier label-only observations are
+superseded by the complete-layer measurements below.
+
+### Revision 4: contain the complete transformed artwork
+
+Revision 4 keeps the normal-flow cards and every image and label. It increases
+the dedicated visual canvas and vertical stack inset across the layout, and
+uses proportional three-dimensional scaling on phones. These shared geometry
+rules cover every stage. No text is removed, no stage is exempted, and no
+contrast or preservation control is weakened.
+
+The complete canonical stylesheet was read again. The complete frozen homepage
+was verified against the previously reviewed source and reconstructed card
+relocation: only the expected current CSS binding differs from revision 3.
+The JavaScript, packaging helper/tests, contrast audit and CI workflow remain
+byte-identical to the reviewed revision 2 commit. The two previously published
+CSS fingerprints remain immutable; unpublished intermediate copies are not
+treated as published history. The current physical CSS copy exactly matches
+its canonical source and the homepage binding passes the packaging check.
+
+The current `ipw-interactive-geometry-evidence.json` is bound to the revision 4
+homepage and CSS digests. The browser operator recorded settled transforms after
+repeated screenshot and computed-transform observations, then measured all three
+complete layer rectangles in all six stages at 320, 390, 600, 601, 768 and 1440px.
+This independent review checked all 36 records and recalculated containment from
+the numeric bounds rather than accepting the recorded booleans alone. All 108
+transformed layer rectangles fit inside their canvas. The smallest measured
+edge clearance is approximately **6.36px**, and every selected context card is
+static with at least **13px** clearance above the canvas. No horizontal overflow
+is recorded.
+
+| Browser frame | Stages checked | Minimum full-layer edge clearance |
+| --- | ---: | ---: |
+| 320px | 6 | 6.36px |
+| 390px | 6 | 22.34px |
+| 600px | 6 | 34.54px |
+| 601px | 6 | 32.86px |
+| 768px | 6 | 32.86px |
+| 1440px | 6 | 32.86px |
+
+This final evidence covers the complete artwork and both sides of the phone
+breakpoint. The unchanged exact-head contrast gate remains a separate required
+release check after the reviewed source digest is maintained.
+
 ## Exact source binding and public exception
 
 The private-reference scanner was loaded from the immutable baseline, rather
 than trusting a modified worktree definition. In the first review, the worktree
-scanner was byte-identical to that baseline. For revision 2, its only difference
+scanner was byte-identical to that baseline. For revision 4, its only difference
 from the baseline is the previously approved homepage pin; the complete scanner
 comparison confirmed no logic or exception changes. Both the baseline pin and
 the superseded approved pin rejected the revised homepage, as intended. A
 temporary in-memory map containing the newly reviewed homepage digest accepted
 only the exact reviewed source under the existing lexical exception rules.
-The 19-case matrix was rerun for revision 2, and an additional check confirmed
+The 19-case matrix was rerun for revision 4, and an additional check confirmed
 rejection under the superseded pin. No pin or scanner file was rewritten by the
 probes.
 
@@ -87,8 +184,8 @@ are zero-based and half-open, measured against the reviewed homepage:
 
 | Coordinate space | Start | End | Length |
 | --- | ---: | ---: | ---: |
-| Unicode character offsets | 161,341 | 161,381 | 40 |
-| UTF-8 byte offsets | 161,592 | 161,632 | 40 |
+| Unicode character offsets | 161,400 | 161,440 | 40 |
+| UTF-8 byte offsets | 161,651 | 161,691 | 40 |
 
 All **19 binding cases passed**:
 
@@ -255,7 +352,7 @@ and reset, existing debugger tabs and the mobile menu. No-script and
 missing-stylesheet checks each retain twelve visible descriptions and expose
 zero nonfunctional new buttons. The desktop images are retained alongside the
 measurement file. These earlier layout and interaction observations do not
-constitute a passing contrast result for revision 2; unchanged exact-head CI is
+constitute a passing contrast result for revision 4; unchanged exact-head CI is
 still required after the corrected source digest is maintained.
 
 This is source and presentation evidence. It introduces no claim of operational
