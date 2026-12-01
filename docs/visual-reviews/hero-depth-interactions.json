@@ -1,0 +1,232 @@
+{
+  "corners": [
+    {
+      "plane": "--tour-rx: 1.97deg; --tour-ry: -1.98deg; --tour-shift-x: -0.991; --tour-shift-y: -0.984;",
+      "state": {
+        "depth": "on",
+        "depthPose": "shifted",
+        "depthReady": "true",
+        "enhanced": "true",
+        "ipwTour": "",
+        "tourSelected": "storefront"
+      }
+    },
+    {
+      "plane": "--tour-rx: -1.97deg; --tour-ry: 1.98deg; --tour-shift-x: 0.991; --tour-shift-y: 0.984;",
+      "state": {
+        "depth": "on",
+        "depthPose": "shifted",
+        "depthReady": "true",
+        "enhanced": "true",
+        "ipwTour": "",
+        "tourSelected": "storefront"
+      }
+    }
+  ],
+  "stations": [
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "0"
+        },
+        {
+          "key": "forge",
+          "opacity": "1"
+        },
+        {
+          "key": "guard",
+          "opacity": "0"
+        },
+        {
+          "key": "console",
+          "opacity": "0"
+        },
+        {
+          "key": "assurance",
+          "opacity": "0"
+        },
+        {
+          "key": "storefront",
+          "opacity": "0"
+        }
+      ],
+      "opacity": "0",
+      "selected": "forge",
+      "sweep": "a",
+      "visiblePanels": [
+        "forge"
+      ]
+    },
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "0"
+        },
+        {
+          "key": "forge",
+          "opacity": "0"
+        },
+        {
+          "key": "guard",
+          "opacity": "1"
+        },
+        {
+          "key": "console",
+          "opacity": "0"
+        },
+        {
+          "key": "assurance",
+          "opacity": "0"
+        },
+        {
+          "key": "storefront",
+          "opacity": "0"
+        }
+      ],
+      "opacity": "0",
+      "selected": "guard",
+      "sweep": "b",
+      "visiblePanels": [
+        "guard"
+      ]
+    },
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "0"
+        },
+        {
+          "key": "forge",
+          "opacity": "0"
+        },
+        {
+          "key": "guard",
+          "opacity": "0"
+        },
+        {
+          "key": "console",
+          "opacity": "1"
+        },
+        {
+          "key": "assurance",
+          "opacity": "0"
+        },
+        {
+          "key": "storefront",
+          "opacity": "0"
+        }
+      ],
+      "opacity": "0",
+      "selected": "console",
+      "sweep": "a",
+      "visiblePanels": [
+        "console"
+      ]
+    },
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "0"
+        },
+        {
+          "key": "forge",
+          "opacity": "0"
+        },
+        {
+          "key": "guard",
+          "opacity": "0"
+        },
+        {
+          "key": "console",
+          "opacity": "0"
+        },
+        {
+          "key": "assurance",
+          "opacity": "1"
+        },
+        {
+          "key": "storefront",
+          "opacity": "0"
+        }
+      ],
+      "opacity": "0",
+      "selected": "assurance",
+      "sweep": "b",
+      "visiblePanels": [
+        "assurance"
+      ]
+    },
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "1"
+        },
+        {
+          "key": "forge",
+          "opacity": "0"
+        },
+        {
+          "key": "guard",
+          "opacity": "0"
+        },
+        {
+          "key": "console",
+          "opacity": "0"
+        },
+        {
+          "key": "assurance",
+          "opacity": "0"
+        },
+        {
+          "key": "storefront",
+          "opacity": "0"
+        }
+      ],
+      "opacity": "0",
+      "selected": "northstar",
+      "sweep": "a",
+      "visiblePanels": [
+        "northstar"
+      ]
+    },
+    {
+      "lights": [
+        {
+          "key": "northstar",
+          "opacity": "0"
+        },
+        {
+          "key": "forge",
+          "opacity": "0"
+        },
+        {
+          "key": "guard",
+          "opacity": "0"
+        },
+        {
+          "key": "console",
+          "opacity": "0"
+        },
+        {
+          "key": "assurance",
+          "opacity": "0"
+        },
+        {
+          "key": "storefront",
+          "opacity": "1"
+        }
+      ],
+      "opacity": "0",
+      "selected": "storefront",
+      "sweep": "b",
+      "visiblePanels": [
+        "storefront"
+      ]
+    }
+  ]
+}

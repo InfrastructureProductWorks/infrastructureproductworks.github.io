@@ -1,5 +1,19 @@
 # Website owner tasks
 
+## Layered hero follow-up — December 1, 2026
+
+The owner approved original-image depth layers, selected-station lighting and a
+brief response along the existing cyan lane. The implementation retains the
+complete original hero and all content, generates only a hidden background
+repair plate, and gates optional artwork on native load/decode success. Desktop
+default-on eligibility, manual off, reduced motion and static fallbacks remain.
+No new owner decision is needed; no product maturity or access claim changes.
+WEB-001 through WEB-010 retain their existing dispositions, including WEB-005
+ordinary-visitor acceptance. Affected files: `index.html`,
+`assets/ipw-experience.css`, `assets/ipw-experience.js`,
+`assets/ipw-hero-depth-backplate.webp`, `docs/hero-depth-artwork.md`,
+`docs/homepage-interactive-experience.md` and `DESIGN.md`.
+
 ## Hero visibility and desktop default — November 30, 2026
 
 The owner requested stronger contrast for the hero's interactive markers and

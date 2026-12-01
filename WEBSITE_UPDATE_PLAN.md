@@ -154,3 +154,32 @@ The owner's follow-up starts from protected main
 5. Freeze sources for independent whole-homepage review before manually updating
    its sole existing digest. Complete exact-head CI, fresh Codex review, protected
    merge and exact-main/deployment verification. No new owner decision is needed.
+
+## Layered hero depth and station lighting — December 1, 2026
+
+The owner approved separating the existing Drive-Thru illustration into depth
+layers, highlighting selected product stations and adding a brief response along
+the existing cyan lane. This follow-up starts from protected main
+`8cbdd9c6c5262d6a835eecc41145f8fe9443df3b`, including the unrelated support-intake
+and biography updates already merged after PR #199.
+
+1. Preserve the original full-size hero, responsive sources, all content, markers,
+   descriptions, scope labels and destinations. Reuse original image pixels in
+   three authored SVG clipping layers; generate only the background repair plate
+   revealed by modest layer movement.
+2. Add restrained station highlights and one finite selection-triggered lane
+   response. Keep the illustration explicitly conceptual and preserve all product
+   authority and maturity boundaries.
+3. Extend the existing single-frame pointer controller and cancellation behavior.
+   Load optional same-origin artwork only when needed, reveal it only after both
+   raster sources are ready, and retain the original complete hero on any failure.
+   Keep desktop default-on eligibility, manual off and reduced-motion safeguards.
+4. Inspect the real artwork at neutral and maximum displacement, desktop/tablet/
+   phone layouts, keyboard selection, asset failures and motion cancellation.
+   Run applicable packaging, behavior, content, link, SEO and security gates.
+5. Freeze sources for independent full-homepage security-contract review before
+   maintaining its one existing source digest. Complete exact-head CI, fresh
+   Codex review, protected merge and exact-main deployment verification.
+
+No new feature maturity or access-control decision is introduced. Existing
+owner-task dispositions, including WEB-005 visitor acceptance, remain in force.
