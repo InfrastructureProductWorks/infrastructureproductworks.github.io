@@ -518,6 +518,62 @@ test('HTTP admission retains six-request limit and blocks the seventh before pro
   assert.equal(b.calls.length,calls);assert.equal(b.logs.length,logs);
 });
 
+async function proxyHttpFixture(t, extraEnv={}) {
+  const b=backend();
+  const server=createServer({env:{SUPPORT_INQUIRY_ENABLED:'true',SUPPORT_GITHUB_TOKEN:b.config.token,SUPPORT_GITHUB_REPO:b.config.repo,SUPPORT_GITHUB_ASSIGNEE:b.config.assignee,...extraEnv},fetchImpl:b.config.fetchImpl,log:b.config.log});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>new Promise(resolve=>{server.closeAllConnections();server.close(resolve)}));
+  const postWithHeaders=(input, extraHeaders={})=>fetch(`http://127.0.0.1:${server.address().port}/api/support`,{
+    method:'POST',redirect:'manual',
+    headers:{origin:'https://infrastructureproductworks.com','content-type':'application/json',...extraHeaders},
+    body:JSON.stringify(input)
+  });
+  return {...b,postWithHeaders};
+}
+
+test('spoofed X-Forwarded-For headers cannot bypass rate limiting by default or with invalid hop config',async t=>{
+  for(const hops of [undefined,'0','-1','abc','6','1.5','1 ']){
+    await t.test(`hops=${String(hops)}`,async t=>{
+      const extra=hops===undefined?{}:{SUPPORT_TRUSTED_PROXY_HOPS:hops};
+      const b=await proxyHttpFixture(t,extra);
+      for(let i=0;i<6;i++){
+        const res=await b.postWithHeaders({...payload,title:'Spoofed default '+i},{'x-forwarded-for':`198.51.100.${i+1}`});
+        assert.equal(res.status,201);
+      }
+      const calls=b.calls.length;
+      const seventh=await b.postWithHeaders({...payload,title:'Spoofed default 7'},{'x-forwarded-for':'198.51.100.99'});
+      assert.equal(seventh.status,429);assert.equal((await seventh.json()).error,'rate_limited');
+      assert.equal(b.calls.length,calls);
+    });
+  }
+});
+
+test('SUPPORT_TRUSTED_PROXY_HOPS selects the rightmost untrusted hop and ignores spoofed prefixes',async t=>{
+  const oneHop=await proxyHttpFixture(t,{SUPPORT_TRUSTED_PROXY_HOPS:'1'});
+  for(let i=0;i<6;i++){
+    const res=await oneHop.postWithHeaders({...payload,title:'One-hop '+i},{'x-forwarded-for':`198.51.100.${i+1}, 203.0.113.9`});
+    assert.equal(res.status,201);
+  }
+  const blocked=await oneHop.postWithHeaders({...payload,title:'One-hop 7'},{'x-forwarded-for':'198.51.100.99, 203.0.113.9'});
+  assert.equal(blocked.status,429);
+  const separateClient=await oneHop.postWithHeaders({...payload,title:'One-hop other'},{'x-forwarded-for':'198.51.100.99, 203.0.113.10'});
+  assert.equal(separateClient.status,201);
+
+  const twoHops=await proxyHttpFixture(t,{SUPPORT_TRUSTED_PROXY_HOPS:'2'});
+  for(let i=0;i<6;i++){
+    const res=await twoHops.postWithHeaders({...payload,title:'Two-hop '+i},{'x-forwarded-for':`198.51.100.${i+1}, 203.0.113.20, 10.0.0.${i+1}`});
+    assert.equal(res.status,201);
+  }
+  const blockedTwo=await twoHops.postWithHeaders({...payload,title:'Two-hop 7'},{'x-forwarded-for':'198.51.100.88, 203.0.113.20, 10.0.0.99'});
+  assert.equal(blockedTwo.status,429);
+  // Short or non-IP forwarded chains fail closed to the socket peer address.
+  for(let i=0;i<6;i++){
+    const hdr=i%2===0?'203.0.113.30':'not-an-ip, 10.0.0.1';
+    assert.equal((await twoHops.postWithHeaders({...payload,title:'Fallback '+i},{'x-forwarded-for':hdr})).status,201);
+  }
+  assert.equal((await twoHops.postWithHeaders({...payload,title:'Fallback 7'},{'x-forwarded-for':'garbage, 10.0.0.2'})).status,429);
+});
+
 function receiptClock(options={}) {
   let time=0,unrefs=0;const pending=new Map();
   const b=backend({...options,ttlMs:10,expiryNow:()=>time,

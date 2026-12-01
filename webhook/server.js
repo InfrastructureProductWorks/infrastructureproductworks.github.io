@@ -1,5 +1,6 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
+import net from 'node:net';
 import {pathToFileURL} from 'node:url';
 import {PRODUCTS, inquiryType} from './inquiry-contract.js';
 import {createSupportIntake} from './support-intake.js';
@@ -8,12 +9,18 @@ import {parseUnambiguousForm} from './strict-form.js';
 import {marketplaceTelemetry} from './marketplace-telemetry.js';
 import {createInquiryRateLimiter} from './inquiry-rate-limit.js';
 
+function parseTrustedProxyHops(raw) {
+  if (typeof raw !== 'string' || !/^[0-5]$/.test(raw)) return 0;
+  return Number(raw);
+}
+
 export function createServer({env = process.env, fetchImpl = fetch, timeoutMs = 5000, bodyTimeoutMs = 10000, marketplaceBodyMaxBytes = 25 * 1024 * 1024, log} = {}) {
 
 const secret = env.GITHUB_MARKETPLACE_WEBHOOK_SECRET;
 const supportToken = env.SUPPORT_GITHUB_TOKEN;
 const supportRepo = env.SUPPORT_GITHUB_REPO || '';
 const supportAssignee = env.SUPPORT_GITHUB_ASSIGNEE || '';
+const trustedProxyHops = parseTrustedProxyHops(env.SUPPORT_TRUSTED_PROXY_HOPS);
 const allowedOrigins = new Set([
   'https://infrastructureproductworks.com',
   'https://www.infrastructureproductworks.com'
@@ -43,7 +50,18 @@ function supportResult(res,formMode,status,body,origin){
 }
 function clean(value,max){return typeof value==='string'?value.trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').slice(0,max):''}
 function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)&&value.length<=254}
-function clientIp(req){return String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim()}
+function clientIp(req){
+  const remote=String(req.socket?.remoteAddress||'unknown').trim()||'unknown';
+  if(trustedProxyHops===0)return remote;
+  const rawForwarded=req.headers['x-forwarded-for'];
+  const header=Array.isArray(rawForwarded)?rawForwarded.join(','):rawForwarded;
+  if(typeof header!=='string'||!header)return remote;
+  const hops=header.split(',').map(part=>part.trim());
+  const index=hops.length-trustedProxyHops;
+  if(index<0)return remote;
+  const candidate=hops[index];
+  return net.isIP(candidate)?candidate:remote;
+}
 function limited(req){
   return rate.limited(clientIp(req));
 }
