@@ -230,6 +230,16 @@ dismisses them without moving focus or changing selection; fresh entry, focus or
 explicit activation can reveal them again. Preserve the marker keylines during
 keyboard focus and paint focused/hovered labels above inactive markers.
 
+The hero can separate original pixels into three authored depth layers, backed
+by a repair plate visible only in small movement gaps. Keep the complete original
+picture as the neutral/off presentation and fallback; optional asset failures
+must not remove or resize it. Match marker displacement to its artwork layer.
+Load and decode both fixed same-origin sources before revealing decoration.
+Station highlights may remain static; the lane response is one finite animation
+triggered by an eligible user selection. It must stop with the depth switch,
+reduced motion, pointer/focus exit and page hiding. No unattended loop or live
+transaction claim belongs in this conceptual scene.
+
 All descriptions are readable in the initial HTML. Hide alternate panels only
 after the component validates its controls and its stylesheet readiness. A
 missing script or stylesheet must leave the static content intact. Keep the

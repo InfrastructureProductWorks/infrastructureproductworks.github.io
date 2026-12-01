@@ -57,6 +57,78 @@
 
 .ipw-tour-plane > picture { position: relative; z-index: 0; }
 
+/* Original-image clipping layers cover a repair plate only after native image
+   readiness succeeds. Percentage offsets keep SVG layers and HTML markers aligned. */
+.ipw-tour-plane .ipw-tour-depth-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* At rest, show the exact original responsive picture; only the selected
+   station light is overlaid. This also avoids antialias seams between clips. */
+.ipw-tour-depth-art image { visibility: hidden; }
+[data-ipw-tour][data-depth-ready="true"][data-depth="on"][data-depth-pose="shifted"] .ipw-tour-depth-art image { visibility: visible; }
+
+[data-depth-layer="back"], [data-tour-hotspot="northstar"] { --layer-x: -.12%; --layer-y: -.12%; }
+[data-depth-layer="mid"],
+[data-tour-hotspot="forge"], [data-tour-hotspot="guard"],
+[data-tour-hotspot="console"], [data-tour-hotspot="assurance"] { --layer-x: .18%; --layer-y: .18%; }
+[data-depth-layer="front"], [data-tour-hotspot="storefront"] { --layer-x: .6%; --layer-y: .64%; }
+
+.ipw-tour-depth-art [data-depth-layer] { transform-box: view-box; transform-origin: 50% 50%; }
+[data-ipw-tour][data-depth-ready="true"][data-depth="on"] [data-depth-layer] {
+  transform: translate(calc(var(--tour-shift-x, 0) * var(--layer-x)), calc(var(--tour-shift-y, 0) * var(--layer-y)));
+}
+
+.ipw-tour-depth-art [data-tour-light] { opacity: 0; pointer-events: none; }
+.ipw-tour-depth-art [data-tour-light] > * {
+  fill: none;
+  stroke: #b9fff2;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px #49dfc9);
+}
+[data-tour-selected="storefront"] [data-tour-light="storefront"],
+[data-tour-selected="forge"] [data-tour-light="forge"],
+[data-tour-selected="guard"] [data-tour-light="guard"],
+[data-tour-selected="console"] [data-tour-light="console"],
+[data-tour-selected="assurance"] [data-tour-light="assurance"],
+[data-tour-selected="northstar"] [data-tour-light="northstar"] { opacity: 1; }
+
+.ipw-tour-depth-art [data-tour-sweep] {
+  fill: none;
+  stroke: #e7fffa;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 68 1000;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #39dac6);
+}
+[data-ipw-tour][data-depth-ready="true"][data-depth="on"][data-tour-sweep-state="a"] [data-tour-sweep] {
+  animation: ipw-tour-lane-a 1100ms ease-in-out 1;
+}
+[data-ipw-tour][data-depth-ready="true"][data-depth="on"][data-tour-sweep-state="b"] [data-tour-sweep] {
+  animation: ipw-tour-lane-b 1100ms ease-in-out 1;
+}
+@keyframes ipw-tour-lane-a {
+  0% { opacity: 0; stroke-dashoffset: 80; }
+  18%, 72% { opacity: .9; }
+  100% { opacity: 0; stroke-dashoffset: -1000; }
+}
+@keyframes ipw-tour-lane-b {
+  0% { opacity: 0; stroke-dashoffset: 80; }
+  18%, 72% { opacity: .9; }
+  100% { opacity: 0; stroke-dashoffset: -1000; }
+}
+
 .ipw-tour-hotspot {
   position: absolute;
   z-index: 2;
@@ -81,6 +153,11 @@
   margin: auto;
   border: 2px solid currentColor;
   border-radius: 50%;
+}
+
+[data-ipw-tour][data-depth-ready="true"][data-depth="on"] .ipw-tour-hotspot {
+  left: calc(var(--spot-x) + var(--tour-shift-x, 0) * var(--layer-x));
+  top: calc(var(--spot-y) + var(--tour-shift-y, 0) * var(--layer-y));
 }
 
 .ipw-tour-hotspot:hover { background: #ffda85; }
@@ -339,6 +416,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ipw-tour-plane { transform: none !important; }
+  .ipw-tour-depth-art image { visibility: hidden !important; }
+  .ipw-tour-depth-art [data-depth-layer] { transform: none !important; }
+  .ipw-tour-depth-art [data-tour-sweep] { animation: none !important; opacity: 0 !important; }
+  [data-ipw-tour] .ipw-tour-hotspot { left: var(--spot-x) !important; top: var(--spot-y) !important; }
   .ipw-world-layer { transition: none !important; }
 }
 

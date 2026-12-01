@@ -1,0 +1,152 @@
+[
+  {
+    "fixture": 320,
+    "choices": 6,
+    "client": 305,
+    "heroComplete": true,
+    "hotspotDisplay": "none",
+    "scene": {
+      "bottom": 655.0625,
+      "height": 161.6875,
+      "left": 9,
+      "right": 296,
+      "top": 493.375,
+      "width": 287,
+      "x": 9,
+      "y": 493.375
+    },
+    "scroll": 305,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  },
+  {
+    "fixture": 390,
+    "choices": 6,
+    "client": 375,
+    "heroComplete": true,
+    "hotspotDisplay": "none",
+    "scene": {
+      "bottom": 329.5625,
+      "height": 200.90625,
+      "left": 9,
+      "right": 366,
+      "top": 128.65625,
+      "width": 357,
+      "x": 9,
+      "y": 128.65625
+    },
+    "scroll": 375,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  },
+  {
+    "fixture": 768,
+    "choices": 6,
+    "client": 753,
+    "heroComplete": true,
+    "hotspotDisplay": "none",
+    "scene": {
+      "bottom": 718.125,
+      "height": 412.296875,
+      "left": 10.203125,
+      "right": 742.796875,
+      "top": 305.828125,
+      "width": 732.59375,
+      "x": 10.203125,
+      "y": 305.828125
+    },
+    "scroll": 753,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  },
+  {
+    "fixture": 920,
+    "choices": 6,
+    "client": 905,
+    "heroComplete": true,
+    "hotspotDisplay": "block",
+    "scene": {
+      "bottom": 629.203125,
+      "height": 495.78125,
+      "left": 12.03125,
+      "right": 892.96875,
+      "top": 133.421875,
+      "width": 880.9375,
+      "x": 12.03125,
+      "y": 133.421875
+    },
+    "scroll": 905,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  },
+  {
+    "fixture": 1024,
+    "choices": 6,
+    "client": 1009,
+    "heroComplete": true,
+    "hotspotDisplay": "block",
+    "scene": {
+      "bottom": 690.921875,
+      "height": 552.90625,
+      "left": 13.28125,
+      "right": 995.71875,
+      "top": 138.015625,
+      "width": 982.4375,
+      "x": 13.28125,
+      "y": 138.015625
+    },
+    "scroll": 1009,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  },
+  {
+    "fixture": 1440,
+    "choices": 6,
+    "client": 1425,
+    "heroComplete": true,
+    "hotspotDisplay": "block",
+    "scene": {
+      "bottom": 1122.59375,
+      "height": 781.421875,
+      "left": 18.265625,
+      "right": 1406.734375,
+      "top": 341.171875,
+      "width": 1388.46875,
+      "x": 18.265625,
+      "y": 341.171875
+    },
+    "scroll": 1425,
+    "state": {
+      "depth": "on",
+      "depthReady": "true",
+      "enhanced": "true",
+      "ipwTour": "",
+      "tourSelected": "storefront"
+    }
+  }
+]

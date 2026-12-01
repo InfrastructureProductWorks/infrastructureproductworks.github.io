@@ -47,6 +47,37 @@ require explicit reactivation once eligible. Pointer exit/cancellation, focus
 exit, window blur and page hiding cancel queued work and reset rotation. One
 animation frame handles the latest pointer position; no continuous loop runs.
 
+## Layered hero and station lighting
+
+The December 1 follow-up starts from protected main
+`8cbdd9c6c5262d6a835eecc41145f8fe9443df3b`. It adds three decorative original-image
+clipping layers and one generated background repair plate. The original picture
+remains the layout anchor and fallback. At neutral position and with motion off,
+the original raster alone remains visible beneath a static station highlight;
+the clipped raster layers appear only for a nonzero pointer pose.
+
+The foreground carries the developer/car, callouts, complete Storefront kiosk
+and its nearby planting. The working floor carries Forge, Guard, Console and
+Assurance. Northstar and the upper architecture stay on the background layer.
+Layer offsets and matching HTML marker positions use the same percentages, so
+controls remain attached to their stations at every responsive size. The same
+single animation frame updates the bounded tilt and normalized layer offsets.
+
+Two native hidden image sentinels lazily load the fixed original WebP and repair
+plate only when eligible depth is enabled. Both must load and decode at the
+expected dimensions before the decorative SVG is exposed. Missing, malformed,
+failed or late assets cannot replace the original picture, re-enable depth or
+replay an earlier selection. No fetch API, storage or timers are introduced.
+
+Selection highlights a station without changing its authored product meaning.
+A real selection change can run one 1.1-second light sweep along a short segment
+of the existing cyan lane, provided depth is on, the art is ready and the scene
+is visible in a focused page. CSS runs one unfilled iteration; two alternating
+names restart the next requested sweep without completion-event races. Motion
+cancellation also clears the sweep. The path does not represent a runtime order
+or confer approval/execution authority. A static highlight remains usable when
+motion is off. See [artwork provenance and prompt](hero-depth-artwork.md).
+
 ## Illustrative lifecycle
 
 The new region follows the existing four-step architecture flow. All original
@@ -83,8 +114,9 @@ height; the page must not acquire horizontal overflow.
 
 - `index.html`: additive content and two dedicated asset bindings.
 - `assets/ipw-experience.css`: scoped canonical styling.
-- `assets/ipw-experience.js`: independent native controllers; no requests,
-  storage, timers, new analytics, credentials or third-party runtime.
+- `assets/ipw-experience.js`: independent native controllers with optional
+  same-origin image loading; no fetch/XHR, storage, timers, new analytics,
+  credentials or third-party runtime.
 - `scripts/build_homepage_experience.py`: builds and verifies physical SHA-256
   fingerprints, changing only the two marked homepage URL values. Run it after
   canonical asset edits; run `--check` in CI. It does not update source-review pins.

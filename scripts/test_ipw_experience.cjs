@@ -31,6 +31,7 @@ class Style {
   constructor() { this.values = new Map(); }
   setProperty(name, value) { this.values.set(name, String(value)); }
   getPropertyValue(name) { return this.values.get(name) || ''; }
+  removeProperty(name) { const old = this.getPropertyValue(name); this.values.delete(name); return old; }
 }
 
 class Element extends Events {
@@ -201,6 +202,60 @@ function fixture() {
   return { win, doc, tour, journey, api: createIPWExperience(win, doc) };
 }
 
+function depthArtFixture(tour, cached = false) {
+  const paths = { original: '/assets/ipw-drive-thru-hero.webp', backplate: '/assets/ipw-hero-depth-backplate.webp' };
+  const result = { sources: {}, originals: [], layers: {}, lights: {} };
+  result.art = new Element('svg', { 'data-tour-depth-art': '', 'aria-hidden': 'true', focusable: 'false', hidden: '' });
+  result.art.style.setProperty('display', 'none');
+  result.backplate = new Element('image', { 'data-depth-backplate': '', 'data-src': paths.backplate });
+  result.art.append(result.backplate);
+  for (const key of ['back', 'mid', 'front']) {
+    const group = new Element('g', { 'data-depth-layer': key });
+    const image = new Element('image', { 'data-depth-original': '', 'data-src': paths.original });
+    group.append(image);
+    result.art.append(group);
+    result.layers[key] = group;
+    result.originals.push(image);
+  }
+  for (const key of Object.keys(productLabels)) {
+    result.lights[key] = new Element('g', { 'data-tour-light': key });
+    result.layers.mid.append(result.lights[key]);
+  }
+  result.sweep = new Element('path', { 'data-tour-sweep': '' });
+  result.layers.mid.append(result.sweep);
+  for (const [key, value] of Object.entries(paths)) {
+    const source = new Element('img', { 'data-depth-source': key, 'data-src': value, alt: '', hidden: '' });
+    source.complete = cached;
+    source.naturalWidth = cached ? 1672 : 0;
+    source.naturalHeight = cached ? 941 : 0;
+    source.requests = [];
+    source.setAttribute = function (name, content) {
+      if (name === 'src') {
+        assert(source.listeners.has('load') && source.listeners.has('error'), 'Listeners must exist before the asset URL is assigned.');
+        source.requests.push(content);
+      }
+      Element.prototype.setAttribute.call(this, name, content);
+    };
+    source.finish = function (width = 1672, height = 941) {
+      this.complete = true;
+      this.naturalWidth = width;
+      this.naturalHeight = height;
+      this.emit('load');
+    };
+    result.sources[key] = source;
+    tour.plane.append(source);
+  }
+  tour.plane.append(result.art);
+  return result;
+}
+
+function readyArt(state) {
+  const art = depthArtFixture(state.tour, true);
+  state.api.init();
+  assert.equal(state.tour.root.getAttribute('data-depth-ready'), 'true');
+  return art;
+}
+
 function staticTour(tour) {
   assert.equal(tour.root.getAttribute('data-enhanced'), null);
   assert(tour.controls.hidden);
@@ -236,6 +291,9 @@ function pointer(tour, x = 1010, y = 520, pointerType = 'mouse') {
 function flat(tour, win) {
   assert.equal(tour.plane.style.getPropertyValue('--tour-rx'), '0deg');
   assert.equal(tour.plane.style.getPropertyValue('--tour-ry'), '0deg');
+  assert.equal(tour.plane.style.getPropertyValue('--tour-shift-x'), '0');
+  assert.equal(tour.plane.style.getPropertyValue('--tour-shift-y'), '0');
+  assert.equal(tour.root.getAttribute('data-depth-pose'), null);
   assert.equal(win.frames.size, 0);
 }
 
@@ -517,6 +575,346 @@ test('manual off survives product choices, lifecycle controls, page events and r
   pointer(tour);
   assert.equal(tour.root.getAttribute('data-depth'), 'on');
   assert.equal(win.frames.size, 1, 'The user can explicitly turn depth back on.');
+});
+
+test('layer offsets share the bounded pointer frame and reset with the original tilt', () => {
+  const { api, tour, win } = fixture();
+  api.init();
+  for (const [x, y, sx, sy] of [[510, 270, '0', '0'], [10, 20, '-1', '-1'], [1010, 520, '1', '1'],
+    [-300, 9000, '-1', '1'], [260, 395, '-0.5', '0.5']]) {
+    pointer(tour, x, y);
+    assert.equal(win.frames.size, 1);
+    win.flushFrame();
+    assert.equal(tour.plane.style.getPropertyValue('--tour-shift-x'), sx);
+    assert.equal(tour.plane.style.getPropertyValue('--tour-shift-y'), sy);
+    assert.equal(tour.root.getAttribute('data-depth-pose'), null, 'An unready SVG must not replace the original raster.');
+    assert.equal(win.frames.size, 0, 'Layer movement must not create an animation loop.');
+  }
+  tour.scene.emit('pointerleave');
+  flat(tour, win);
+});
+
+test('layer assets load once through native images and both are required before showing the SVG', () => {
+  const state = fixture();
+  const { api, tour, win } = state;
+  const art = depthArtFixture(tour);
+  api.init();
+  assert.equal(tour.root.getAttribute('data-tour-selected'), 'storefront');
+  assert.equal(tour.root.getAttribute('data-depth-ready'), null);
+  assert.equal(art.art.getAttribute('hidden'), '');
+  assert(Object.values(art.sources).every(source => source.requests.length === 1));
+  assert(art.originals.every(image => image.getAttribute('href') === null));
+  art.sources.backplate.finish();
+  assert.equal(tour.root.getAttribute('data-depth-ready'), null);
+  pointer(tour);
+  win.flushFrame();
+  pointer(tour, 10, 20);
+  tour.choices.guard.emit('click', { timeStamp: 10 });
+  assert.equal(tour.root.getAttribute('data-tour-sweep-state'), null);
+  art.sources.original.finish();
+  assert.equal(tour.root.getAttribute('data-depth-ready'), 'true');
+  assert.equal(art.art.getAttribute('hidden'), null);
+  assert.equal(art.art.style.getPropertyValue('display'), '');
+  assert(art.originals.every(image => image.getAttribute('href') === '/assets/ipw-drive-thru-hero.webp'));
+  assert.equal(art.backplate.getAttribute('href'), '/assets/ipw-hero-depth-backplate.webp');
+  flat(tour, win);
+  assert.equal(tour.root.getAttribute('data-tour-selected'), 'guard');
+  assert.equal(tour.root.getAttribute('data-tour-sweep-state'), null, 'Late readiness must not replay an earlier selection.');
+  pointer(tour);
+  win.flushFrame();
+  assert.equal(tour.plane.style.getPropertyValue('--tour-shift-x'), '1');
+  tour.toggle.emit('click');
+  tour.toggle.emit('click');
+  assert.deepEqual(api.init(), { tours: 0, lifecycles: 0 });
+  assert.deepEqual(createIPWExperience(win, state.doc).init(), { tours: 0, lifecycles: 0 });
+  for (const source of Object.values(art.sources)) {
+    assert.equal(source.requests.length, 1);
+    assert.equal(source.listeners.get('error').length, 1);
+  }
+  assert.equal(art.sweep.listeners.has('animationend'), false);
+});
+
+test('cached images are accepted without a second load event and initialization never sweeps', () => {
+  const state = fixture();
+  const art = readyArt(state);
+  assert.equal(art.art.getAttribute('hidden'), null);
+  assert(Object.values(art.sources).every(source => source.requests.length === 1));
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+  flat(state.tour, state.win);
+  assert.equal(state.win.frameRequests, 0);
+});
+
+test('shifted artwork appears only in a ready non-neutral frame and immediately resets to the original raster', () => {
+  const state = fixture();
+  const art = readyArt(state);
+  const { tour, win } = state;
+  pointer(tour);
+  assert.equal(tour.root.getAttribute('data-depth-pose'), null, 'Queued input alone must not expose the layers.');
+  win.flushFrame();
+  assert.equal(tour.root.getAttribute('data-depth-pose'), 'shifted');
+  pointer(tour, 510, 270);
+  assert.equal(tour.root.getAttribute('data-depth-pose'), 'shifted');
+  win.flushFrame();
+  flat(tour, win);
+  pointer(tour, 510.1, 270.05);
+  win.flushFrame();
+  flat(tour, win); // Offsets rounding to zero do not reveal edge seams.
+  pointer(tour, 510, 520);
+  win.flushFrame();
+  assert.equal(tour.root.getAttribute('data-depth-pose'), 'shifted', 'A nonzero vertical offset is sufficient.');
+  tour.toggle.emit('click');
+  flat(tour, win);
+  pointer(tour);
+  assert.equal(win.frames.size, 0);
+  assert.equal(tour.root.getAttribute('data-depth-pose'), null);
+  tour.toggle.emit('click');
+  pointer(tour);
+  win.flushFrame();
+  assert.equal(tour.root.getAttribute('data-depth-pose'), 'shifted');
+  art.sources.backplate.emit('error');
+  flat(tour, win);
+  assert.equal(tour.root.getAttribute('data-depth-ready'), null);
+  pointer(tour);
+  win.flushFrame();
+  assert.equal(tour.root.getAttribute('data-depth-pose'), null, 'A failed layer source cannot return to shifted artwork.');
+});
+
+test('both raster sources require the exact authored dimensions on cached and asynchronous loads', () => {
+  for (const key of ['original', 'backplate']) {
+    for (const cached of [false, true]) {
+      for (const [width, height] of [[1664, 941], [1672, 944]]) {
+        const state = fixture();
+        const art = depthArtFixture(state.tour, cached);
+        if (cached) {
+          art.sources[key].naturalWidth = width;
+          art.sources[key].naturalHeight = height;
+        }
+        state.api.init();
+        if (!cached) art.sources[key].finish(width, height);
+        for (const source of Object.values(art.sources)) source.finish();
+        assert.equal(state.tour.root.getAttribute('data-depth-ready'), null, key + ': incorrect dimensions must not become ready.');
+        assert.equal(state.tour.root.getAttribute('data-depth-pose'), null);
+        assert.equal(art.art.getAttribute('hidden'), '');
+        assert(art.originals.every(image => image.getAttribute('href') === null));
+        state.tour.choices.guard.emit('click');
+        assertSelected(state.tour.panels, [state.tour.choices, state.tour.hotspots], 'guard');
+      }
+    }
+  }
+});
+
+test('optional image decoding must finish successfully before layers become ready', async () => {
+  const state = fixture();
+  const art = depthArtFixture(state.tour, true);
+  let decodeOriginal, decodeBackplate;
+  art.sources.original.decode = () => new Promise(resolve => { decodeOriginal = resolve; });
+  art.sources.backplate.decode = () => new Promise(resolve => { decodeBackplate = resolve; });
+  state.api.init();
+  assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+  decodeOriginal();
+  await Promise.resolve();
+  assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+  state.tour.toggle.emit('click');
+  decodeBackplate();
+  await Promise.resolve();
+  assert.equal(state.tour.root.getAttribute('data-depth-ready'), 'true');
+  assert.equal(state.tour.root.getAttribute('data-depth'), 'off', 'Late success cannot re-enable motion.');
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+  flat(state.tour, state.win);
+});
+
+test('failed image loads and decodes keep the original tour and lifecycle usable', async t => {
+  for (const mode of ['original error', 'backplate error', 'zero width', 'zero height', 'decode reject', 'decode throw', 'source changed']) {
+    await t.test(mode, async () => {
+      const state = fixture();
+      const art = depthArtFixture(state.tour, mode.startsWith('decode'));
+      if (mode === 'decode reject') art.sources.original.decode = () => Promise.reject(new Error('Invalid raster'));
+      if (mode === 'decode throw') art.sources.original.decode = () => { throw new Error('Decode unavailable'); };
+      state.api.init();
+      if (mode.endsWith(' error')) art.sources[mode.split(' ')[0]].emit('error');
+      else if (mode === 'zero width') art.sources.original.finish(0, 941);
+      else if (mode === 'zero height') art.sources.original.finish(1672, 0);
+      else if (mode === 'source changed') {
+        Element.prototype.setAttribute.call(art.sources.original, 'src', '/other.webp');
+        art.sources.original.finish();
+      }
+      await Promise.resolve();
+      art.sources.original.finish();
+      art.sources.backplate.finish();
+      await Promise.resolve();
+      assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+      assert.equal(art.art.getAttribute('hidden'), '');
+      assert.equal(art.art.style.getPropertyValue('display'), 'none');
+      state.tour.choices.guard.emit('click', { timeStamp: 10 });
+      state.journey.steps.prove.emit('click');
+      assertSelected(state.tour.panels, [state.tour.choices, state.tour.hotspots], 'guard');
+      assertSelected(state.journey.panels, [state.journey.steps], 'prove');
+      assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+      assert(art.originals.every(image => image.getAttribute('href') === null));
+      assert.equal(art.backplate.getAttribute('href'), null);
+      state.tour.toggle.emit('click');
+      state.tour.toggle.emit('click');
+      assert(Object.values(art.sources).every(source => source.requests.length <= 1), 'Failure must not start a retry loop.');
+    });
+  }
+});
+
+test('late decode success after another source fails cannot reveal optional artwork', async () => {
+  const state = fixture();
+  const art = depthArtFixture(state.tour, true);
+  let resolveOriginal;
+  art.sources.original.decode = () => new Promise(resolve => { resolveOriginal = resolve; });
+  art.sources.backplate.decode = () => Promise.reject(new Error('Backplate failed'));
+  state.api.init();
+  await Promise.resolve();
+  resolveOriginal();
+  await Promise.resolve();
+  assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+  assert.equal(art.art.getAttribute('hidden'), '');
+  flat(state.tour, state.win);
+});
+
+test('ineligible or background pages do not load optional assets until explicitly eligible and enabled', async t => {
+  for (const mode of ['reduced', 'coarse', 'unobservable', 'missing frames', 'hidden']) await t.test(mode, () => {
+    const state = fixture();
+    const art = depthArtFixture(state.tour);
+    if (mode === 'reduced') state.win.reduced.matches = true;
+    if (mode === 'coarse') state.win.finePointer.matches = false;
+    if (mode === 'unobservable') { state.win.reduced.addEventListener = undefined; state.win.reduced.addListener = undefined; }
+    if (mode === 'missing frames') state.win.requestAnimationFrame = undefined;
+    if (mode === 'hidden') state.doc.hidden = true;
+    state.api.init();
+    state.tour.choices.guard.emit('click', { timeStamp: 5 });
+    assert(Object.values(art.sources).every(source => source.requests.length === 0));
+    assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+    if (mode === 'reduced' || mode === 'coarse') {
+      state.win[mode === 'reduced' ? 'reduced' : 'finePointer'].set(mode === 'coarse');
+      assert(Object.values(art.sources).every(source => source.requests.length === 0));
+      state.tour.toggle.emit('click');
+      assert(Object.values(art.sources).every(source => source.requests.length === 1));
+    }
+    if (mode === 'hidden') {
+      state.doc.hidden = false;
+      state.doc.emit('visibilitychange');
+      assert(Object.values(art.sources).every(source => source.requests.length === 1));
+      assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+    }
+  });
+});
+
+test('invalid optional layer contracts cause no asset loading and never block selection', async t => {
+  const cases = {
+    'missing source': art => art.sources.original.remove(),
+    'duplicate source': (art, state) => state.tour.plane.append(new Element('img', { 'data-depth-source': 'original' })),
+    'external asset URL': art => art.sources.original.setAttribute('data-src', 'https://example.com/art.webp'),
+    'asset query alias': art => art.sources.backplate.setAttribute('data-src', '/assets/ipw-hero-depth-backplate.webp?v=1'),
+    'image source set': art => art.sources.original.setAttribute('srcset', '/other.webp 2x'),
+    'mismatched SVG source': art => art.originals[0].setAttribute('data-src', '/other.webp'),
+    'preloaded SVG href': art => art.originals[0].setAttribute('href', '/assets/ipw-drive-thru-hero.webp'),
+    'SVG xlink alias': art => art.backplate.setAttribute('xlink:href', '/other.webp'),
+    'missing layer': art => art.layers.front.remove(),
+    'duplicate layer key': art => art.layers.front.setAttribute('data-depth-layer', 'mid'),
+    'missing station light': art => art.lights.guard.remove(),
+    'missing sweep': art => art.sweep.remove(),
+    'art outside plane': (art, state) => state.tour.root.append(art.art),
+    'source outside plane': (art, state) => state.tour.root.append(art.sources.original),
+    'decorative contract missing': art => art.art.removeAttribute('aria-hidden')
+  };
+  for (const [name, mutate] of Object.entries(cases)) await t.test(name, () => {
+    const state = fixture();
+    const art = depthArtFixture(state.tour);
+    mutate(art, state);
+    state.api.init();
+    assert(Object.values(art.sources).every(source => source.requests.length === 0));
+    assert.equal(state.tour.root.getAttribute('data-depth-ready'), null);
+    state.tour.hotspots.assurance.emit('click', { timeStamp: 8 });
+    assertSelected(state.tour.panels, [state.tour.choices, state.tour.hotspots], 'assurance');
+    assert.equal(state.tour.root.getAttribute('data-tour-selected'), 'assurance');
+    assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+  });
+});
+
+test('selection sweep phases alternate without completion events changing selection or newer effects', () => {
+  const state = fixture();
+  const art = readyArt(state);
+  const select = (key, timeStamp) => state.tour.choices[key].emit('click', { timeStamp });
+  select('guard', 100);
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a');
+  assert.equal(state.tour.root.getAttribute('data-tour-selected'), 'guard');
+  assert.equal(state.win.frames.size, 0, 'Selection uses a finite CSS animation, not a JavaScript loop.');
+  select('console', 200);
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'b');
+  art.sweep.emit('animationend', { animationName: 'ipw-tour-lane-a', timeStamp: 1200, elapsedTime: 1.1 });
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'b');
+  select('assurance', 1099);
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a');
+  art.sweep.emit('animationend', { animationName: 'ipw-tour-lane-a', timeStamp: 1200, elapsedTime: 1.1 });
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a', 'Old A completion must not cancel the newer A.');
+  art.sweep.emit('animationcancel', { animationName: 'ipw-tour-lane-b', timeStamp: 1200, elapsedTime: 1 });
+  art.sweep.emit('animationend', { animationName: 'other-animation', timeStamp: 2200, elapsedTime: 1 });
+  art.sweep.emit('animationend', { target: art.lights.guard, animationName: 'ipw-tour-lane-a', timeStamp: 2200, elapsedTime: 1.1 });
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a');
+  const announcements = state.tour.status.textWrites;
+  select('assurance', 2200);
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a');
+  assert.equal(state.tour.status.textWrites, announcements, 'Repeated activation keeps the existing announcement behavior.');
+  art.sweep.emit('animationend', { animationName: 'ipw-tour-lane-a', timeStamp: 2200, elapsedTime: 1.1 });
+  assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a', 'CSS owns finite completion; its phase is not application state.');
+  assert.equal(art.sweep.listeners.has('animationend'), false);
+  assert.equal(art.sweep.listeners.has('animationcancel'), false);
+  assert.equal(state.tour.root.getAttribute('data-tour-selected'), 'assurance');
+});
+
+test('all motion reset boundaries cancel a sweep while retaining the selected station', async t => {
+  const cases = {
+    'off switch': state => state.tour.toggle.emit('click'),
+    'pointer leave': state => state.tour.scene.emit('pointerleave'),
+    'pointer cancel': state => state.tour.scene.emit('pointercancel'),
+    'focus exit': state => state.tour.scene.emit('focusout', { relatedTarget: state.tour.choices.guard }),
+    'window blur': state => state.win.emit('blur'),
+    'page hidden': state => { state.doc.hidden = true; state.doc.emit('visibilitychange'); },
+    'reduced motion': state => state.win.reduced.set(true),
+    'coarse pointer': state => state.win.finePointer.set(false)
+  };
+  for (const [name, cancel] of Object.entries(cases)) await t.test(name, () => {
+    const state = fixture();
+    const art = readyArt(state);
+    state.tour.choices.guard.emit('click', { timeStamp: 100 });
+    pointer(state.tour);
+    state.win.flushFrame();
+    assert.equal(state.tour.root.getAttribute('data-depth-pose'), 'shifted');
+    pointer(state.tour, 10, 20);
+    assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), 'a');
+    cancel(state);
+    assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+    assert.equal(state.tour.root.getAttribute('data-tour-selected'), 'guard');
+    assert.equal(state.tour.root.getAttribute('data-depth-ready'), 'true');
+    flat(state.tour, state.win);
+    art.sweep.emit('animationend', { animationName: 'ipw-tour-sweep-a', timeStamp: 1200, elapsedTime: 1 });
+    assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+  });
+});
+
+test('off, hidden, unfocused and offscreen selection retains static highlights without a sweep', async t => {
+  const cases = {
+    'manual off': state => state.tour.toggle.emit('click'),
+    'reduced motion': state => state.win.reduced.set(true),
+    'coarse pointer': state => state.win.finePointer.set(false),
+    'page hidden': state => { state.doc.hidden = true; },
+    'window unfocused': state => { state.doc.focused = false; },
+    'zero scene': state => { state.tour.scene.bounds.width = 0; },
+    'scene above viewport': state => { state.tour.scene.bounds.top = -600; },
+    'scene below viewport': state => { state.win.innerHeight = 900; state.tour.scene.bounds.top = 901; }
+  };
+  for (const [name, prepare] of Object.entries(cases)) await t.test(name, () => {
+    const state = fixture();
+    readyArt(state);
+    prepare(state);
+    state.tour.choices.northstar.emit('click', { timeStamp: 100 });
+    assert.equal(state.tour.root.getAttribute('data-tour-selected'), 'northstar');
+    assertSelected(state.tour.panels, [state.tour.choices, state.tour.hotspots], 'northstar');
+    assert.equal(state.tour.root.getAttribute('data-tour-sweep-state'), null);
+  });
 });
 
 test('depth does not react to touch, invalid coordinates, hidden pages, or an unfocused window', () => {
