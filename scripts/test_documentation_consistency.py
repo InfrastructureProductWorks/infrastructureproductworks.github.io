@@ -107,6 +107,15 @@ class WebsiteDocumentationConsistencyTests(unittest.TestCase):
         errs = audit.validate_narrative(audit.strip_html(html), label="composite-ai/index.html")
         self.assertTrue(any("production-ready" in e for e in errs), errs)
 
+    def test_detects_wrapped_html_paragraphs_and_same_row_table_cells(self) -> None:
+        wrapped = "<p>Composite AI is\n    production-ready.</p>"
+        errs_wrapped = audit.validate_narrative(audit.strip_html(wrapped), label="composite-ai/index.html")
+        self.assertTrue(any("production-ready" in e for e in errs_wrapped), errs_wrapped)
+
+        table_html = "<table><tr><td>Composite AI</td><td>is\nproduction-ready</td></tr></table>"
+        errs_table = audit.validate_narrative(audit.strip_html(table_html), label="composite-ai/index.html")
+        self.assertTrue(any("production-ready" in e for e in errs_table), errs_table)
+
     def test_passes_properly_bounded_narrative(self) -> None:
         ok = (
             "Digest-bound shared staging releases and bounded hosted probes have succeeded; "

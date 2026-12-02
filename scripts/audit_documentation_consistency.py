@@ -8,6 +8,7 @@ acceptance distinctions, independent demo boundaries, or editorial-date review d
 from __future__ import annotations
 
 import argparse
+import html
 from pathlib import Path
 import re
 import shutil
@@ -103,16 +104,17 @@ EDITORIAL_DATE_RE = re.compile(
 
 HTML_BLOCK_TAG_RE = re.compile(
     r"</?(?:address|article|aside|blockquote|br|dd|details|div|dl|dt|figcaption|figure|"
-    r"footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>",
+    r"footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|tfoot|thead|tr|ul)\b[^>]*>",
     re.I,
 )
 
 
 def strip_html(text: str) -> str:
-    cleaned = HTML_STRIP_SCRIPT_STYLE_RE.sub("\n", text)
+    cleaned = HTML_STRIP_SCRIPT_STYLE_RE.sub(" ", text)
+    cleaned = re.sub(r"\s+", " ", cleaned)
     cleaned = HTML_BLOCK_TAG_RE.sub("\n", cleaned)
     cleaned = HTML_TAG_RE.sub(" ", cleaned)
-    lines = [re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in cleaned.splitlines()]
+    lines = [re.sub(r"\s+", " ", html.unescape(line)).strip() for line in cleaned.splitlines()]
     return "\n".join(line for line in lines if line)
 
 
