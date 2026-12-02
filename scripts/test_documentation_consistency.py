@@ -75,6 +75,33 @@ class WebsiteDocumentationConsistencyTests(unittest.TestCase):
         self.assertTrue(audit.validate_editorial_date_change(before, after_same, label="guides/index.html"))
         self.assertEqual(audit.validate_editorial_date_change(before, after_real, label="guides/index.html"), [])
 
+    def test_rejects_second_positive_claim_after_negated_claim(self) -> None:
+        errs = audit.validate_narrative(
+            "Composite AI is not production-ready; Composite AI is production-ready.",
+            label="composite-ai/index.html",
+        )
+        self.assertTrue(errs)
+        errs_cross = audit.validate_narrative(
+            "Composite AI is not production-ready, but Guard grants autonomous approval.",
+            label="index.html",
+        )
+        self.assertTrue(errs_cross)
+
+    def test_accepts_negated_composite_ai_unimplemented_and_rejects_prohibited_phrases(self) -> None:
+        self.assertEqual(
+            audit.validate_narrative(
+                "Composite AI is not entirely unimplemented; offline synthetic validation exists.",
+                label="composite-ai/index.html",
+            ),
+            [],
+        )
+        for bad in (
+            "Composite AI is entirely unimplemented.",
+            "Composite AI is not implemented at all.",
+            "Composite AI has no implementation at all.",
+        ):
+            self.assertTrue(audit.validate_narrative(bad, label="composite-ai/index.html"), bad)
+
     def test_passes_properly_bounded_narrative(self) -> None:
         ok = (
             "Digest-bound shared staging releases and bounded hosted probes have succeeded; "

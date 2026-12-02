@@ -37,7 +37,12 @@ PUBLIC_SURFACES = (
 HTML_STRIP_SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.I | re.S)
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
-NEGATION_BEFORE_RE = re.compile(
+CLAUSE_SPLIT_RE = re.compile(
+    r"[;:\u2014\u2013]|(?:,\s*|\s+)\b(?:but|however|yet|while|whereas|although|though)\b",
+    re.I,
+)
+
+NEGATION_TOKEN_RE = re.compile(
     r"\b(?:not|no|never|without|neither|nor|does\s+not|do\s+not|cannot|will\s+not|must\s+not|"
     r"remain(?:s|ing)?\s+(?:open|pending|gated|unverified|unaccepted|planned|separate)|"
     r"is\s+(?:pending|open|gated|not)|are\s+(?:pending|open|gated|not)|unverified\s+as|rather\s+than)\b",
@@ -56,10 +61,14 @@ PROBES_EQUAL_FULL_STAGING_RE = re.compile(
     r"[^.\n]{0,60}\b(?:full\s+(?:hosted\s+)?(?:lifecycle|staging)\s+acceptance|staging\s+acceptance|production\s+readiness)\b",
     re.I,
 )
-COMPOSITE_AI_ENTIRELY_UNIMPLEMENTED_RE = re.compile(
-    r"\bComposite\s+AI\b[^.\n]{0,100}\b(?:entirely\s+unimplemented|completely\s+unimplemented|"
-    r"totally\s+unimplemented|0%\s+(?:complete|implemented)|not\s+implemented\s+at\s+all|"
-    r"has\s+no\s+implementation(?:\s+at\s+all)?|zero\s+implementation\s+evidence)\b",
+COMPOSITE_AI_ADJ_UNIMPLEMENTED_RE = re.compile(
+    r"\bComposite\s+AI\b[^.\n]{0,80}?(?P<claim>\b(?:entirely\s+unimplemented|completely\s+unimplemented|"
+    r"totally\s+unimplemented|0%\s+(?:complete|implemented))\b)",
+    re.I,
+)
+COMPOSITE_AI_NEG_PHRASE_UNIMPLEMENTED_RE = re.compile(
+    r"\bComposite\s+AI\b[^.\n]{0,80}?(?P<claim>\b(?:not\s+implemented\s+at\s+all|"
+    r"has\s+no\s+implementation(?:\s+at\s+all)?|zero\s+implementation\s+evidence)\b)",
     re.I,
 )
 PLANNED_AI_PRODUCTION_READY_RE = re.compile(
@@ -102,31 +111,35 @@ def split_sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
 
-def is_negated_prefix(sentence: str, pos: int) -> bool:
-    return bool(NEGATION_BEFORE_RE.search(sentence[max(0, pos - 80) : pos]))
+def split_clauses(sentence: str) -> list[str]:
+    return [c.strip() for c in CLAUSE_SPLIT_RE.split(sentence) if c.strip()]
 
 
-def is_negated_clause(sentence: str, match: re.Match[str]) -> bool:
-    return bool(NEGATION_BEFORE_RE.search(sentence[max(0, match.start() - 50) : match.end()]))
+def is_negated_in_clause(clause: str, match_end: int) -> bool:
+    return bool(NEGATION_TOKEN_RE.search(clause[:match_end]))
 
 
 def validate_narrative(text: str, *, label: str) -> list[str]:
     errors: list[str] = []
     for sentence in split_sentences(text):
-        for pat, msg in (
-            (FULL_STAGING_ACCEPTANCE_RE, "staging evidence misrepresented as full hosted lifecycle/staging acceptance"),
-            (PROBES_EQUAL_FULL_STAGING_RE, "bounded hosted probes misrepresented as full staging acceptance"),
-            (PLANNED_AI_PRODUCTION_READY_RE, "planned AI capability misrepresented as production-ready"),
-            (INDEPENDENT_DEMO_CONNECTED_PRODUCTION_RE, "independent public demo misrepresented as connected production workflow"),
-            (AUTHORITY_EXPANSION_RE, "unauthorized authority expansion claim"),
-        ):
-            m = pat.search(sentence)
-            if m and not is_negated_clause(sentence, m):
-                errors.append(f"{label}: {msg}: {m.group(0)!r}")
+        for clause in split_clauses(sentence):
+            for pat, msg in (
+                (FULL_STAGING_ACCEPTANCE_RE, "staging evidence misrepresented as full hosted lifecycle/staging acceptance"),
+                (PROBES_EQUAL_FULL_STAGING_RE, "bounded hosted probes misrepresented as full staging acceptance"),
+                (PLANNED_AI_PRODUCTION_READY_RE, "planned AI capability misrepresented as production-ready"),
+                (INDEPENDENT_DEMO_CONNECTED_PRODUCTION_RE, "independent public demo misrepresented as connected production workflow"),
+                (AUTHORITY_EXPANSION_RE, "unauthorized authority expansion claim"),
+            ):
+                for m in pat.finditer(clause):
+                    if not is_negated_in_clause(clause, m.end()):
+                        errors.append(f"{label}: {msg}: {m.group(0)!r}")
 
-        m = COMPOSITE_AI_ENTIRELY_UNIMPLEMENTED_RE.search(sentence)
-        if m and not is_negated_prefix(sentence, m.start()):
-            errors.append(f"{label}: implemented Composite AI synthetic validation described as entirely unimplemented: {m.group(0)!r}")
+            for m in COMPOSITE_AI_ADJ_UNIMPLEMENTED_RE.finditer(clause):
+                if not is_negated_in_clause(clause, m.start("claim")):
+                    errors.append(f"{label}: implemented Composite AI synthetic validation described as entirely unimplemented: {m.group(0)!r}")
+            for m in COMPOSITE_AI_NEG_PHRASE_UNIMPLEMENTED_RE.finditer(clause):
+                if not is_negated_in_clause(clause, m.start("claim")):
+                    errors.append(f"{label}: implemented Composite AI synthetic validation described as entirely unimplemented: {m.group(0)!r}")
     return errors
 
 
