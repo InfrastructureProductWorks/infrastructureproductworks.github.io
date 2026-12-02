@@ -20,10 +20,10 @@ const NORTHSTAR_PRODUCT={
   name:'Northstar Signal',
   role:'Lead',
   stageIndex:3,
-  state:'Synthetic OKR composer + leadership decision workspace',
+  state:'Synthetic decision workspace and bounded R1 and C1 implementation',
   status:'VALIDATING',
-  evidence:'Deterministic OKR structure checks · synthetic traceability · bounded Composite AI proposal flow',
-  nextMilestone:'Advance bounded leadership authoring, outcome-evidence mapping and backlog handoff visibility without autonomous authority or live-model dependence.',
+  evidence:'Deterministic OKR checks, synthetic traceability, bounded resource accounting and current-source admission contract validation. Installed consumer activation and live authority remain gated.',
+  nextMilestone:'Complete product extraction, independent consumer cutover and evidence-bound admission; qualify operational identity and outcome evidence without widening authority.',
   href:'/northstar-signal/',
   versions:{demo:'synthetic'},
   source:{repository:'InfrastructureProductWorks/infrastructureproductworks.github.io',revision:null,mode:'website-owned-main'}
