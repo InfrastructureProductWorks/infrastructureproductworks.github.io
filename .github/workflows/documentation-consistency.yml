@@ -1,0 +1,31 @@
+name: Documentation consistency gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-consistency:
+    name: documentation-consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Run website documentation consistency regression suite
+        run: python3 -B scripts/test_documentation_consistency.py -v
+      - name: Audit guide parity, bounded narratives, and editorial date hygiene
+        env:
+          CONSISTENCY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "${CONSISTENCY_BASE_SHA:-}" ] && [ "$CONSISTENCY_BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            python3 -B scripts/audit_documentation_consistency.py --base-sha "$CONSISTENCY_BASE_SHA"
+          else
+            python3 -B scripts/audit_documentation_consistency.py
+          fi
