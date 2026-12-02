@@ -102,6 +102,11 @@ class WebsiteDocumentationConsistencyTests(unittest.TestCase):
         ):
             self.assertTrue(audit.validate_narrative(bad, label="composite-ai/index.html"), bad)
 
+    def test_preserves_html_block_boundaries_for_negation(self) -> None:
+        html = "<h2>Composite AI is not production-ready</h2><p>Composite AI is production-ready.</p>"
+        errs = audit.validate_narrative(audit.strip_html(html), label="composite-ai/index.html")
+        self.assertTrue(any("production-ready" in e for e in errs), errs)
+
     def test_passes_properly_bounded_narrative(self) -> None:
         ok = (
             "Digest-bound shared staging releases and bounded hosted probes have succeeded; "
