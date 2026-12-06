@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "portfolio-dashboard/v2",
+  "generatedAt": "2026-12-06T16:31:47Z",
+  "posture": "CONTINUE_VALIDATION",
+  "authorityNotice": "Engineering and roadmap telemetry only. No production, pilot, deployment, approval, commercialization, cloud, or risk-acceptance authority is implied.",
+  "source": {
+    "roadmap": "public-portfolio-roadmap",
+    "roadmapBaseline": "2026-10-11",
+    "scope": "sanitized-product-owned-live-portfolio-telemetry",
+    "aggregation": "scheduled-protected-main-product-status-contracts",
+    "repository": "InfrastructureProductWorks/infrastructureproductworks.github.io",
+    "commitment": "cbedebed1e3c3749a47ae18f5772d7a31ec01799da689d111f1d4e61b66cf148",
+    "roadmapCommitment": "d31677bb24d178224d3eaf90a84076890b8bfbf9cf372969d88a09e72a4414d7"
+  },
+  "baseline": {
+    "objectives": 9,
+    "keyResults": 72,
+    "epics": 23,
+    "features": 221
+  },
+  "portfolioFocus": {
+    "closedEpic": "EP-07",
+    "activeEpic": "EP-08",
+    "activeLabel": "GitHub Enterprise Server and restricted-network portability",
+    "next": [
+      "EP-08 remains the active portability track: GHE-06 bounded restricted-network acceptance is complete; GHE-07 is ready but externally blocked because no authorized live GHES or customer-controlled GitHub target is available; GHE-08 remains gated on GHE-07 live evidence",
+      "EP-16 authenticated Connected Storefront to Connected Forge synthetic baseline is proven over protected-main revisions while Preview deployments remain isolated",
+      "EP-16 retains local synthetic Storefront orders and receipts and Forge request, profile and review history; the exact-source durable journey verifies crash recovery, restart and retry without creating approval or execution authority",
+      "Digest-bound shared staging releases and bounded hosted probes have passed. Full hosted lifecycle acceptance, customer identity, operational custody, trusted profiles and live provider execution remain separately gated.",
+      "EP-18 bounded synthetic validation covers customer, organization and environment scope propagation and fail-closed cross-customer substitution. Customer-authorized operational isolation and shared multi-tenant service remain gated.",
+      "EP-19 change readiness and relationship history will turn provenance-bound current and desired state, dependencies and evidence into organization-neutral starter packages for downstream security, network and change processes without submitting or approving those processes",
+      "EP-17 bounded synthetic-native validation covers proposal reflection, acyclic task planning, scoped durable memory, restart reconciliation, R1 resource accounting and C1 current-source admission. Customer operation, installed admission and autonomous execution remain gated.",
+      "EP-20 Enterprise Workflow Integration (ServiceNow first) is documentation-first: Storefront request submission, workflow correlation, assessment and evidence return, tenant-scoped decision verification, and later CMDB integration remain separately gated from execution authority",
+      "EP-21 Enterprise Telemetry Adapter (Splunk first) is documentation-first: provider-neutral, tenant-scoped telemetry projection is planned as observation-only; synthetic transport proof and authorized live Splunk validation remain future gates",
+      "EP-22 has completed its planned Networking plus Workload Identity two-domain abstraction proof; domain expansion stops here for now, and the next EP-22 proof is native Guard, Forge and Console evidence lifecycle consumption plus the separately authorized execution boundary, without transferring execution authority",
+      "EP-23 Northstar Signal has bounded machine contracts, synthetic evidence, CAR custody, leadership decision support and product-owned R1 resource accounting and C1 source-admission implementations. Full extraction, consumer cutover, operational identity, financial services, live-model authoring and authoritative outcomes remain gated.",
+      "On-demand target-cloud validation recipes, bounded nonproduction adapters and production-parity evidence are documentation-first; live provisioning remains separately authorized and unverified.",
+      "Temporary validation expiry, durable cleanup recovery and verified residual-resource inventory are planned; no live cleanup acceptance is claimed.",
+      "Validation estimates, retained-run costs and delayed actual billing must share funding attribution across Northstar, Forge, Storefront and Console; implementation is unverified.",
+      "Exact tested release packages pass to human approvers and human production operators outside IPW; IPW has no direct or indirect production deployment authority.",
+      "AI-input, credential-disclosure and insider-threat acceptance requirements are registered; administrative controls and portfolio-wide runtime defense remain unverified.",
+      "Unified Flux, Crossplane and Policy as Code architecture is documentation-first documented in PR #205: existing Forge Crossplane V1 is proposal-only simulation, Assurance retains approved policy and evidence contracts and bounded synthetic reconciliation, and Flux and policy runtime integrations remain unverified; no production or deployment authority."
+    ]
+  },
+  "stageModel": [
+    "Define",
+    "Build",
+    "Validate",
+    "Integrate",
+    "Operationalize"
+  ],
+  "products": [
+    {
+      "id": "storefront",
+      "name": "Storefront",
+      "role": "Experience",
+      "stageIndex": 3,
+      "state": "Bounded connected retention and hosted staging probes",
+      "status": "VALIDATING",
+      "evidence": "The standalone Storefront and Backstage adapter share a governed order contract. Local synthetic order and receipt retention, restart recovery and restricted-network validation are established. Bounded hosted staging probes have succeeded; this does not establish customer tenancy or full lifecycle acceptance.",
+      "nextMilestone": "Complete full hosted lifecycle acceptance, customer identity and session isolation, operational storage and authorized customer-runner validation.",
+      "href": "/storefront/",
+      "versions": {
+        "application": "0.4.0",
+        "adapterDistribution": "0.2.1"
+      },
+      "source": {
+        "product": "storefront",
+        "mode": "product-owned-main",
+        "commitment": "0efcf87ca1bc184a44f1f370869be9eea1c5f0ef749ea5b2dad3faeadf06d66d"
+      }
+    },
+    {
+      "id": "guard",
+      "name": "IaaP Guard",
+      "role": "Validate",
+      "stageIndex": 4,
+      "state": "GHE-06 bounded restricted profile accepted",
+      "status": "INTEGRATING",
+      "evidence": "Hosted GitHub App and accepted GHE-01 and GHE-04 portability remain intact. The GHE-06 bounded restricted profile now has machine-enforced exclusions for hosted or public package, container, Actions, and telemetry surfaces, while the maintained Guard runtime carries accepted local and offline execution evidence. Customer-runner and live GHES remain unobserved.",
+      "nextMilestone": "Preserve the accepted GHE-06 restricted profile. Advance GHE-07 only on an authorized customer-runner target using live GitHub or GHES; in parallel, bind trusted profile and version approval state into connected review and evidence surfaces without widening authority.",
+      "href": "/guard/",
+      "versions": {
+        "product": "1.0.2"
+      },
+      "source": {
+        "product": "guard",
+        "mode": "product-owned-main",
+        "commitment": "b8412efa5b7fdbce8214ee1e3c7b86987fc43372da24d82853544e4f358aedd2"
+      }
+    },
+    {
+      "id": "forge",
+      "name": "IaaP Forge",
+      "role": "Construct",
+      "stageIndex": 4,
+      "state": "Bounded connected workflow, staged release and debugger validation",
+      "status": "INTEGRATING",
+      "evidence": "Accepted bounded distribution and restricted-network proofs, durable event and queue mechanics, and restart-safe connected workflows are retained. Digest-bound shared staging releases have succeeded. The read-only Crossplane debugger provides offline diagnostics, an agent skill and CI validation; live activation remains gated.",
+      "nextMilestone": "Complete full hosted lifecycle acceptance, customer-scoped operational validation and authorized live debugger activation. Customer-runner and GHES evidence remain separate gates.",
+      "href": "/forge/",
+      "versions": {
+        "application": "1.3.2",
+        "workerDistribution": "0.1.0"
+      },
+      "source": {
+        "product": "forge",
+        "mode": "product-owned-main",
+        "commitment": "27972596216f783348076ce3bb85496f95d9744024bea7d5a41289384e96f9bf"
+      }
+    },
+    {
+      "id": "console",
+      "name": "IaaP Console",
+      "role": "Review",
+      "stageIndex": 3,
+      "state": "Bounded review surface and digest-bound staging release",
+      "status": "VALIDATING",
+      "evidence": "Digest-verified evidence, planning visibility, restricted-network runtime validation and customer-controlled review surfaces are retained. Digest-bound staging release and bounded hosted public-surface verification have succeeded; operational customer acceptance remains gated. Distribution 0.2.1 published October 30, 2026 with source-bound archive, checksum and synthetic evidence; publication does not establish customer adoption.",
+      "nextMilestone": "Qualify customer-scoped connected producer projections, full hosted lifecycle acceptance and authorized customer-controlled operation.",
+      "href": "/console/",
+      "versions": {
+        "application": "0.1.1",
+        "distribution": "0.2.1"
+      },
+      "source": {
+        "product": "console",
+        "mode": "product-owned-main",
+        "commitment": "8d9b3a4651e3c571a646166f046781e5c642142454758ff93b50ee583529574d"
+      }
+    },
+    {
+      "id": "assurance",
+      "name": "IaaP Assurance",
+      "role": "Assure",
+      "stageIndex": 3,
+      "state": "Gate 6 proof and authenticated recursive lineage implementation",
+      "status": "VALIDATING",
+      "evidence": "Accepted synthetic custody and authority attenuation proofs are retained. Authenticated recursive lineage, signed currentness verification and bounded traversal are implemented; operational trust integration and scale remain separately gated.",
+      "nextMilestone": "Independently qualify cryptographic verification, currentness and connected custody with authorized evidence sources before operational acceptance.",
+      "href": "/assurance/",
+      "versions": {},
+      "source": {
+        "product": "assurance",
+        "mode": "bounded-snapshot",
+        "commitment": null
+      }
+    },
+    {
+      "id": "crossplane",
+      "name": "Crossplane Control Plane",
+      "role": "Reconcile",
+      "stageIndex": 2,
+      "state": "Architecture and integration boundary",
+      "status": "BUILDING",
+      "evidence": "Crossplane remains the replaceable authoritative reconciler behind stable infrastructure-product contracts; current work is bounded to architecture and synthetic integration evidence.",
+      "nextMilestone": "Prove the customer-controlled minimum-foundation reconciliation path only when later roadmap gates authorize it.",
+      "href": "/crossplane/",
+      "versions": {},
+      "source": {
+        "product": "crossplane",
+        "mode": "product-owned-main",
+        "commitment": "e3df88889d54b0b8b808576d2328bf4762d33f5f11e52889209cbe0c58e0c507"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "definition": "Preserve trustworthy evidence and release integrity",
+      "keyResultCount": 3,
+      "epics": [
+        "EP-01"
+      ]
+    },
+    {
+      "id": "O2",
+      "definition": "Validate evaluator value without widening authority",
+      "keyResultCount": 3,
+      "epics": [
+        "EP-02",
+        "EP-03"
+      ]
+    },
+    {
+      "id": "O3",
+      "definition": "Prove one minimum multi-cloud foundation safely and reversibly",
+      "keyResultCount": 31,
+      "epics": [
+        "EP-04",
+        "EP-09",
+        "EP-10",
+        "EP-11",
+        "EP-12",
+        "EP-13",
+        "EP-14",
+        "EP-15",
+        "EP-21",
+        "EP-22"
+      ]
+    },
+    {
+      "id": "O4",
+      "definition": "Prepare customer-hosted planning and operational decisions",
+      "keyResultCount": 12,
+      "epics": [
+        "EP-03",
+        "EP-05",
+        "EP-06",
+        "EP-10",
+        "EP-11",
+        "EP-13",
+        "EP-14",
+        "EP-15",
+        "EP-19",
+        "EP-20",
+        "EP-21"
+      ]
+    },
+    {
+      "id": "O5",
+      "definition": "Make the portfolio installable and portable in customer-controlled enterprise environments",
+      "keyResultCount": 6,
+      "epics": [
+        "EP-07",
+        "EP-08"
+      ]
+    },
+    {
+      "id": "O6",
+      "definition": "Connect the product experience without widening execution authority",
+      "keyResultCount": 4,
+      "epics": [
+        "EP-16",
+        "EP-20"
+      ]
+    },
+    {
+      "id": "O7",
+      "definition": "Prepare evidence-gated AI-assisted and agent-operated evolution",
+      "keyResultCount": 3,
+      "epics": [
+        "EP-17"
+      ]
+    },
+    {
+      "id": "O8",
+      "definition": "Establish verifiable multi-customer isolation",
+      "keyResultCount": 4,
+      "epics": [
+        "EP-18"
+      ]
+    },
+    {
+      "id": "O9",
+      "definition": "Align cloud-product investment and execution to evidence-backed division outcomes",
+      "keyResultCount": 6,
+      "epics": [
+        "EP-23"
+      ]
+    }
+  ]
+}
