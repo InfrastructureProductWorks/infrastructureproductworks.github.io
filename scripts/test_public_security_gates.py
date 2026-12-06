@@ -12,6 +12,21 @@ import unittest
 SOURCE = Path(__file__).resolve().parent
 
 class PublicSecurityGates(unittest.TestCase):
+    def test_guard_customer_links_are_exact_and_page_scoped(self):
+        web='https://github.com/'+'/'.join(('InfrastructureProductWorks','iaap-guard'))
+        for route in ['issues/new','blob/main/docs/PRIVACY.md']:
+            link='<a href="'+web+'/'+route+'">Guard customer resource</a>'
+            for page in ['terms/index.html','support/index.html']:
+                with self.subTest(route=route,page=page):
+                    result=self.gate('audit_private_references.py',link.encode(),filename=page,ci=True)
+                    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+                    for other in ['blob/main/docs/UNLISTED.md','issues/labels/example']:
+                        other_link='<a href="'+web+'/'+other+'">Unlisted route</a>'
+                        result=self.gate('audit_private_references.py',other_link.encode(),filename=page,ci=True)
+                        self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
+            result=self.gate('audit_private_references.py',link.encode(),filename='other/index.html',ci=True)
+            self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_app_url_suffixes_and_markup_boundaries(self):
         app='https://github.com/'+'apps/'+'iaap-guard'
         for body in [app, '<a href="'+app+'">App</a>', '[App]('+app+')', '<'+app+'>', json.dumps({'app':app})]:

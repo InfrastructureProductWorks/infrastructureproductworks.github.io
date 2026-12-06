@@ -39,6 +39,13 @@ PUBLIC_SOURCE_WEB_PATHS={
     'infrastructureproductworks/iaap-guard/security/advisories/new',
     'infrastructureproductworks/iaap-guard/tree/main/schemas',
 }
+# The public Guard repository exposes these customer documents and issue intake.
+# Keep them restricted to the two App-facing pages. All other source rules apply.
+GUARD_CUSTOMER_WEB_PATHS={
+    'infrastructureproductworks/iaap-guard/issues/new',
+    'infrastructureproductworks/iaap-guard/blob/main/docs/privacy.md',
+}
+GUARD_CUSTOMER_LINK_PAGES={'terms/index.html','support/index.html'}
 PUBLIC_SOURCE_RAW_PATHS={
     'infrastructureproductworks/infrastructureproductworks.github.io/telemetry/portfolio-live/data/'+name
     for name in ('portfolio-bundle.json','portfolio-dashboard-live.json')
@@ -53,7 +60,7 @@ def coordinate_matches(text):
 def coordinate_key(match):
     return (match.group(1)+'/'+match.group(2).split('/')[0]).lower().removesuffix('.git')
 
-def coordinate_allowed(match, approved):
+def coordinate_allowed(match, approved, source_path=None):
     path=match.group(1)+'/'+match.group(2)
     if any(part in {'.','..'} for part in path.split('/')):
         return False
@@ -66,7 +73,10 @@ def coordinate_allowed(match, approved):
         if raw:
             valid=not suffix or len(suffix)==2 and suffix[0]=='main' and re.fullmatch(r'[a-z0-9_-][a-z0-9_.-]*',suffix[1]) or raw_exact and path.lower() in PUBLIC_SOURCE_RAW_PATHS
         else:
-            valid=not suffix or len(suffix)==2 and suffix[0] in {'issues','pull'} and re.fullmatch(r'[0-9]+',suffix[1]) or len(suffix)==3 and suffix[:2]==['blob','main'] and re.fullmatch(r'[a-z0-9_-][a-z0-9_.-]*',suffix[2]) or web and path.lower() in PUBLIC_SOURCE_WEB_PATHS
+            valid=not suffix or len(suffix)==2 and suffix[0] in {'issues','pull'} and re.fullmatch(r'[0-9]+',suffix[1]) or len(suffix)==3 and suffix[:2]==['blob','main'] and re.fullmatch(r'[a-z0-9_-][a-z0-9_.-]*',suffix[2]) or web and (
+                path.lower() in PUBLIC_SOURCE_WEB_PATHS or
+                (source_path in GUARD_CUSTOMER_LINK_PAGES and path.lower() in GUARD_CUSTOMER_WEB_PATHS)
+            )
         return bool(valid and source_coordinate_terminated(match))
     if not (match.group(0).lower().startswith(('github.com/','www.github.com/'))
             and path.lower() in PUBLIC_UI_COORDINATES):return False
@@ -324,12 +334,12 @@ def reference_counts(body, source_path=None, source_bytes=None):
         normalized=normalize_browser_text(view)
         name_normalized=normalize_browser_text(public_name_scan_text(view) if allow_contracts else view)
         matches.update(m.group(0).lower() for m in PRIVATE_REF.finditer(name_normalized))
-        matches.update(m.group(0).lower() for m in coordinate_matches(normalized) if not coordinate_allowed(m, PUBLIC_REPOSITORIES))
+        matches.update(m.group(0).lower() for m in coordinate_matches(normalized) if not coordinate_allowed(m, PUBLIC_REPOSITORIES, source_path))
         for labels_only in (False,True):
             rendered=rendered_reference_text(normalized,labels_only=labels_only)
             name_rendered=rendered_reference_text(name_normalized,labels_only=labels_only)
             matches.update(m.group(0).lower() for m in PRIVATE_REF.finditer(name_rendered))
-            matches.update(m.group(0).lower() for m in coordinate_matches(rendered) if not coordinate_allowed(m,PUBLIC_REPOSITORIES))
+            matches.update(m.group(0).lower() for m in coordinate_matches(rendered) if not coordinate_allowed(m,PUBLIC_REPOSITORIES,source_path))
     return matches
 
 base=baseline_ref()
